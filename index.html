@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.0.2
+  COMET — v0.0.3
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -469,8 +469,8 @@
 
   @media (max-width:1100px){
     main{padding:1.75rem 1.75rem 2.5rem}
-    .dash-grid{grid-template-columns:1fr}
-    .cal-layout{grid-template-columns:1fr}
+    .dash-grid{grid-template-columns:minmax(0,1fr)}
+    .cal-layout{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:760px){
     #app{flex-direction:column}
@@ -509,12 +509,12 @@
     main{padding:calc(1.25rem + env(safe-area-inset-top, 0px) + 3vh) 1.1rem 9rem;max-width:100%;background:none;border-radius:0;box-shadow:none}
     .metrics-grid{grid-template-columns:1fr 1fr;gap:8px}
     .page-title{font-size:27px}
-    .kanban{grid-template-columns:1fr}
+    .kanban{grid-template-columns:minmax(0,1fr)}
     .kcol{min-height:0}
     .cal-cell{min-height:54px;padding:4px 2px;align-items:center;border-radius:8px}
     .cal-chip,.cal-more{display:none}
     .cal-dots{display:flex}
-    .wk-grid{grid-template-columns:1fr}
+    .wk-grid{grid-template-columns:minmax(0,1fr)}
     .wk-col{min-height:0}
     .field-row.stack{flex-direction:column;gap:0}
     #fab{
@@ -532,6 +532,97 @@
     .modal{padding:1.1rem;max-width:100%}
     .auth-card{padding:1.5rem 1.35rem}
     .toolbar .sel{flex:1;min-width:120px}
+  }
+
+  /* ===== 0.0.3 : calendrier façon iPhone, tableau blanc, factures, réseaux ===== */
+  .legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .legend .chip{padding:4px 10px;font-size:12px}
+  .legend .chip.off{opacity:.45;text-decoration:line-through}
+  .ag-row{display:flex;gap:10px;align-items:stretch;padding:8px 6px;border-radius:10px;cursor:pointer;min-width:0}
+  .ag-row:hover{background:var(--paper-alt)}
+  .ag-time{width:46px;flex:none;font-size:11.5px;color:var(--muted);text-align:right;line-height:1.35;padding-top:1px}
+  .ag-time b{display:block;color:var(--ink);font-weight:600;font-size:12px}
+  .ag-bar{width:3.5px;border-radius:3px;background:var(--c,var(--brass));flex:none}
+  .ag-main{flex:1;min-width:0}
+  .ag-title{font-size:13.5px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+  .ag-sub{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ag-row.done .ag-title{text-decoration:line-through;color:var(--muted)}
+  .ag-row.ghost{opacity:.6}
+  .ag-row .chk{width:19px;height:19px;align-self:center}
+  .cal-cell{background:none;border-top:0.5px solid var(--border);border-radius:0;min-height:104px;padding:6px 4px}
+  .cal-cell.sel{box-shadow:none;background:var(--paper-alt);border-radius:10px;border-top-color:transparent}
+  .cal-cell .cal-num{margin:0 auto 2px;font-size:13px;width:26px;height:26px}
+  .cal-cell.we .cal-num{color:var(--muted)}
+  .cal-cell.today .cal-num{color:var(--on-acc)}
+  .cal-grid{gap:0 2px}
+  .cal-chip.wk-chip{display:block !important;white-space:normal;padding:5px 7px;font-size:12px;cursor:pointer}
+  .cal-chip{cursor:pointer}
+  .netb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:700;color:#fff;background:var(--c);letter-spacing:.02em;flex:none}
+
+  .folder{position:relative;margin-top:14px;border-top:none;border-top-left-radius:0}
+  .folder::before{content:"";position:absolute;left:0;top:-13px;width:42%;max-width:130px;height:14px;background:var(--c,var(--brass));border-radius:9px 12px 0 0}
+  .folder::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c,var(--brass));border-radius:0 3px 0 0}
+  .ring{width:86px;height:86px;flex:none}
+  .ring text{font-size:20px;font-weight:700;fill:var(--ink);font-family:var(--sans)}
+  .ov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .bars{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--paper-alt)}
+  .bars i{display:block;height:100%}
+  .board-wrap{border:0.5px solid var(--border);border-radius:16px;overflow:auto;height:calc(100vh - 290px);min-height:440px;background:var(--paper);-webkit-overflow-scrolling:touch}
+  .board{position:relative;width:3200px;height:2200px;background-image:radial-gradient(var(--border) 1.2px, transparent 1.2px);background-size:24px 24px}
+  .wb-note{position:absolute;min-width:120px;border-radius:12px;background:color-mix(in srgb, var(--c,#FFD60A) 26%, var(--card));box-shadow:0 2px 8px rgba(40,20,10,0.14);display:flex;flex-direction:column}
+  .wb-note.moving{box-shadow:0 12px 28px rgba(40,20,10,0.28);z-index:5;opacity:.95}
+  .wb-bar{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;cursor:grab;touch-action:none;border-radius:12px 12px 0 0;background:color-mix(in srgb, var(--c,#FFD60A) 38%, var(--card))}
+  .wb-bar .grip{flex:1;height:100%}
+  .wb-bar button{border:none;background:none;padding:2px 4px;color:var(--ink-soft);opacity:.55;display:inline-flex}
+  .wb-bar button:hover{opacity:1}
+  .wb-bar svg{width:13px;height:13px}
+  .wb-note textarea{border:none;background:none;resize:none;outline:none;padding:8px 10px 10px;font-size:13.5px;line-height:1.4;color:var(--ink);width:100%;overflow:hidden;min-height:44px;font-family:inherit}
+  .wb-note.titre{background:none;box-shadow:none}
+  .wb-note.titre .wb-bar{background:none;opacity:0;transition:opacity .15s}
+  .wb-note.titre:hover .wb-bar,.wb-note.titre:focus-within .wb-bar{opacity:1}
+  .wb-note.titre textarea{font-size:24px;font-weight:700;letter-spacing:-0.01em;padding:2px 8px}
+  .wb-size{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:ew-resize;touch-action:none}
+  .wb-size::after{content:"";position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);opacity:.5;border-radius:1px}
+  .wb-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+
+  .tbl-wrap{overflow-x:auto;border:0.5px solid var(--border);border-radius:14px;-webkit-overflow-scrolling:touch}
+  table.tbl{border-collapse:collapse;width:100%;font-size:13.5px}
+  .tbl th{text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0;background:var(--paper-alt);white-space:nowrap;border-bottom:0.5px solid var(--border)}
+  .tbl th .th-in{display:flex;align-items:center;gap:2px;padding:7px 4px 7px 12px}
+  .tbl th button.th-label{border:none;background:none;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;padding:2px 0;flex:1;text-align:left}
+  .tbl th button.th-label:hover{color:var(--ink)}
+  .tbl td{padding:0;border-bottom:0.5px solid var(--border);min-width:120px;vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td.narrow,.tbl th.narrow{min-width:0;width:1%;text-align:center;padding:0 2px}
+  .tbl td input,.tbl td select{width:100%;border:none;background:none;padding:10px 12px;font-size:13.5px;color:var(--ink);outline:none;font-family:inherit;min-width:0}
+  .tbl td input:focus,.tbl td select:focus{background:var(--brass-soft);box-shadow:inset 0 0 0 1.5px var(--brass)}
+  .tbl td input.amount{text-align:right}
+  .tbl td select.st{appearance:none;-webkit-appearance:none;margin:6px 10px;width:auto;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:color-mix(in srgb, var(--c,var(--muted)) 16%, transparent);color:color-mix(in srgb, var(--c,var(--muted)) 75%, var(--ink));cursor:pointer}
+  .tbl tr.drop-on td{box-shadow:inset 0 2px 0 var(--brass)}
+  .tbl tr.dragging{opacity:.4}
+  .tbl .handle{cursor:grab;color:var(--muted);opacity:.5;display:inline-flex;padding:8px 6px}
+  .tbl .handle svg{width:14px;height:14px}
+  .tbl tfoot td{background:var(--paper-alt);font-weight:600;padding:9px 12px;font-size:13px;border-bottom:none}
+  .opt-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .opt-row input[type=text]{flex:1}
+  .opt-row input[type=color]{width:34px;height:34px;padding:2px;border-radius:8px;flex:none}
+
+  .social-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+  .mini-cal .cal-cell{min-height:74px}
+  .qn{display:flex;gap:6px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--border)}
+  .qn:last-child{border-bottom:none}
+  .qn textarea{flex:1;border:none;background:none;resize:none;outline:none;font-size:13.5px;line-height:1.4;color:var(--ink);overflow:hidden;font-family:inherit;padding:3px 0;min-height:24px}
+  .qn.pin textarea{font-weight:600}
+  .post-row .ag-sub{white-space:normal}
+  @media (max-width:1100px){ .social-grid,.ov-grid{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:760px){
+    .nav-item{min-width:52px !important;padding:7px 3px !important;font-size:9.5px !important}
+    .sidebar{gap:0 !important;padding:6px 5px !important;max-width:calc(100% - 12px) !important}
+    .cal-cell,.mini-cal .cal-cell{min-height:52px}
+    .row-between > .cal-headline{flex:1 1 100% !important}
+    .board-wrap{height:calc(100dvh - 330px)}
+    .qn textarea,.wb-note textarea,.tbl td input,.tbl td select{font-size:16px}
+    .wb-note.titre textarea{font-size:22px}
   }
 </style>
 <script>
@@ -560,13 +651,15 @@
     <button class="nav-item" data-view="taches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.5 5"/><path d="M4 12.5l1.6 1.6 2.9-3.1"/><path d="M4 18.5l1.6 1.6 2.9-3.1"/><path d="M12 7h8M12 13h8M12 19h8"/></svg><span class="nav-label">Tâches</span><span class="nav-count" id="nc-taches"></span></button>
     <button class="nav-item" data-view="calendrier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span class="nav-label">Calendrier</span></button>
     <button class="nav-item" data-view="projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span class="nav-label">Projets</span><span class="nav-count" id="nc-projets"></span></button>
+    <button class="nav-item" data-view="factures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14.500 3v4.500H19"/><path d="M9 12h7M9 15.500h7M9 8.500h2.500"/></svg><span class="nav-label">Factures</span></button>
+    <button class="nav-item" data-view="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9.500a3.500 3.500 0 0 1 0 5"/><path d="M7.500 14l1 5h2.500l-1-4.500"/></svg><span class="nav-label">Réseaux</span><span class="nav-count" id="nc-social"></span></button>
     <div class="nav-spacer"></div>
     <button class="nav-item" id="lock-now" data-action="lock-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><span class="nav-label">Verrouiller</span></button>
     <button class="nav-item" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span></button>
     <div class="nav-foot"><span id="nav-sync"></span><span id="nav-version"></span></div>
   </nav>
   <div class="main-outer"><main id="view"></main></div>
-  <button id="fab" data-action="new-task" aria-label="Nouvelle tâche" data-glass-skip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="fab" data-action="fab" aria-label="Ajouter" data-glass-skip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 <div id="mobile-nav-blur"></div>
 
@@ -577,11 +670,12 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.0.2";
+const APP_VERSION = "0.0.3";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
-  { version: "0.0.2", date: "2026-12-16", notes: "L'app s'appelle désormais Comet : nouvelle icône, nouvelle palette (bleu de l'étoile en accent, brun en couleur secondaire, thème sombre brun profond). Les données de la 0.0.1 sont reprises automatiquement." }
+  { version: "0.0.2", date: "2026-12-16", notes: "L'app s'appelle désormais Comet : nouvelle icône, nouvelle palette (bleu de l'étoile en accent, brun en couleur secondaire, thème sombre brun profond). Les données de la 0.0.1 sont reprises automatiquement." },
+  { version: "0.0.3", date: "2026-12-16", notes: "Calendrier repensé façon iPhone (grille épurée, journée détaillée, filtres par source) avec calendriers externes Outlook / .ics. Projets en dossiers avec aperçu visuel et tableau blanc de notes libres. Nouvel onglet Factures : tableau entièrement personnalisable. Nouvel onglet Réseaux : notes rapides et calendrier éditorial LinkedIn / Instagram avec priorités et rappels." }
 ];
 
 /* ============ STOCKAGE ============ */
@@ -599,13 +693,17 @@ const NS = "comet_";
 })();
 const K = {
   tasks: NS + "tasks", projects: NS + "projects", tags: NS + "tags", settings: NS + "settings",
+  notes: NS + "notes", invoices: NS + "invoices", posts: NS + "posts", calendars: NS + "calendars", docs: NS + "docs",
+  ext: NS + "ext",   // copie locale des événements des calendriers externes
   auth: NS + "auth", sync: NS + "sync",
   // propres à chaque appareil (jamais synchronisés ni exportés)
   theme: NS + "theme", glass: NS + "glass", accent: NS + "accent", ui: NS + "ui", device: NS + "device",
   fired: NS + "fired", dismissed: NS + "dismissed", lastExport: NS + "last_export",
   update: NS + "update", bio: NS + "biometric_credential_id", lastVersion: NS + "last_version"
 };
-const SYNCED = ["tasks", "projects", "tags", "settings"];
+/* collections d'éléments synchronisés (fusion élément par élément) ; "settings" est un objet unique à part */
+const COLLS = ["tasks", "projects", "tags", "notes", "invoices", "posts", "calendars", "docs"];
+const SYNCED = COLLS.concat(["settings"]);
 
 function loadJSON(key, fallback){
   try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -623,19 +721,21 @@ const DEFAULT_SETTINGS = {
   staleDays: 7,          // « en cours » sans mouvement
   maxPerDay: 6,          // au-delà : journée chargée
   defaultImportance: 2,
+  icsProxy: "",          // relais facultatif pour lire les calendriers .ics que le navigateur ne peut pas atteindre
   updatedAt: 0
 };
 const DEFAULT_DEVICE = { notifications: false, autoLock: 0, autoUpdate: true, badge: true, smart: true };
-const DEFAULT_UI = { taskView: "liste", fProject: "", fTag: "", fImp: "", fStatus: "active", sort: "smart", group: "none", calMode: "mois" };
+const DEFAULT_UI = { projTab: "apercu", calHide: {}, socialNet: "", invSort: null, invFilter: "", taskView: "liste", fProject: "", fTag: "", fImp: "", fStatus: "active", sort: "smart", group: "none", calMode: "mois" };
 
-const DB = { tasks: [], projects: [], tags: [], settings: Object.assign({}, DEFAULT_SETTINGS) };
+const DB = { settings: Object.assign({}, DEFAULT_SETTINGS) };
+COLLS.forEach(c => { DB[c] = []; });
+let EXT = {};
 let DEVICE = Object.assign({}, DEFAULT_DEVICE);
 let UI = Object.assign({}, DEFAULT_UI);
 
 function loadDB(){
-  DB.tasks = loadJSON(K.tasks, []);
-  DB.projects = loadJSON(K.projects, []);
-  DB.tags = loadJSON(K.tags, []);
+  COLLS.forEach(c => { DB[c] = loadJSON(K[c], []); });
+  EXT = loadJSON(K.ext, {});
   DB.settings = Object.assign({}, DEFAULT_SETTINGS, loadJSON(K.settings, {}));
   DEVICE = Object.assign({}, DEFAULT_DEVICE, loadJSON(K.device, {}));
   UI = Object.assign({}, DEFAULT_UI, loadJSON(K.ui, {}));
@@ -654,6 +754,11 @@ const live = arr => arr.filter(x => !x.deleted);
 function tasks(){ return live(DB.tasks); }
 function projects(){ return live(DB.projects); }
 function tags(){ return live(DB.tags); }
+function notes(){ return live(DB.notes); }
+function invoices(){ return live(DB.invoices); }
+function posts(){ return live(DB.posts); }
+function calendars(){ return live(DB.calendars); }
+function byId(coll, id){ return DB[coll].find(x => x.id === id && !x.deleted) || null; }
 function taskById(id){ return DB.tasks.find(t => t.id === id && !t.deleted) || null; }
 function projectById(id){ return id ? (DB.projects.find(p => p.id === id && !p.deleted) || null) : null; }
 function tagById(id){ return DB.tags.find(g => g.id === id && !g.deleted) || null; }
@@ -858,7 +963,9 @@ function scheduleSync(delay){
 function setSyncState(s){ syncState = s; updateSyncIndicator(); }
 
 function collectPayload(){
-  return { v: 1, tasks: DB.tasks, projects: DB.projects, tags: DB.tags, settings: DB.settings };
+  const p = { v: 1, settings: DB.settings };
+  COLLS.forEach(c => { p[c] = DB[c]; });
+  return p;
 }
 /* forme canonique (clés triées, listes triées par id) : deux appareils qui ont les mêmes données produisent le même texte */
 function canon(v){
@@ -868,7 +975,9 @@ function canon(v){
 }
 function canonPayload(p){
   const byId = a => (a || []).slice().sort((x, y) => String(x.id).localeCompare(String(y.id)));
-  return JSON.stringify(canon({ tasks: byId(p.tasks), projects: byId(p.projects), tags: byId(p.tags), settings: p.settings || {} }));
+  const o = { settings: p.settings || {} };
+  COLLS.forEach(c => { o[c] = byId(p[c]); });
+  return JSON.stringify(canon(o));
 }
 const TOMBSTONE_TTL = 180 * 86400000;
 function mergeById(local, remote){
@@ -883,9 +992,7 @@ function mergeById(local, remote){
   return Array.from(map.values()).filter(x => !(x.deleted && (x.updatedAt || 0) < limit));
 }
 function mergePayload(remote){
-  DB.tasks = mergeById(DB.tasks, remote.tasks);
-  DB.projects = mergeById(DB.projects, remote.projects);
-  DB.tags = mergeById(DB.tags, remote.tags);
+  COLLS.forEach(c => { DB[c] = mergeById(DB[c], remote[c]); });
   if (remote.settings && (remote.settings.updatedAt || 0) > (DB.settings.updatedAt || 0)) DB.settings = Object.assign({}, DEFAULT_SETTINGS, remote.settings);
 }
 
@@ -1114,6 +1221,7 @@ function unlockApp(){
     syncNow(true);
     startReminders();
     armAutoLock();
+    refreshAllCalendars(true);
   }, 180);
 }
 function lockApp(){
@@ -1438,6 +1546,7 @@ function computeInsights(){
     if (!left || n > 7) return;
     push({ key: "proj:" + p.id, lv: n < 0 ? "alert" : "warn", icon: "alert", rank: n < 0 ? 88 : 60 - n, title: "Projet « " + p.nom + " »", text: (n < 0 ? "Échéance dépassée de " + plural(-n, "jour") : n === 0 ? "Échéance aujourd'hui" : "Échéance dans " + plural(n, "jour")) + " · " + plural(left, "tâche") + " encore ouverte" + (left > 1 ? "s" : "") + ".", projectId: p.id });
   });
+  socialInsights(push);
   const dis = getDismissed();
   return out.filter(o => !dis[o.key]).sort((a, b) => b.rank - a.rank);
 }
@@ -1476,6 +1585,7 @@ function reminderTick(){
       }
     }
   });
+  fired = socialTick(now) || fired;
   const hm = pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes());
   if (S.briefHeure && hm >= S.briefHeure) {
     const late = open.filter(isLate).length, todayN = open.filter(t => t.echeance === today).length;
@@ -1530,19 +1640,20 @@ function loadSampleData(){
   T("Ranger le dossier des photos", { importance: 1, tags: [g4.id] });
   T("Choisir la palette de couleurs", { projetId: p1.id, importance: 2, echeance: addDays(today, -3), statut: "done", doneAt: now - 2 * 86400000, tags: [g3.id] });
   T("Brief de lancement", { projetId: p2.id, importance: 3, echeance: addDays(today, -5), statut: "done", doneAt: now - 4 * 86400000 });
-  commit(["tasks", "projects", "tags"]);
+  loadSampleExtras(mk, { p1: p1, p2: p2 });
+  commit(COLLS);
   toast("Données d'exemple ajoutées.", "success");
   render();
 }
-function hasSampleData(){ return DB.tasks.concat(DB.projects, DB.tags).some(x => x.demo && !x.deleted); }
+function hasSampleData(){ return COLLS.some(c => DB[c].some(x => x.demo && !x.deleted)); }
 function removeSampleData(){
-  ["tasks", "projects", "tags"].forEach(c => DB[c].filter(x => x.demo && !x.deleted).forEach(x => tombstone(c, x.id)));
+  COLLS.forEach(c => DB[c].filter(x => x.demo && !x.deleted).forEach(x => tombstone(c, x.id)));
   const liveTags = new Set(tags().map(g => g.id)), liveProjects = new Set(projects().map(p => p.id));
   tasks().forEach(t => {
     const nt = (t.tags || []).filter(id => liveTags.has(id)), np = liveProjects.has(t.projetId) ? t.projetId : "";
     if (nt.length !== (t.tags || []).length || np !== (t.projetId || "")) { t.tags = nt; t.projetId = np; upsert("tasks", t); }
   });
-  commit(["tasks", "projects", "tags"]);
+  commit(COLLS);
   toast("Données d'exemple supprimées.", "success");
   render();
 }
@@ -1609,6 +1720,8 @@ function refreshChrome(){
   set("nc-today", late + due, late > 0);
   set("nc-taches", open.length);
   set("nc-projets", projects().filter(p => p.statut !== "archive").length);
+  const pl = posts().filter(p => p.statut !== "publie" && p.date && p.date <= today);
+  set("nc-social", pl.length, pl.some(p => p.date < today));
   document.getElementById("nav-version").textContent = "v" + APP_VERSION;
   updateSyncIndicator(); updateBadge();
 }
@@ -1658,7 +1771,10 @@ function render(){
   else if (currentView === "taches") { view.innerHTML = renderTaches(); updateTaskList(); }
   else if (currentView === "calendrier") view.innerHTML = renderCalendrier();
   else if (currentView === "projets") view.innerHTML = renderProjets();
+  else if (currentView === "factures") view.innerHTML = renderFactures();
+  else if (currentView === "social") view.innerHTML = renderSocial();
   else if (currentView === "reglages") { view.innerHTML = renderReglages(); refreshAppWeight(); }
+  afterRender();
   view.classList.remove("view-enter");
   if (firstEntry) { viewsEntered[currentView] = true; void view.offsetWidth; view.classList.add("view-enter"); }
   const fab = document.getElementById("fab");
@@ -1799,6 +1915,7 @@ function renderToday(){
 }
 function insightHtml(o){
   let actions = "";
+  if (o.postId) actions += '<button class="link-btn" data-action="open-post" data-id="' + o.postId + '">Ouvrir</button>';
   if (o.taskId) actions += '<button class="link-btn" data-action="open-task" data-id="' + o.taskId + '">Ouvrir</button>';
   if (o.taskId && o.snooze) actions += '<button class="link-btn" data-action="snooze-task" data-id="' + o.taskId + '">Reporter à demain</button>';
   if (o.projectId) actions += '<button class="link-btn" data-action="open-project" data-id="' + o.projectId + '">Voir le projet</button>';
@@ -1903,80 +2020,346 @@ function kanbanHtml(){
   return '<div class="kanban">' + col("todo") + col("doing") + col("done") + '</div>';
 }
 
-/* ============ VUE : CALENDRIER (mois / semaine / agenda) ============ */
-let calAnchor = todayStr(), calSel = todayStr();
-/* tâches par jour sur une période, avec les occurrences à venir des tâches récurrentes (affichées en pointillés) */
-function dayMap(start, end){
-  const map = {}, add = (d, o) => { (map[d] = map[d] || []).push(o); };
-  tasks().forEach(t => {
-    if (!t.echeance) return;
-    if (t.echeance >= start && t.echeance <= end) add(t.echeance, { t: t });
-    if (t.recurrence && isOpen(t)) {
-      let d = nextOccurrence(t.echeance, t.recurrence), guard = 0;
-      while (d && d <= end && guard++ < 800) { if (d >= start) add(d, { t: t, ghost: true }); d = nextOccurrence(d, t.recurrence); }
+
+/* ============ CALENDRIERS EXTERNES (.ics : Outlook, Google, iCloud…) — lecture seule ============ */
+const WD = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+function saveExt(){ saveJSON(K.ext, EXT); extMemo = null; }
+function icsText(v){ return String(v || "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim(); }
+function icsDate(val){
+  let m = /^(\d{4})(\d\d)(\d\d)$/.exec(val);
+  if (m) return { date: m[1] + "-" + m[2] + "-" + m[3], time: "", allDay: true };
+  m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)?(Z)?$/.exec(val);
+  if (!m) return null;
+  if (m[7]) { const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5])); return { date: ymd(d), time: pad2(d.getHours()) + ":" + pad2(d.getMinutes()), allDay: false }; }
+  return { date: m[1] + "-" + m[2] + "-" + m[3], time: m[4] + ":" + m[5], allDay: false };   // heure « murale » : affichée telle quelle
+}
+function parseICS(text){
+  const lines = String(text).replace(/\r\n/g, "\n").replace(/\n[ \t]/g, "").split("\n");
+  const raw = []; let cur = null, nested = 0;
+  lines.forEach(line => {
+    if (line === "BEGIN:VEVENT") { cur = { ex: [] }; nested = 0; return; }
+    if (line === "END:VEVENT") { if (cur) raw.push(cur); cur = null; return; }
+    if (!cur) return;
+    if (/^BEGIN:/.test(line)) { nested++; return; }
+    if (/^END:/.test(line)) { nested--; return; }
+    if (nested > 0) return;   // alarmes
+    let i = -1, q = false;
+    for (let k = 0; k < line.length; k++) { const ch = line[k]; if (ch === '"') q = !q; else if (ch === ":" && !q) { i = k; break; } }
+    if (i < 0) return;
+    const name = line.slice(0, i).split(";")[0].toUpperCase(), val = line.slice(i + 1);
+    if (name === "SUMMARY") cur.titre = icsText(val);
+    else if (name === "LOCATION") cur.lieu = icsText(val);
+    else if (name === "UID") cur.uid = val;
+    else if (name === "STATUS") cur.status = val.toUpperCase();
+    else if (name === "DTSTART") cur.s = icsDate(val);
+    else if (name === "DTEND") cur.e = icsDate(val);
+    else if (name === "RECURRENCE-ID") cur.rid = icsDate(val);
+    else if (name === "EXDATE") val.split(",").forEach(v => { const d = icsDate(v); if (d) cur.ex.push(d.date); });
+    else if (name === "RRULE") {
+      const r = {}; val.split(";").forEach(p => { const kv = p.split("="); r[kv[0].toUpperCase()] = kv[1] || ""; });
+      const u = r.UNTIL ? icsDate(r.UNTIL) : null;
+      cur.rrule = { freq: r.FREQ, interval: parseInt(r.INTERVAL, 10) || 1, byday: r.BYDAY ? r.BYDAY.split(",") : [], until: u ? u.date : "", count: parseInt(r.COUNT, 10) || 0 };
     }
   });
-  Object.keys(map).forEach(d => map[d].sort((a, b) => (a.ghost ? 1 : 0) - (b.ghost ? 1 : 0) || (a.t.statut === "done" ? 1 : 0) - (b.t.statut === "done" ? 1 : 0) || (a.t.heure || "99").localeCompare(b.t.heure || "99") || b.t.importance - a.t.importance));
+  const limit = addDays(todayStr(), -60), out = [];
+  /* une occurrence modifiée d'une série (RECURRENCE-ID) remplace celle de la série ce jour-là */
+  raw.filter(e => e.rid && e.uid).forEach(e => { const master = raw.find(m => m.uid === e.uid && m.rrule && !m.rid); if (master) master.ex.push(e.rid.date); });
+  raw.forEach((e, idx) => {
+    if (!e.s || e.status === "CANCELLED") return;
+    const ev = { uid: (e.uid || "e") + (e.rid ? "#" + e.rid.date : "") + "@" + idx, titre: e.titre || "(sans titre)", lieu: e.lieu || "", date: e.s.date, time: e.s.time, allDay: e.s.allDay,
+      endDate: e.e ? e.e.date : e.s.date, endTime: e.e ? e.e.time : "", rrule: e.rid ? null : (e.rrule || null), ex: e.ex };
+    if (!ev.rrule && ev.endDate < limit) return;
+    if (ev.rrule && ev.rrule.until && ev.rrule.until < limit) return;
+    out.push(ev);
+  });
+  return out.slice(0, 4000);
+}
+function evSpan(ev){
+  let last = ev.endDate || ev.date;
+  if (last > ev.date && (ev.allDay || ev.endTime === "00:00")) last = addDays(last, -1);
+  return Math.max(0, Math.min(60, diffDays(last, ev.date)));
+}
+function nthWeekday(year, month, nth, wd){
+  if (nth > 0) { const d = new Date(year, month, 1); d.setDate(1 + ((wd - d.getDay() + 7) % 7) + (nth - 1) * 7); return d.getMonth() === month ? ymd(d) : ""; }
+  const d = new Date(year, month + 1, 0); d.setDate(d.getDate() - ((d.getDay() - wd + 7) % 7)); return ymd(d);
+}
+/* jours (entre start et end) où un événement externe apparaît, récurrences comprises */
+function occurrences(ev, start, end){
+  const span = evSpan(ev), out = [];
+  const put = d0 => { for (let i = 0; i <= span; i++) { const d = addDays(d0, i); if (d >= start && d <= end) out.push(d); } };
+  const r = ev.rrule;
+  if (!r) { if (ev.date <= end && addDays(ev.date, span) >= start) put(ev.date); return out; }
+  const ex = new Set(ev.ex || []), until = r.until || "9999-12-31", interval = r.interval || 1, b = parseYmd(ev.date);
+  let count = 0, guard = 0;
+  const emit = d => { if (d > until || d > end) return false; count++; if (r.count && count > r.count) return false; if (!ex.has(d) && addDays(d, span) >= start) put(d); return true; };
+  if (r.freq === "DAILY") {
+    const skip = Math.max(0, Math.ceil((diffDays(start, ev.date) - span) / interval));
+    count = skip;
+    for (let d = addDays(ev.date, skip * interval); guard++ < 800; d = addDays(d, interval)) if (!emit(d)) break;
+  } else if (r.freq === "WEEKLY") {
+    const days = r.byday.length ? r.byday.map(x => WD.indexOf(x.slice(-2))) : [b.getDay()];
+    const monday = s => { const d = parseYmd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+    const w0 = monday(ev.date);
+    let d = ev.date;
+    if (!r.count && diffDays(start, ev.date) > span + 14) d = addDays(start, -span - 7);   // série ancienne sans compteur : on saute directement à la période affichée
+    for (; guard++ < 3000; d = addDays(d, 1)) {
+      if (d > end || d > until) break;
+      if ((Math.round(diffDays(monday(d), w0) / 7) % interval) !== 0) continue;
+      if (!days.includes(parseYmd(d).getDay())) continue;
+      if (!emit(d)) break;
+    }
+  } else if (r.freq === "MONTHLY") {
+    const nth = r.byday[0] ? /^(-?\d)([A-Z]{2})$/.exec(r.byday[0]) : null;
+    for (let i = 0; guard++ < 600; i += interval) {
+      const first = new Date(b.getFullYear(), b.getMonth() + i, 1);
+      if (ymd(first) > end) break;
+      let d;
+      if (nth) d = nthWeekday(first.getFullYear(), first.getMonth(), +nth[1], WD.indexOf(nth[2]));
+      else { const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(); d = b.getDate() > last ? "" : ymd(new Date(first.getFullYear(), first.getMonth(), b.getDate())); }
+      if (!d || d < ev.date) continue;
+      if (!emit(d)) break;
+    }
+  } else if (r.freq === "YEARLY") {
+    for (let i = 0; guard++ < 200; i += interval) {
+      const dt = new Date(b.getFullYear() + i, b.getMonth(), b.getDate());
+      if (dt.getMonth() !== b.getMonth()) continue;
+      if (!emit(ymd(dt))) break;
+    }
+  } else if (ev.date <= end && addDays(ev.date, span) >= start) put(ev.date);
+  return out;
+}
+function calEvents(cal){ return cal.events || (EXT[cal.id] && EXT[cal.id].events) || []; }
+async function refreshCalendar(cal){
+  if (!cal.url) return true;
+  const url = cal.url.trim().replace(/^webcal:/i, "https:"), proxy = (DB.settings.icsProxy || "").trim();
+  const tries = proxy ? [proxy + encodeURIComponent(url), url] : [url];
+  let text = null, err = "";
+  for (const u of tries) {
+    try {
+      const res = await fetch(u, { cache: "no-store" });
+      if (!res.ok) throw new Error("réponse " + res.status);
+      const t = await res.text();
+      if (!/BEGIN:VCALENDAR/.test(t)) throw new Error("la réponse n'est pas un calendrier .ics");
+      text = t; break;
+    } catch(e){ err = /fetch|network|load/i.test(e.message || "") ? "lecture refusée depuis un navigateur (le serveur n'autorise pas les autres sites)" : e.message; }
+  }
+  const prev = EXT[cal.id] || { events: [] };
+  EXT[cal.id] = text !== null ? { at: Date.now(), events: parseICS(text) } : Object.assign({}, prev, { error: err, triedAt: Date.now() });
+  saveExt();
+  return text !== null;
+}
+let calRefreshTimer = null;
+async function refreshAllCalendars(quiet){
+  clearInterval(calRefreshTimer);
+  calRefreshTimer = setInterval(() => { if (unlocked && !document.hidden) refreshAllCalendars(true); }, 30 * 60000);
+  const list = calendars().filter(c => c.url);
+  if (!list.length) return;
+  const results = await Promise.all(list.map(refreshCalendar));
+  if (!quiet) toast(results.every(Boolean) ? "Calendriers à jour." : "Certains calendriers n'ont pas pu être lus.", results.every(Boolean) ? "success" : "error");
+  if (unlocked && (currentView === "calendrier" || currentView === "today")) softRender();
+  if (document.getElementById("cal-manager")) openCalendarsModal();
+}
+function openCalendarsModal(){
+  const list = calendars();
+  const rows = list.map(c => {
+    const st = EXT[c.id] || {}, n = calEvents(c).length;
+    return '<div class="settings-row inline" style="padding:9px 0;border-bottom:0.5px solid var(--border)"><div style="min-width:0"><div class="t" style="display:flex;align-items:center;gap:8px"><i class="pdot" style="--c:' + esc(c.couleur) + '"></i>' + esc(c.nom) + '</div>' +
+      '<div class="desc">' + (c.url ? (st.error && !st.at ? '<span style="color:var(--brick)">Échec : ' + esc(st.error) + '</span>' : plural(n, "événement") + " · mis à jour " + ago(st.at) + (st.error ? ' · <span style="color:var(--brick)">dernier essai en échec</span>' : "")) : plural(n, "événement") + " · importé d'un fichier") + '</div></div>' +
+      '<div class="ctl"><button class="icon-btn" data-action="cal-delete" data-id="' + c.id + '" aria-label="Retirer" title="Retirer">' + ICON.trash + '</button></div></div>';
+  }).join("");
+  openModal('<h3 id="cal-manager">Calendriers externes</h3>' +
+    '<p class="lead">Affiche un agenda Outlook, Google ou iCloud dans Comet, en lecture seule. Dans Outlook sur le web : Paramètres → Calendrier → Calendriers partagés → Publier un calendrier, puis copie le lien <b>ICS</b>.</p>' +
+    (rows || '<div class="desc" style="padding:6px 0 10px">Aucun calendrier externe pour l\'instant.</div>') +
+    '<div class="field" style="margin-top:14px"><label for="cal-nom">Nom</label><input type="text" id="cal-nom" placeholder="ex. Outlook pro" autocomplete="off"></div>' +
+    '<div class="field"><label for="cal-url">Adresse du calendrier (.ics)</label><input type="url" id="cal-url" placeholder="https://outlook.office365.com/owa/calendar/…/calendar.ics" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field"><span class="flabel">Couleur</span><div class="swatches" id="cal-colors">' + PALETTE.slice(0, 10).map((c, i) => '<button type="button" class="swatch' + (i === (list.length + 4) % 10 ? " selected" : "") + '" style="background:' + c + '" data-action="pick-swatch" data-color="' + c + '" aria-label="' + c + '"></button>').join("") + '</div></div>' +
+    '<div class="field"><label for="cal-proxy">Relais (facultatif)</label><input type="url" id="cal-proxy" value="' + esc(DB.settings.icsProxy || "") + '" placeholder="https://mon-relais.workers.dev/?url=" autocapitalize="off" autocorrect="off" spellcheck="false">' +
+      '<div class="desc" style="margin-top:5px">La plupart des serveurs d\'agenda, Outlook compris, refusent d\'être lus directement par une page web. Si l\'abonnement échoue : indique ici l\'adresse d\'un relais (un petit Worker Cloudflare suffit), ou importe un fichier .ics exporté.</div></div>' +
+    '<div class="modal-actions"><div class="left"><button class="btn" data-action="cal-import-file">Importer un fichier .ics</button>' + (list.some(c => c.url) ? '<button class="btn" data-action="cal-refresh">Actualiser</button>' : "") + '</div>' +
+    '<button class="btn" data-action="close-modal">Fermer</button><button class="btn btn-primary primary" data-action="cal-add">S\'abonner</button></div>', "wide sticky");
+}
+async function addCalendarFromForm(){
+  const nom = document.getElementById("cal-nom").value.trim(), url = document.getElementById("cal-url").value.trim(), proxy = document.getElementById("cal-proxy").value.trim();
+  if (proxy !== (DB.settings.icsProxy || "")) setSetting("icsProxy", proxy);
+  if (!url) { if (calendars().some(c => c.url)) { toast("Relais enregistré, nouvelle tentative…", "success"); refreshAllCalendars(false); } else toast("Colle l'adresse .ics du calendrier.", "error"); return; }
+  if (!/^(https|webcal):\/\//i.test(url)) { toast("L'adresse doit commencer par https:// ou webcal://", "error"); return; }
+  const cal = upsert("calendars", { id: uid("c"), nom: nom || "Calendrier", couleur: pickedSwatch("cal-colors"), url: url });
+  commit("calendars");
+  toast("Lecture du calendrier…");
+  const ok = await refreshCalendar(cal);
+  toast(ok ? "Calendrier ajouté : " + plural(calEvents(cal).length, "événement") + "." : "Ajouté, mais la lecture a échoué : " + (EXT[cal.id].error || "erreur") + ".", ok ? "success" : "error", null, ok ? 3200 : 7000);
+  openCalendarsModal(); if (currentView === "calendrier") render();
+}
+function importCalendarFile(){
+  const input = document.createElement("input");
+  input.type = "file"; input.accept = ".ics,text/calendar";
+  input.onchange = (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (!/BEGIN:VCALENDAR/.test(reader.result)) { toast("Ce fichier n'est pas un calendrier .ics.", "error"); return; }
+      const events = parseICS(reader.result), nomEl = document.getElementById("cal-nom");
+      /* les événements d'un fichier voyagent avec la synchronisation (chiffrée), puisqu'aucune adresse ne permet de les relire */
+      upsert("calendars", { id: uid("c"), nom: (nomEl && nomEl.value.trim()) || file.name.replace(/\.ics$/i, ""), couleur: document.getElementById("cal-colors") ? pickedSwatch("cal-colors") : PALETTE[5], url: "", events: events });
+      commit("calendars"); extMemo = null;
+      toast("Importé : " + plural(events.length, "événement") + ".", "success");
+      openCalendarsModal(); if (currentView === "calendrier") render();
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+function deleteCalendar(id){
+  tombstone("calendars", id); delete EXT[id]; saveExt(); commit("calendars");
+  openCalendarsModal(); if (currentView === "calendrier") render();
+}
+
+/* ============ RÉSEAUX SOCIAUX : données ============ */
+const NET = { linkedin: { label: "LinkedIn", short: "in", c: "#0A66C2" }, instagram: { label: "Instagram", short: "IG", c: "#D6336C" } };
+const POST_STATUTS = { idee: "Idée", brouillon: "Brouillon", pret: "Prêt à publier", publie: "Publié" };
+const POST_FORMATS = { "": "—", post: "Post", carrousel: "Carrousel", video: "Vidéo / Reel", story: "Story", article: "Article" };
+const PRIO = { 1: "Basse", 2: "Normale", 3: "Haute" };
+const PRIO_COLOR = { 1: "#8E8E93", 2: "var(--blue)", 3: "var(--brick)" };
+function postNets(p){ return (p.reseaux || []).filter(n => NET[n]); }
+function postColor(p){ const n = postNets(p); return n.length ? NET[n[0]].c : "var(--muted)"; }
+function netBadges(p){ return postNets(p).map(n => '<span class="netb" style="--c:' + NET[n].c + '" title="' + NET[n].label + '">' + NET[n].short + '</span>').join(" "); }
+function postLate(p){ return p.statut !== "publie" && p.date && p.date < todayStr(); }
+function socialInsights(push){
+  const today = todayStr();
+  posts().filter(p => p.statut !== "publie" && p.date && p.rappel !== false).forEach(p => {
+    const n = diffDays(p.date, today), nets = postNets(p).map(x => NET[x].label).join(" + ") || "Publication", titre = nets + " : " + (p.titre || "sans titre");
+    if (n < 0) push({ key: "plate:" + p.id, lv: "alert", icon: "alert", rank: 76 + p.priorite * 3, title: titre, text: "Publication prévue il y a " + plural(-n, "jour") + ", toujours « " + POST_STATUTS[p.statut].toLowerCase() + " ».", postId: p.id });
+    else if (n === 0) push({ key: "ptoday:" + p.id, lv: "warn", icon: "flame", rank: 72 + p.priorite * 2, title: titre, text: "À publier aujourd'hui" + (p.heure ? " à " + p.heure.replace(":", " h ") : "") + (p.statut !== "pret" ? " · pas encore prête (" + POST_STATUTS[p.statut].toLowerCase() + ")" : " · prête") + ".", postId: p.id });
+    else if (p.statut !== "pret" && n <= (p.priorite >= 3 ? 3 : p.priorite === 2 ? 1 : 0)) push({ key: "plead:" + p.id, lv: "info", icon: "cal", rank: 48 + p.priorite * 3 - n, title: titre, text: "Publication " + (n === 1 ? "demain" : "dans " + n + " jours") + " · encore au stade « " + POST_STATUTS[p.statut].toLowerCase() + " ».", postId: p.id });
+  });
+}
+function socialTick(now){
+  const today = todayStr(); let fired = false;
+  posts().filter(p => p.statut !== "publie" && p.date === today && p.heure && p.rappel !== false).forEach(p => {
+    const d = parseYmd(p.date), hm = p.heure.split(":"); d.setHours(+hm[0], +hm[1], 0, 0);
+    const due = d.getTime(), lead = DB.settings.leadMinutes * 60000;
+    if (now >= due - lead && now < due + 60000) fired = fireOnce("p:" + p.id + p.date + p.heure, "Publication " + (postNets(p).map(x => NET[x].label).join(" + ") || ""), (p.titre || "sans titre") + " — " + p.heure.replace(":", " h ")) || fired;
+  });
+  return fired;
+}
+
+/* ============ VUE : CALENDRIER (mois / semaine / agenda), présentation façon iPhone ============ */
+let calAnchor = todayStr(), calSel = todayStr(), extMemo = null;
+function calHidden(k){ return !!(UI.calHide && UI.calHide[k]); }
+/* tout ce qui tombe un jour donné : tâches (et occurrences à venir des récurrentes), publications, événements externes */
+function dayMap(start, end, only){
+  const map = {}, add = (d, o) => { if (d >= start && d <= end) (map[d] = map[d] || []).push(o); };
+  if (!only && !calHidden("tasks")) tasks().forEach(t => {
+    if (!t.echeance) return;
+    add(t.echeance, { kind: "task", id: t.id, titre: t.titre, heure: t.heure || "", color: taskColor(t), done: t.statut === "done", t: t });
+    if (t.recurrence && isOpen(t)) {
+      let d = nextOccurrence(t.echeance, t.recurrence), guard = 0;
+      while (d && d <= end && guard++ < 800) { add(d, { kind: "task", id: t.id, titre: t.titre, heure: t.heure || "", color: taskColor(t), ghost: true, t: t }); d = nextOccurrence(d, t.recurrence); }
+    }
+  });
+  if (only === "posts" || (!only && !calHidden("posts"))) posts().forEach(p => {
+    if (!p.date) return;
+    if (only && UI.socialNet && !postNets(p).includes(UI.socialNet)) return;
+    add(p.date, { kind: "post", id: p.id, titre: p.titre || "Publication sans titre", heure: p.heure || "", color: postColor(p), done: p.statut === "publie", p: p });
+  });
+  if (!only) {
+    const key = start + end + JSON.stringify(UI.calHide || {}) + calendars().map(c => c.id + c.updatedAt).join();
+    if (!extMemo || extMemo.key !== key) {
+      const list = [];
+      calendars().forEach(cal => { if (calHidden(cal.id)) return; calEvents(cal).forEach(ev => occurrences(ev, start, end).forEach(d => list.push([d, { kind: "ext", id: cal.id + "|" + ev.uid, titre: ev.titre, heure: ev.allDay || d !== ev.date && !ev.rrule ? "" : ev.time, fin: ev.endTime, allDay: ev.allDay, color: cal.couleur, ev: ev, cal: cal, day: d }]))); });
+      extMemo = { key: key, list: list };
+    }
+    extMemo.list.forEach(x => add(x[0], x[1]));
+  }
+  const rank = o => (o.ghost ? "2" : o.done ? "1" : "0") + (o.kind === "ext" && !o.heure ? "00:00" : o.heure || "99:99");
+  Object.keys(map).forEach(d => map[d].sort((a, b) => rank(a).localeCompare(rank(b))));
   return map;
 }
+const ITEM_ACTION = { task: "open-task", post: "open-post", ext: "open-ext" };
 function calChip(o){
-  const t = o.t;
-  return '<div class="cal-chip' + (o.ghost ? " ghost" : "") + (t.statut === "done" ? " done" : "") + '" style="--c:' + esc(taskColor(t)) + '" data-action="open-task" data-id="' + t.id + '"' + (o.ghost ? "" : ' draggable="true" data-drag="task"') + ' title="' + esc(t.titre) + '">' + (t.heure ? t.heure + " " : "") + esc(t.titre) + '</div>';
+  const drag = !o.ghost && o.kind !== "ext" ? ' draggable="true" data-drag="' + o.kind + '"' : "";
+  return '<div class="cal-chip' + (o.ghost ? " ghost" : "") + (o.done ? " done" : "") + '" style="--c:' + esc(o.color) + '" data-action="' + ITEM_ACTION[o.kind] + '" data-id="' + esc(o.id) + '" data-day="' + (o.day || "") + '"' + drag + ' title="' + esc(o.titre) + '">' + (o.heure ? o.heure + " " : "") + esc(o.titre) + '</div>';
+}
+/* ligne de journée : heure à gauche, barre de couleur, titre et précision */
+function agendaRow(o){
+  let sub = "", time = o.heure ? '<b>' + o.heure + '</b>' + (o.kind === "ext" && o.fin && o.fin !== o.heure ? o.fin : "") : (o.kind === "ext" ? "Journée" : "");
+  if (o.kind === "task") { const p = projectById(o.t.projetId); sub = [o.ghost ? "Occurrence à venir" : "", p ? p.nom : "", "Importance " + IMPORTANCE[o.t.importance].toLowerCase()].filter(Boolean).join(" · "); }
+  else if (o.kind === "post") sub = [postNets(o.p).map(n => NET[n].label).join(" + "), POST_STATUTS[o.p.statut], "Priorité " + PRIO[o.p.priorite || 2].toLowerCase()].filter(Boolean).join(" · ");
+  else sub = [o.cal.nom, o.ev.lieu].filter(Boolean).join(" · ");
+  return '<div class="ag-row' + (o.done ? " done" : "") + (o.ghost ? " ghost" : "") + '" style="--c:' + esc(o.color) + '" data-action="' + ITEM_ACTION[o.kind] + '" data-id="' + esc(o.id) + '" data-day="' + (o.day || "") + '">' +
+    '<div class="ag-time">' + time + '</div><div class="ag-bar"></div><div class="ag-main"><div class="ag-title">' + esc(o.titre) + '</div><div class="ag-sub">' + esc(sub) + '</div></div>' +
+    (o.kind === "task" && !o.ghost ? '<button class="chk imp-' + o.t.importance + (o.done ? " is-done" : "") + '" ' + (o.done ? 'style="background:var(--ic)" ' : "") + 'data-action="toggle-done" data-id="' + o.t.id + '" aria-label="' + (o.done ? "Rouvrir" : "Terminer") + '">' + (o.done ? ICON.check : "") + '</button>' : "") + '</div>';
+}
+function monthGrid(anchor, map, start, weeks, selectAction){
+  const a = parseYmd(anchor), today = todayStr();
+  let cells = "";
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = addDays(start, i), items = map[d] || [], dt = parseYmd(d);
+    cells += '<div class="cal-cell' + (dt.getMonth() === a.getMonth() ? "" : " other") + (d === today ? " today" : "") + (d === (selectAction === "soc-select" ? socSel : calSel) ? " sel" : "") + ([0, 6].includes(dt.getDay()) ? " we" : "") + '" data-action="' + selectAction + '" data-date="' + d + '" data-drop="day">' +
+      '<div class="cal-num">' + dt.getDate() + '</div>' + items.slice(0, 3).map(calChip).join("") + (items.length > 3 ? '<div class="cal-more">+' + (items.length - 3) + '</div>' : '') +
+      '<div class="cal-dots">' + items.slice(0, 4).map(o => '<i style="--c:' + esc(o.color) + (o.ghost || o.done ? ";opacity:.4" : "") + '"></i>').join("") + '</div></div>';
+  }
+  const ws = DB.settings.weekStart === 0 ? 0 : 1;
+  return '<div class="cal-head">' + Array.from({ length: 7 }, (_, i) => '<div>' + DAYS_SHORT[(ws + i) % 7] + '</div>').join("") + '</div><div class="cal-grid">' + cells + '</div>';
+}
+function monthRange(anchor){
+  const a = parseYmd(anchor), first = ymd(new Date(a.getFullYear(), a.getMonth(), 1)), start = startOfWeek(first), lastDay = ymd(new Date(a.getFullYear(), a.getMonth() + 1, 0));
+  const weeks = Math.ceil((diffDays(lastDay, start) + 1) / 7);
+  return { start: start, weeks: weeks, end: addDays(start, weeks * 7 - 1) };
 }
 function renderCalendrier(){
   const mode = UI.calMode, today = todayStr(), a = parseYmd(calAnchor);
   let title, body;
-  const weekStart = DB.settings.weekStart === 0 ? 0 : 1;
-  const headDays = Array.from({ length: 7 }, (_, i) => DAYS_SHORT[(weekStart + i) % 7]);
+  const srcs = [["tasks", "Tâches", "var(--brass)"], ["posts", "Publications", NET.instagram.c]].concat(calendars().map(c => [c.id, c.nom, c.couleur]));
+  const legend = '<div class="legend">' + srcs.map(s => '<button class="chip' + (calHidden(s[0]) ? " off" : "") + '" data-action="cal-toggle-src" data-v="' + esc(s[0]) + '"><i class="pdot" style="--c:' + esc(s[2]) + '"></i>' + esc(s[1]) + '</button>').join("") +
+    '<button class="chip" data-action="manage-calendars">' + (calendars().length ? "Gérer…" : "+ Outlook / .ics") + '</button></div>';
   if (mode === "mois") {
     title = cap(MONTHS[a.getMonth()]) + " " + a.getFullYear();
-    const first = ymd(new Date(a.getFullYear(), a.getMonth(), 1)), start = startOfWeek(first);
-    const lastDay = ymd(new Date(a.getFullYear(), a.getMonth() + 1, 0));
-    const weeks = Math.ceil((diffDays(lastDay, start) + 1) / 7), end = addDays(start, weeks * 7 - 1), map = dayMap(start, end);
-    let cells = "";
-    for (let i = 0; i < weeks * 7; i++) {
-      const d = addDays(start, i), items = map[d] || [], inMonth = parseYmd(d).getMonth() === a.getMonth();
-      cells += '<div class="cal-cell' + (inMonth ? "" : " other") + (d === today ? " today" : "") + (d === calSel ? " sel" : "") + '" data-action="cal-select" data-date="' + d + '" data-drop="day">' +
-        '<div class="cal-num">' + parseYmd(d).getDate() + '</div>' + items.slice(0, 3).map(calChip).join("") + (items.length > 3 ? '<div class="cal-more">+' + (items.length - 3) + '</div>' : '') +
-        '<div class="cal-dots">' + items.slice(0, 4).map(o => '<i style="--c:' + esc(taskColor(o.t)) + (o.ghost || o.t.statut === "done" ? ";opacity:.4" : "") + '"></i>').join("") + '</div></div>';
-    }
-    body = '<div class="cal-layout"><div><div class="cal-head">' + headDays.map(d => '<div>' + d + '</div>').join("") + '</div><div class="cal-grid">' + cells + '</div></div>' + dayPanel(map[calSel] || []) + '</div>';
+    const r = monthRange(calAnchor), map = dayMap(r.start, r.end);
+    body = '<div class="cal-layout"><div>' + monthGrid(calAnchor, map, r.start, r.weeks, "cal-select") + '</div>' + dayPanel(map[calSel] || []) + '</div>';
   } else if (mode === "semaine") {
     const start = startOfWeek(calAnchor), end = addDays(start, 6), map = dayMap(start, end), s = parseYmd(start), e = parseYmd(end);
     title = s.getDate() + (s.getMonth() !== e.getMonth() ? " " + MONTHS_SHORT[s.getMonth()] : "") + " – " + e.getDate() + " " + MONTHS[e.getMonth()] + " " + e.getFullYear();
     body = '<div class="wk-grid">' + Array.from({ length: 7 }, (_, i) => {
       const d = addDays(start, i), items = map[d] || [];
       return '<div class="wk-col' + (d === today ? " today" : "") + '" data-drop="day" data-date="' + d + '"><div class="wk-day" data-action="new-task" data-date="' + d + '" title="Ajouter une tâche ce jour"><span>' + DAYS_SHORT[parseYmd(d).getDay()] + " " + parseYmd(d).getDate() + '</span><span>' + (items.length || "+") + '</span></div>' +
-        items.map(o => o.ghost ? calChip(o) + '<div style="height:6px"></div>' : kcardHtml(o.t, true)).join("") + '</div>';
+        items.map(o => '<div style="margin-bottom:5px">' + calChip(o).replace('class="cal-chip', 'class="cal-chip wk-chip') + '</div>').join("") + '</div>';
     }).join("") + '</div>';
   } else {
     title = "Agenda";
-    const end = addDays(today, 60), map = dayMap(today, end), late = sortTasks(tasks().filter(isLate), "due"), days = Object.keys(map).sort();
+    const map = dayMap(today, addDays(today, 60)), late = sortTasks(calHidden("tasks") ? [] : tasks().filter(isLate), "due"), days = Object.keys(map).sort();
     body = (late.length ? '<div class="group-head" style="color:var(--brick)">En retard <span style="font-weight:500">' + late.length + '</span></div>' + taskListHtml(late) : '') +
-      days.map(d => '<div class="group-head">' + esc(cap(fmtDateLong(d))) + (d === today ? " · aujourd'hui" : "") + '</div>' +
-        '<div class="task-list">' + map[d].map(o => o.ghost ? '<div class="task" data-action="open-task" data-id="' + o.t.id + '" style="opacity:.6"><span style="width:21px;display:inline-flex;justify-content:center;color:var(--muted)"><span style="width:14px;display:inline-flex">' + ICON.repeat + '</span></span><div class="task-body"><div class="task-title">' + esc(o.t.titre) + '</div><div class="task-meta">Occurrence à venir · ' + esc(RECURRENCES[o.t.recurrence].toLowerCase()) + '</div></div></div>' : taskRow(o.t, { noDue: !o.t.heure })).join("") + '</div>').join("") ||
-      emptyState("Rien dans les 60 prochains jours", "Les tâches qui ont une échéance apparaîtront ici, jour par jour.", "");
-    if (!late.length && !days.length) body = emptyState("Rien dans les 60 prochains jours", "Les tâches qui ont une échéance apparaîtront ici, jour par jour.", "");
+      days.map(d => '<div class="group-head">' + esc(cap(fmtDateLong(d))) + (d === today ? " · aujourd'hui" : "") + '</div>' + map[d].map(agendaRow).join("")).join("");
+    if (!late.length && !days.length) body = emptyState("Rien dans les 60 prochains jours", "Tâches datées, publications et événements des calendriers externes apparaîtront ici, jour par jour.", "");
   }
-  return '<div class="row-between"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 class="page-title cal-title" style="margin-right:6px">' + esc(title) + '</h1>' +
+  return '<div class="row-between"><div class="cal-headline" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 class="page-title cal-title" style="margin-right:6px">' + esc(title) + '</h1>' +
       (mode === "agenda" ? "" : '<button class="icon-btn" data-action="cal-nav" data-v="-1" aria-label="Précédent">' + ICON.chevL + '</button><button class="btn btn-sm" data-action="cal-nav" data-v="0">Aujourd\'hui</button><button class="icon-btn" data-action="cal-nav" data-v="1" aria-label="Suivant">' + ICON.chevR + '</button>') + '</div>' +
     '<div class="header-actions">' + segHtml("set-cal-mode", [["mois", "Mois"], ["semaine", "Semaine"], ["agenda", "Agenda"]], mode) +
-      '<button class="btn btn-primary primary hide-mobile" data-action="new-task" data-date="' + (mode === "mois" ? calSel : "") + '">' + ICON.plus + 'Nouvelle tâche</button></div></div>' + body;
+      '<button class="btn btn-primary primary hide-mobile" data-action="new-task" data-date="' + (mode === "mois" ? calSel : "") + '">' + ICON.plus + 'Nouvelle tâche</button></div></div>' + legend + body;
 }
 function dayPanel(items){
-  const real = items.filter(o => !o.ghost), ghosts = items.filter(o => o.ghost);
-  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div style="font-weight:700;font-size:14.5px">' + esc(cap(fmtDateLong(calSel))) + '</div>' +
+  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div><div style="font-weight:700;font-size:15px">' + esc(cap(fmtDateLong(calSel))) + '</div><div class="desc" style="margin:0">' + (calSel === todayStr() ? "Aujourd'hui · " : "") + (items.length ? plural(items.length, "élément") : "journée libre") + '</div></div>' +
     '<button class="icon-btn" data-action="new-task" data-date="' + calSel + '" aria-label="Ajouter une tâche ce jour" title="Ajouter une tâche ce jour">' + ICON.plus + '</button></div>' +
-    (real.length ? taskListHtml(real.map(o => o.t), { noDue: true }) : '<div class="desc">Aucune tâche ce jour.</div>') +
-    ghosts.map(o => '<div class="desc" style="display:flex;gap:6px;align-items:center;padding:6px 8px"><span style="width:13px;display:inline-flex">' + ICON.repeat + '</span>' + esc(o.t.titre) + ' (occurrence à venir)</div>').join("") +
-    '<p class="desc" style="margin:10px 0 0">Glisse une tâche sur un autre jour pour la déplacer.</p></div>';
+    (items.length ? items.map(agendaRow).join("") : '<div class="desc" style="padding:14px 0">Rien de prévu.</div>') + '</div>';
+}
+function openExtEvent(id, day){
+  const parts = id.split("|"), cal = byId("calendars", parts[0]), ev = cal && calEvents(cal).find(e => e.uid === parts.slice(1).join("|"));
+  if (!ev) return;
+  const when = ev.allDay ? "Toute la journée" : ev.time.replace(":", " h ") + (ev.endTime ? " – " + ev.endTime.replace(":", " h ") : "");
+  openModal('<h3>' + esc(ev.titre) + '</h3><p class="lead">' + esc(cap(fmtDateLong(day || ev.date))) + ' · ' + esc(when) + '</p>' + (ev.lieu ? '<p class="lead">Lieu : ' + esc(ev.lieu) + '</p>' : '') +
+    '<p class="desc" style="display:flex;align-items:center;gap:7px"><i class="pdot" style="--c:' + esc(cal.couleur) + '"></i>' + esc(cal.nom) + ' · lecture seule' + (ev.rrule ? " · événement récurrent" : "") + '</p>' +
+    '<div class="modal-actions"><button class="btn" data-action="ext-to-task" data-title="' + esc(ev.titre) + '" data-date="' + (day || ev.date) + '" data-time="' + (ev.allDay ? "" : ev.time) + '">Créer une tâche liée</button><button class="btn btn-primary primary" data-action="close-modal">Fermer</button></div>');
 }
 
-/* ============ VUE : PROJETS ============ */
+/* ============ VUE : PROJETS (dossiers, aperçu visuel, tableau blanc) ============ */
 let projectOpen = null;
 function projectStats(id){
   const list = tasks().filter(t => t.projetId === id), done = list.filter(t => t.statut === "done").length;
   return { total: list.length, done: done, open: list.length - done, late: list.filter(isLate).length, pct: list.length ? Math.round(done / list.length * 100) : 0 };
+}
+function ringSvg(pct, color){
+  const c = 2 * Math.PI * 36;
+  return '<svg class="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="var(--paper-alt)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="' + esc(color) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 43 43)"/><text x="43" y="50" text-anchor="middle">' + pct + '%</text></svg>';
 }
 function renderProjets(){
   const p = projectById(projectOpen);
@@ -1984,28 +2367,362 @@ function renderProjets(){
   projectOpen = null;
   const all = projects(), act = all.filter(x => x.statut !== "archive"), arch = all.filter(x => x.statut === "archive");
   const card = (x) => {
-    const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null;
-    return '<div class="card proj-card" style="--c:' + esc(x.couleur) + '" data-action="open-project" data-id="' + x.id + '">' +
+    const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null, nn = notes().filter(k => k.scope === x.id).length;
+    const next = sortTasks(tasks().filter(t => t.projetId === x.id && isOpen(t)), "smart")[0];
+    return '<div class="card proj-card folder" style="--c:' + esc(x.couleur) + '" data-action="open-project" data-id="' + x.id + '">' +
       '<div class="proj-name"><span>' + esc(x.nom) + '</span>' + (st.late ? '<span class="pill" style="background:var(--brick-soft);color:var(--brick)">' + st.late + ' en retard</span>' : '') + '</div>' +
-      '<div class="proj-desc">' + esc(x.description || "") + '</div><div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
-      '<div class="proj-foot"><span>' + st.done + '/' + st.total + ' terminées · ' + st.pct + '%</span><span' + (n !== null && n < 0 && st.open ? ' style="color:var(--brick);font-weight:600"' : '') + '>' + (x.echeance ? esc(relDate(x.echeance)) : "") + '</span></div></div>';
+      '<div class="proj-desc">' + (next ? "Prochaine : " + esc(next.titre) : esc(x.description || "Aucune tâche ouverte")) + '</div><div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
+      '<div class="proj-foot"><span>' + st.done + '/' + st.total + ' tâches · ' + plural(nn, "note") + '</span><span' + (n !== null && n < 0 && st.open ? ' style="color:var(--brick);font-weight:600"' : '') + '>' + (x.echeance ? esc(relDate(x.echeance)) : "") + '</span></div></div>';
   };
   return '<div class="row-between"><h1 class="page-title">Projets</h1><div class="header-actions"><button class="btn btn-primary primary" data-action="new-project">' + ICON.plus + 'Nouveau projet</button></div></div>' +
-    (act.length ? '<div class="proj-grid">' + act.map(card).join("") + '</div>' : emptyState("Aucun projet", "Un projet regroupe des tâches, avec une couleur, une échéance et un avancement.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>')) +
+    (act.length ? '<div class="proj-grid">' + act.map(card).join("") + '</div>' : emptyState("Aucun projet", "Un projet est un dossier : ses tâches, un aperçu visuel de l'avancement et un tableau blanc pour noter les idées.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>')) +
     (arch.length ? '<div class="section-title">Archivés <span class="count">' + arch.length + '</span></div><div class="proj-grid" style="opacity:.7">' + arch.map(card).join("") + '</div>' : '');
 }
 function renderProjectDetail(p){
-  const st = projectStats(p.id), list = tasks().filter(t => t.projetId === p.id);
-  const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done");
+  const st = projectStats(p.id), list = tasks().filter(t => t.projetId === p.id), tab = ["apercu", "taches", "tableau"].includes(UI.projTab) ? UI.projTab : "apercu";
+  const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done"), pn = notes().filter(k => k.scope === p.id);
+  let body;
+  if (tab === "apercu") {
+    const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, byImp = [4, 3, 2, 1].map(i => [i, open.filter(t => t.importance === i).length]), tot = open.length || 1;
+    const tile = (label, val, cls) => '<div class="card"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div></div>';
+    body = '<div class="ov-grid"><div>' +
+      '<div class="card" style="display:flex;gap:18px;align-items:center">' + ringSvg(st.pct, p.couleur) + '<div style="min-width:0"><div style="font-weight:700;font-size:15px">' + (st.total ? st.done + " tâche" + (st.done > 1 ? "s" : "") + " terminée" + (st.done > 1 ? "s" : "") + " sur " + st.total : "Aucune tâche pour l'instant") + '</div>' +
+        '<div class="desc">' + (p.echeance ? (n < 0 ? '<span style="color:var(--brick);font-weight:600">Échéance dépassée de ' + plural(-n, "jour") + '</span>' : n === 0 ? "Échéance aujourd'hui" : "Échéance dans " + plural(n, "jour") + " (" + esc(fmtDate(p.echeance, true)) + ")") : "Sans échéance") + '</div>' + (p.description ? '<div class="desc" style="margin-top:6px">' + esc(p.description) + '</div>' : '') + '</div></div>' +
+      '<div class="metrics-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0">' + tile("Ouvertes", st.open) + tile("En retard", st.late, st.late ? "neg" : "") + tile("Notes", pn.length) + '</div>' +
+      '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:10px">Ce qui reste, par importance</div><div class="bars">' + byImp.map(x => '<i style="width:' + (x[1] / tot * 100) + '%;background:' + IMP_COLOR[x[0]] + '"></i>').join("") + '</div>' +
+        '<div class="task-meta" style="margin-top:9px">' + byImp.map(x => '<span class="m"><i class="pdot" style="--c:' + IMP_COLOR[x[0]] + '"></i>' + IMPORTANCE[x[0]] + " " + x[1] + '</span>').join("") + '</div></div>' +
+      '</div><div>' +
+      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14px">À faire en priorité</div><button class="link-btn" data-action="set-proj-tab" data-v="taches" style="padding:0">Tout voir</button></div>' + (open.length ? taskListHtml(open.slice(0, 5), { noProject: true }) : '<div class="desc" style="padding:8px 0">Aucune tâche ouverte.</div>') + '</div>' +
+      '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;font-size:14px">Dernières idées</div><button class="link-btn" data-action="set-proj-tab" data-v="tableau" style="padding:0">Ouvrir le tableau blanc</button></div>' +
+        (pn.length ? pn.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).slice(0, 4).map(k => '<div class="tag" style="--c:' + esc(k.couleur) + ';display:block;white-space:normal;border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:12.5px">' + esc((k.texte || "Note vide").slice(0, 140)) + '</div>').join("") : '<div class="desc">Le tableau blanc est vide. Note-y idées, liens et pistes.</div>') + '</div>' +
+      '</div></div>';
+  } else if (tab === "taches") {
+    body = quickAddHtml("qa-projet", "Ajouter une tâche à ce projet…", 'data-project="' + p.id + '"') +
+      '<div class="section-title">À faire <span class="count">' + open.length + '</span></div>' + (open.length ? taskListHtml(open, { noProject: true }) : '<div class="desc" style="padding:4px 8px">Aucune tâche ouverte.</div>') +
+      (done.length ? '<div class="section-title">Terminées <span class="count">' + done.length + '</span></div>' + taskListHtml(done.slice(0, 20), { noProject: true }) : '');
+  } else {
+    body = '<div class="wb-tools"><button class="btn btn-sm btn-primary primary" data-action="wb-add" data-kind="note">' + ICON.plus + 'Note</button><button class="btn btn-sm" data-action="wb-add" data-kind="titre">Titre</button>' +
+      '<div class="swatches" id="wb-colors">' + ["#FFD60A", "#FF9F0A", "#FF375F", "#BF5AF2", "#0A84FF", "#30D158", "#AC8E68"].map(c => '<button type="button" class="swatch' + (c === wbColor ? " selected" : "") + '" style="background:' + c + ';width:22px;height:22px" data-action="wb-color" data-color="' + c + '" aria-label="Couleur ' + c + '"></button>').join("") + '</div>' +
+      '<span class="desc" style="margin:0">Double-clic sur le fond pour poser une note · glisse la barre du haut pour déplacer · coin bas-droit pour élargir</span></div>' +
+      '<div class="board-wrap" id="board-wrap"><div class="board" id="board" data-scope="' + p.id + '">' + pn.map(noteHtml).join("") + '</div></div>';
+  }
   return '<button class="link-btn" data-action="close-project" style="margin-bottom:8px;display:inline-flex;align-items:center;gap:4px"><span style="width:13px;display:inline-flex">' + ICON.chevL + '</span>Tous les projets</button>' +
-    '<div class="row-between"><div><h1 class="page-title" style="display:flex;align-items:center;gap:10px"><i class="pdot" style="--c:' + esc(p.couleur) + ';width:13px;height:13px"></i>' + esc(p.nom) + '</h1>' +
-      '<p class="page-sub">' + (p.statut === "archive" ? "Archivé · " : "") + (p.echeance ? "Échéance : " + esc(fmtDate(p.echeance, true)) + " (" + esc(relDate(p.echeance).toLowerCase()) + ")" : "Sans échéance") + (p.description ? " · " + esc(p.description) : "") + '</p></div>' +
-      '<div class="header-actions"><button class="btn" data-action="edit-project" data-id="' + p.id + '">' + ICON.edit + 'Modifier</button><button class="btn btn-primary primary hide-mobile" data-action="new-task" data-project="' + p.id + '">' + ICON.plus + 'Nouvelle tâche</button></div></div>' +
-    '<div class="card" style="--c:' + esc(p.couleur) + ';margin-bottom:1.2rem"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><b>' + st.pct + ' % terminé</b><span class="desc" style="margin:0">' + plural(st.open, "ouverte") + ' · ' + plural(st.done, "terminée") + (st.late ? ' · <span style="color:var(--brick)">' + st.late + ' en retard</span>' : '') + '</span></div><div class="progress"><i style="width:' + st.pct + '%"></i></div></div>' +
-    quickAddHtml("qa-projet", "Ajouter une tâche à ce projet…", 'data-project="' + p.id + '"') +
-    '<div class="section-title">À faire <span class="count">' + open.length + '</span></div>' + (open.length ? taskListHtml(open, { noProject: true }) : '<div class="desc" style="padding:4px 8px">Aucune tâche ouverte.</div>') +
-    (done.length ? '<div class="section-title">Terminées <span class="count">' + done.length + '</span></div>' + taskListHtml(done.slice(0, 20), { noProject: true }) : '');
+    '<div class="row-between"><div><h1 class="page-title" style="display:flex;align-items:center;gap:10px"><i class="pdot" style="--c:' + esc(p.couleur) + ';width:13px;height:13px"></i>' + esc(p.nom) + '</h1></div>' +
+      '<div class="header-actions">' + segHtml("set-proj-tab", [["apercu", "Aperçu"], ["taches", "Tâches"], ["tableau", "Tableau blanc"]], tab) + '<button class="btn" data-action="edit-project" data-id="' + p.id + '">' + ICON.edit + 'Modifier</button></div></div>' + body;
 }
+
+/* ---- tableau blanc : notes libres, déplacées au doigt ou à la souris ---- */
+let wbColor = "#FFD60A", wbSaveTimer = null, wbScroll = {};
+function noteHtml(k){
+  return '<div class="wb-note' + (k.kind === "titre" ? " titre" : "") + '" data-id="' + k.id + '" style="left:' + (k.x || 0) + 'px;top:' + (k.y || 0) + 'px;width:' + (k.w || 200) + 'px;--c:' + esc(k.couleur || "#FFD60A") + '">' +
+    '<div class="wb-bar"><div class="grip"></div><button data-action="wb-recolor" data-id="' + k.id + '" aria-label="Changer la couleur" title="Appliquer la couleur choisie"><i class="pdot" style="--c:' + esc(k.couleur || "#FFD60A") + ';width:10px;height:10px"></i></button><button data-action="wb-del" data-id="' + k.id + '" aria-label="Supprimer la note" title="Supprimer">' + ICON.trash + '</button></div>' +
+    '<textarea data-note="' + k.id + '" rows="1" placeholder="' + (k.kind === "titre" ? "Titre" : "Écris ici…") + '">' + esc(k.texte || "") + '</textarea><div class="wb-size"></div></div>';
+}
+function autoGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+function afterRender(){
+  document.querySelectorAll("#view textarea[data-note], #view textarea[data-qn]").forEach(autoGrow);
+  const wrap = document.getElementById("board-wrap");
+  if (wrap && projectOpen && wbScroll[projectOpen]) { wrap.scrollLeft = wbScroll[projectOpen][0]; wrap.scrollTop = wbScroll[projectOpen][1]; }
+}
+function rememberBoardScroll(){ const wrap = document.getElementById("board-wrap"); if (wrap && projectOpen) wbScroll[projectOpen] = [wrap.scrollLeft, wrap.scrollTop]; }
+function addBoardNote(kind, x, y){
+  const wrap = document.getElementById("board-wrap"); if (!wrap || !projectOpen) return;
+  const n = notes().filter(k => k.scope === projectOpen).length;
+  const k = upsert("notes", { id: uid("n"), scope: projectOpen, kind: kind || "note", texte: "", couleur: wbColor, w: kind === "titre" ? 320 : 200,
+    x: Math.max(8, Math.round(x != null ? x : wrap.scrollLeft + 30 + (n % 6) * 26)), y: Math.max(8, Math.round(y != null ? y : wrap.scrollTop + 30 + (n % 6) * 26)), createdAt: Date.now() });
+  commit("notes"); rememberBoardScroll(); render();
+  const ta = document.querySelector('textarea[data-note="' + k.id + '"]'); if (ta) ta.focus();
+}
+function queueNoteSave(){ clearTimeout(wbSaveTimer); wbSaveTimer = setTimeout(() => commit("notes"), 700); }
+(function boardPointer(){
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    const grip = e.target.closest && (e.target.closest(".wb-bar .grip") || e.target.closest(".wb-size"));
+    if (!grip) return;
+    const el = grip.closest(".wb-note"), k = byId("notes", el.dataset.id); if (!k) return;
+    e.preventDefault();
+    drag = { el: el, k: k, size: grip.classList.contains("wb-size"), sx: e.clientX, sy: e.clientY, x: k.x || 0, y: k.y || 0, w: k.w || 200 };
+    el.classList.add("moving");
+    try { grip.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (drag.size) { drag.k.w = Math.max(120, Math.min(640, Math.round(drag.w + dx))); drag.el.style.width = drag.k.w + "px"; const ta = drag.el.querySelector("textarea"); if (ta) autoGrow(ta); }
+    else { drag.k.x = Math.max(0, Math.min(3000, Math.round(drag.x + dx))); drag.k.y = Math.max(0, Math.min(2100, Math.round(drag.y + dy))); drag.el.style.left = drag.k.x + "px"; drag.el.style.top = drag.k.y + "px"; }
+  });
+  const end = () => { if (!drag) return; drag.el.classList.remove("moving"); upsert("notes", drag.k); commit("notes"); drag = null; };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("dblclick", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("board")) return;
+    const r = e.target.getBoundingClientRect(); addBoardNote("note", e.clientX - r.left - 20, e.clientY - r.top - 12);
+  });
+})();
+
+/* ============ VUE : FACTURES (tableau personnalisable) ============ */
+const COL_TYPES = { text: "Texte", date: "Date", amount: "Montant (€)", status: "Statut (liste)" };
+const DEFAULT_INV_COLS = [
+  { id: "sujet", label: "Sujet", type: "text" }, { id: "client", label: "Client", type: "text" }, { id: "presta", label: "Prestataire", type: "text" },
+  { id: "numero", label: "N° de facture", type: "text" }, { id: "date", label: "Date", type: "date" }, { id: "montant", label: "Montant", type: "amount" },
+  { id: "statut", label: "Statut", type: "status", options: [{ label: "À envoyer", c: "#8E8E93" }, { label: "Envoyée", c: "#0A84FF" }, { label: "Payée", c: "#30D158" }, { label: "En retard", c: "#FF453A" }] }
+];
+function invCols(){ const d = byId("docs", "factures"); return d && Array.isArray(d.columns) ? d.columns : DEFAULT_INV_COLS; }
+function saveInvCols(cols){ upsert("docs", { id: "factures", columns: cols }); commit("docs"); }
+function amountOf(v){ const n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEuro(n){ return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+function invRows(){
+  const cols = invCols(), q = norm((UI.invFilter || "").trim());
+  let rows = invoices().slice().sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+  if (q) rows = rows.filter(r => norm(cols.map(c => (r.cells || {})[c.id] || "").join(" ")).includes(q));
+  const s = UI.invSort, col = s && cols.find(c => c.id === s.col);
+  if (col) rows.sort((a, b) => {
+    const va = (a.cells || {})[col.id] || "", vb = (b.cells || {})[col.id] || "";
+    const r = col.type === "amount" ? amountOf(va) - amountOf(vb) : String(va).localeCompare(String(vb), "fr", { numeric: true });
+    return s.dir === "desc" ? -r : r;
+  });
+  return rows;
+}
+function cellHtml(row, col){
+  const v = (row.cells || {})[col.id] || "", attr = ' data-cell="' + row.id + '" data-col="' + col.id + '" aria-label="' + esc(col.label) + '"';
+  if (col.type === "status") {
+    const opts = col.options || [], cur = opts.find(o => o.label === v);
+    return '<select class="st"' + attr + ' style="--c:' + esc(cur ? cur.c : "var(--muted)") + '"><option value="">—</option>' + opts.map(o => '<option' + (o.label === v ? " selected" : "") + '>' + esc(o.label) + '</option>').join("") + (v && !cur ? '<option selected>' + esc(v) + '</option>' : "") + '</select>';
+  }
+  if (col.type === "date") return '<input type="date"' + attr + ' value="' + esc(v) + '">';
+  if (col.type === "amount") return '<input type="text" inputmode="decimal" class="amount"' + attr + ' value="' + esc(v) + '" placeholder="0,00">';
+  return '<input type="text"' + attr + ' value="' + esc(v) + '" size="' + Math.max(10, Math.min(34, String(v).length + 1)) + '" autocomplete="off">';
+}
+function renderFactures(){
+  const cols = invCols(), rows = invRows(), all = invoices(), s = UI.invSort || {};
+  const grip = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+  const head = '<tr><th class="narrow"></th>' + cols.map(c => '<th><div class="th-in"><button class="th-label" data-action="inv-sort" data-col="' + c.id + '" title="Trier">' + esc(c.label) + (s.col === c.id ? (s.dir === "desc" ? " ↓" : " ↑") : "") + '</button>' +
+    '<button class="icon-btn" data-action="inv-col" data-col="' + c.id + '" aria-label="Modifier la colonne ' + esc(c.label) + '" title="Modifier la colonne">' + ICON.edit.replace("<svg", '<svg style="width:13px;height:13px"') + '</button></div></th>').join("") +
+    '<th class="narrow"><button class="icon-btn" data-action="inv-col" data-col="" aria-label="Ajouter une colonne" title="Ajouter une colonne">' + ICON.plus + '</button></th></tr>';
+  const body = rows.map(r => '<tr data-drop="row" data-id="' + r.id + '"><td class="narrow"><span class="handle" draggable="true" data-drag="row" data-id="' + r.id + '" title="Glisser pour réordonner">' + grip + '</span></td>' + cols.map(c => '<td>' + cellHtml(r, c) + '</td>').join("") +
+    '<td class="narrow"><button class="icon-btn" data-action="inv-del" data-id="' + r.id + '" aria-label="Supprimer la ligne" title="Supprimer la ligne">' + ICON.trash + '</button></td></tr>').join("");
+  const amountCols = cols.filter(c => c.type === "amount");
+  const foot = rows.length && amountCols.length ? '<tfoot><tr><td></td>' + cols.map((c, i) => '<td' + (c.type === "amount" ? ' style="text-align:right"' : '') + '>' + (c.type === "amount" ? fmtEuro(rows.reduce((t, r) => t + amountOf((r.cells || {})[c.id]), 0)) : i === 0 ? plural(rows.length, "ligne") : "") + '</td>').join("") + '<td></td></tr></tfoot>' : "";
+  const stCol = cols.find(c => c.type === "status"), amt = amountCols[0];
+  const recap = stCol && all.length ? '<div class="legend" style="margin:0 0 12px">' + (stCol.options || []).map(o => { const list = all.filter(r => (r.cells || {})[stCol.id] === o.label); return list.length ? '<span class="tag" style="--c:' + esc(o.c) + ';padding:4px 11px;font-size:12px">' + esc(o.label) + " · " + list.length + (amt ? " · " + fmtEuro(list.reduce((t, r) => t + amountOf((r.cells || {})[amt.id]), 0)) : "") + '</span>' : ""; }).join("") + '</div>' : "";
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Factures</h1><p class="page-sub">Tableau libre : renomme, ajoute, déplace ou supprime les colonnes ; clique un en-tête pour trier.</p></div>' +
+    '<div class="header-actions"><button class="btn" data-action="inv-csv">Exporter en CSV</button><button class="btn btn-primary primary hide-mobile" data-action="inv-add">' + ICON.plus + 'Nouvelle ligne</button></div></div>' +
+    '<div class="toolbar" style="margin-top:0"><input type="search" class="inp grow" id="inv-search" placeholder="Rechercher dans le tableau…" value="' + esc(UI.invFilter || "") + '">' + (UI.invSort ? '<button class="btn btn-sm" data-action="inv-sort" data-col="">Ordre manuel</button>' : "") + '</div>' + recap +
+    (all.length ? '<div class="tbl-wrap"><table class="tbl"><thead>' + head + '</thead><tbody id="inv-body">' + (body || '<tr><td colspan="' + (cols.length + 2) + '" style="padding:18px;color:var(--muted);text-align:center">Aucune ligne ne correspond à la recherche.</td></tr>') + '</tbody>' + foot + '</table></div>' +
+      '<button class="link-btn" data-action="inv-add" style="margin-top:10px">+ Ajouter une ligne</button>'
+      : emptyState("Aucune facture", "Colonnes de départ : " + cols.map(c => esc(c.label)).join(", ") + ". Tout est modifiable ensuite.", '<button class="btn btn-primary primary" data-action="inv-add">Ajouter la première ligne</button>'));
+}
+function addInvoiceRow(){
+  const max = invoices().reduce((m, r) => Math.max(m, r.ordre || 0), 0), cols = invCols(), cells = {};
+  const dc = cols.find(c => c.type === "date"), sc = cols.find(c => c.type === "status");
+  if (dc) cells[dc.id] = todayStr();
+  if (sc && sc.options && sc.options[0]) cells[sc.id] = sc.options[0].label;
+  const r = upsert("invoices", { id: uid("f"), cells: cells, ordre: max + 1, createdAt: Date.now() });
+  UI.invFilter = ""; UI.invSort = null; saveUI();
+  commit("invoices"); render();
+  const first = document.querySelector('[data-cell="' + r.id + '"]'); if (first) { first.focus(); first.scrollIntoView({ block: "nearest" }); }
+}
+function moveInvoiceRow(id, beforeId){
+  if (id === beforeId) { render(); return; }
+  const rows = invoices().slice().sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || (a.createdAt || 0) - (b.createdAt || 0)), from = rows.findIndex(r => r.id === id);
+  if (from < 0) return;
+  const moved = rows.splice(from, 1)[0], to = rows.findIndex(r => r.id === beforeId);
+  rows.splice(to < 0 ? rows.length : to, 0, moved);
+  rows.forEach((r, i) => { if (r.ordre !== i + 1) { r.ordre = i + 1; upsert("invoices", r); } });
+  UI.invSort = null; saveUI(); commit("invoices"); render();
+}
+function openColumnForm(colId){
+  const cols = invCols(), col = cols.find(c => c.id === colId), d = col || { label: "", type: "text", options: [] }, idx = cols.indexOf(col);
+  const optRow = (o) => '<div class="opt-row"><input type="text" class="opt-label" value="' + esc(o.label) + '" placeholder="Libellé"><input type="color" class="opt-color" value="' + esc(/^#[0-9a-f]{6}$/i.test(o.c) ? o.c : "#8E8E93") + '" aria-label="Couleur"><button type="button" class="icon-btn" data-action="opt-del" aria-label="Retirer">' + ICON.trash + '</button></div>';
+  openModal('<h3>' + (col ? "Modifier la colonne" : "Nouvelle colonne") + '</h3>' +
+    '<div class="field"><label for="col-label">Nom</label><input type="text" id="col-label" value="' + esc(d.label) + '" placeholder="ex. Date d\'échéance" autocomplete="off"></div>' +
+    '<div class="field"><label for="col-type">Type</label>' + selectHtml('id="col-type"', Object.entries(COL_TYPES), d.type) + '</div>' +
+    '<div class="field" id="col-opts-wrap" style="display:' + (d.type === "status" ? "" : "none") + '"><span class="flabel">Valeurs possibles</span><div id="col-opts">' + ((d.options && d.options.length ? d.options : [{ label: "", c: "#8E8E93" }]).map(optRow).join("")) + '</div><button type="button" class="link-btn" data-action="opt-add">+ Ajouter une valeur</button></div>' +
+    (col ? '<div class="field"><span class="flabel">Position</span><div class="chips"><button type="button" class="chip" data-action="col-move" data-col="' + col.id + '" data-v="-1"' + (idx === 0 ? " disabled" : "") + '>← Vers la gauche</button><button type="button" class="chip" data-action="col-move" data-col="' + col.id + '" data-v="1"' + (idx === cols.length - 1 ? " disabled" : "") + '>Vers la droite →</button></div></div>' : "") +
+    '<div class="modal-actions">' + (col ? '<div class="left"><button class="btn btn-danger danger" data-action="col-del" data-col="' + col.id + '">Supprimer</button></div>' : "") +
+    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="col-save" data-col="' + (col ? col.id : "") + '">Enregistrer</button></div>', "sticky");
+  window.__optRow = optRow;
+  if (!col && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("col-label"); if (i) i.focus(); }, 60);
+}
+function saveColumn(colId){
+  const label = document.getElementById("col-label").value.trim(), type = document.getElementById("col-type").value;
+  if (!label) { toast("Donne un nom à la colonne.", "error"); return; }
+  const cols = JSON.parse(JSON.stringify(invCols())), col = cols.find(c => c.id === colId) || { id: uid("col") };
+  col.label = label; col.type = type;
+  if (type === "status") col.options = Array.from(document.querySelectorAll("#col-opts .opt-row")).map(r => ({ label: r.querySelector(".opt-label").value.trim(), c: r.querySelector(".opt-color").value })).filter(o => o.label);
+  else delete col.options;
+  if (!cols.includes(col)) cols.push(col);
+  saveInvCols(cols); closeModal(); render();
+}
+function exportInvoicesCSV(){
+  const cols = invCols(), q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const lines = [cols.map(c => q(c.label)).join(";")].concat(invRows().map(r => cols.map(c => q((r.cells || {})[c.id])).join(";")));
+  download("comet-factures-" + todayStr() + ".csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  toast("Tableau exporté (CSV, lisible dans Excel et Numbers).", "success");
+}
+
+/* ============ VUE : RÉSEAUX SOCIAUX (notes rapides + calendrier éditorial) ============ */
+let socAnchor = todayStr(), socSel = todayStr();
+function postRow(p){
+  const late = postLate(p);
+  return '<div class="ag-row post-row' + (p.statut === "publie" ? " done" : "") + '" style="--c:' + esc(postColor(p)) + '" data-action="open-post" data-id="' + p.id + '" draggable="true" data-drag="post">' +
+    '<div class="ag-time">' + (p.date ? '<b>' + parseYmd(p.date).getDate() + " " + MONTHS_SHORT[parseYmd(p.date).getMonth()] + '</b>' + (p.heure || "") : "—") + '</div><div class="ag-bar"></div>' +
+    '<div class="ag-main"><div class="ag-title">' + esc(p.titre || "Publication sans titre") + '</div><div class="ag-sub">' + netBadges(p) + ' <span class="tag" style="--c:' + (p.statut === "publie" ? "var(--green)" : p.statut === "pret" ? "var(--blue)" : "var(--muted)") + '">' + POST_STATUTS[p.statut] + '</span> ' +
+      '<span class="tag" style="--c:' + PRIO_COLOR[p.priorite || 2] + '">Priorité ' + PRIO[p.priorite || 2].toLowerCase() + '</span>' + (POST_FORMATS[p.format] && p.format ? ' <span class="tag">' + POST_FORMATS[p.format] + '</span>' : "") + (late ? ' <span class="tag" style="--c:var(--brick)">en retard</span>' : "") + '</div></div></div>';
+}
+function renderSocial(){
+  const a = parseYmd(socAnchor), r = monthRange(socAnchor), map = dayMap(r.start, r.end, "posts"), today = todayStr();
+  let list = posts().filter(p => !UI.socialNet || postNets(p).includes(UI.socialNet));
+  const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || "")) || (y.priorite || 2) - (x.priorite || 2);
+  const late = list.filter(postLate).sort(byDate), coming = list.filter(p => p.statut !== "publie" && p.date && p.date >= today).sort(byDate);
+  const ideas = list.filter(p => p.statut !== "publie" && !p.date).sort((x, y) => (y.priorite || 2) - (x.priorite || 2)), done = list.filter(p => p.statut === "publie").sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
+  const sel = (map[socSel] || []).map(o => o.p);
+  const group = (label, items, color) => items.length ? '<div class="group-head"' + (color ? ' style="color:' + color + '"' : "") + '>' + label + ' <span style="font-weight:500">' + items.length + '</span></div>' + items.map(postRow).join("") : "";
+  const qn = notes().filter(k => k.scope === "social").sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (y.createdAt || 0) - (x.createdAt || 0));
+  const pinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>';
+  const left = '<div class="card mini-cal"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><div style="font-weight:700;font-size:16px">' + cap(MONTHS[a.getMonth()]) + " " + a.getFullYear() + '</div>' +
+      '<div style="display:flex;align-items:center;gap:4px"><button class="icon-btn" data-action="soc-nav" data-v="-1" aria-label="Mois précédent">' + ICON.chevL + '</button><button class="btn btn-sm" data-action="soc-nav" data-v="0">Aujourd\'hui</button><button class="icon-btn" data-action="soc-nav" data-v="1" aria-label="Mois suivant">' + ICON.chevR + '</button></div></div>' +
+      monthGrid(socAnchor, map, r.start, r.weeks, "soc-select") +
+      '<div style="border-top:0.5px solid var(--border);margin-top:10px;padding-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13.5px">' + esc(cap(fmtDateLong(socSel))) + '</div><button class="link-btn" data-action="new-post" data-date="' + socSel + '" style="padding:0">+ Publication ce jour</button></div>' +
+      (sel.length ? sel.map(postRow).join("") : '<div class="desc" style="padding:8px 0 2px">Rien de prévu ce jour.</div>') + '</div></div>' +
+    (group("En retard", late, "var(--brick)") + group("À venir", coming) + group("Idées sans date", ideas) + group("Publiées récemment", done) ||
+      '<div style="margin-top:14px">' + emptyState("Aucune publication", "Planifie un post LinkedIn ou Instagram : date, statut, priorité, et un rappel si elle n'est pas prête à temps.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>') + '</div>');
+  const right = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Notes rapides</div>' +
+    '<div class="quick-add"><input type="text" id="qn-input" placeholder="Une idée de post, une accroche, un lien…" autocomplete="off" enterkeyhint="done"><button class="btn btn-primary btn-sm primary" data-action="qn-add">Noter</button></div>' +
+    '<div style="margin-top:8px">' + (qn.length ? qn.map(k => '<div class="qn' + (k.pin ? " pin" : "") + '"><textarea data-qn="' + k.id + '" rows="1">' + esc(k.texte || "") + '</textarea>' +
+      '<button class="icon-btn" data-action="qn-pin" data-id="' + k.id + '" title="' + (k.pin ? "Désépingler" : "Épingler") + '" aria-label="Épingler"' + (k.pin ? ' style="color:var(--brass)"' : "") + '>' + pinIcon + '</button>' +
+      '<button class="icon-btn" data-action="qn-post" data-id="' + k.id + '" title="Transformer en publication" aria-label="Transformer en publication">' + ICON.arrow + '</button>' +
+      '<button class="icon-btn" data-action="qn-del" data-id="' + k.id + '" title="Supprimer" aria-label="Supprimer">' + ICON.trash + '</button></div>').join("") : '<div class="desc" style="padding:6px 0">Note une idée en une ligne ; la flèche la transforme en publication à planifier.</div>') + '</div></div>';
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Réseaux sociaux</h1><p class="page-sub">' + (late.length ? late.length + " en retard · " : "") + plural(coming.length, "publication") + " à venir · " + plural(ideas.length, "idée") + '</p></div>' +
+    '<div class="header-actions">' + segHtml("set-social-net", [["", "Tous"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"]], UI.socialNet || "") + '<button class="btn btn-primary primary hide-mobile" data-action="new-post">' + ICON.plus + 'Publication</button></div></div>' +
+    '<div class="social-grid"><div>' + left + '</div><div>' + right + '</div></div>';
+}
+function openPostForm(id, preset){
+  const p = id ? byId("posts", id) : null;
+  const d = p || Object.assign({ titre: "", texte: "", reseaux: UI.socialNet ? [UI.socialNet] : ["linkedin"], date: "", heure: "", statut: "idee", priorite: 2, format: "", rappel: true }, preset || {});
+  const netChips = Object.keys(NET).map(n => '<button type="button" class="chip' + ((d.reseaux || []).includes(n) ? " on" : "") + '" style="--c:' + NET[n].c + '" data-action="toggle-chip" data-net="' + n + '">' + NET[n].label + '</button>').join("");
+  openModal('<h3>' + (p ? "Modifier la publication" : "Nouvelle publication") + '</h3>' +
+    '<div class="field"><input type="text" id="po-titre" class="title-input" placeholder="Sujet de la publication" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
+    '<div class="field"><span class="flabel">Réseaux</span><div class="chips" id="po-nets">' + netChips + '</div></div>' +
+    '<div class="field-row"><div class="field"><label for="po-date">Date de publication</label><input type="date" id="po-date" value="' + esc(d.date || "") + '"></div><div class="field"><label for="po-heure">Heure (facultatif)</label><input type="time" id="po-heure" value="' + esc(d.heure || "") + '"></div></div>' +
+    '<div class="field-row stack"><div class="field"><label for="po-statut">Statut</label>' + selectHtml('id="po-statut"', Object.entries(POST_STATUTS), d.statut) + '</div>' +
+      '<div class="field"><label for="po-prio">Priorité</label>' + selectHtml('id="po-prio"', [[3, "Haute"], [2, "Normale"], [1, "Basse"]], d.priorite || 2) + '</div>' +
+      '<div class="field"><label for="po-format">Format</label>' + selectHtml('id="po-format"', Object.entries(POST_FORMATS), d.format || "") + '</div></div>' +
+    '<div class="field"><label for="po-texte">Texte, accroche, hashtags</label><textarea id="po-texte" style="min-height:120px" placeholder="Brouillon du post…">' + esc(d.texte || "") + '</textarea><div class="desc" id="po-count" style="margin-top:4px"></div></div>' +
+    '<div class="settings-row inline" style="margin-bottom:4px"><div><div class="t" style="font-size:13.5px">Rappel</div><div class="desc">Prévient si elle n\'est pas prête à l\'approche de la date (plus tôt en priorité haute), et le jour J.</div></div><label class="sw"><input type="checkbox" id="po-rappel"' + (d.rappel !== false ? " checked" : "") + ' aria-label="Rappel"><span class="sw-track"></span></label></div>' +
+    '<div class="modal-actions">' + (p ? '<div class="left"><button class="btn btn-danger danger" data-action="delete-post" data-id="' + p.id + '">Supprimer</button></div>' : "") +
+    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-post" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>', "wide sticky");
+  updatePostCount();
+  if (!p && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("po-titre"); if (i) i.focus(); }, 60);
+}
+function updatePostCount(){
+  const ta = document.getElementById("po-texte"), el = document.getElementById("po-count");
+  if (ta && el) el.textContent = ta.value.length + " caractères" + (ta.value.length > 2200 ? " — au-delà de la limite d'une légende Instagram (2 200)" : "");
+}
+function savePost(id){
+  const v = x => document.getElementById(x).value, reseaux = Array.from(document.querySelectorAll("#po-nets .chip.on")).map(c => c.dataset.net);
+  const titre = v("po-titre").trim();
+  if (!titre && !v("po-texte").trim()) { toast("Indique au moins un sujet ou un texte.", "error"); return; }
+  if (!reseaux.length) { toast("Choisis au moins un réseau.", "error"); return; }
+  upsert("posts", Object.assign(id ? byId("posts", id) : { id: uid("s"), createdAt: Date.now() }, {
+    titre: titre || v("po-texte").trim().slice(0, 60), texte: v("po-texte"), reseaux: reseaux, date: v("po-date"), heure: v("po-date") ? v("po-heure") : "",
+    statut: v("po-statut"), priorite: parseInt(v("po-prio"), 10) || 2, format: v("po-format"), rappel: document.getElementById("po-rappel").checked
+  }));
+  commit("posts"); closeModal(); toast(id ? "Publication enregistrée." : "Publication ajoutée.", "success"); render();
+}
+function addQuickNote(){
+  const inp = document.getElementById("qn-input"); if (!inp || !inp.value.trim()) { if (inp) inp.focus(); return; }
+  upsert("notes", { id: uid("n"), scope: "social", texte: inp.value.trim(), createdAt: Date.now() }); commit("notes"); render();
+  const again = document.getElementById("qn-input"); if (again && !isMobileViewport()) again.focus();
+}
+
+/* ---- exemples pour les nouveaux onglets ---- */
+function loadSampleExtras(mk, ref){
+  const today = todayStr();
+  [["Valider l'arborescence avec le client", 40, 40, "#FFD60A"], ["Idée : vidéo de 20 s en page d'accueil", 280, 70, "#0A84FF"], ["Références visuelles à rassembler\n– sites concurrents\n– typographies", 80, 190, "#30D158"], ["Budget photo à confirmer", 330, 230, "#FF375F"]]
+    .forEach(n => mk("notes", { id: uid("n"), scope: ref.p1.id, kind: "note", texte: n[0], x: n[1], y: n[2], w: 210, couleur: n[3], createdAt: Date.now() }));
+  mk("notes", { id: uid("n"), scope: ref.p1.id, kind: "titre", texte: "Pistes à explorer", x: 40, y: 340, w: 320, couleur: "#AC8E68", createdAt: Date.now() });
+  mk("notes", { id: uid("n"), scope: "social", texte: "Accroche : « 3 erreurs que je vois sur toutes les pages d'accueil »", pin: true, createdAt: Date.now() });
+  mk("notes", { id: uid("n"), scope: "social", texte: "Montrer les coulisses du tournage", createdAt: Date.now() - 1000 });
+  [["Création d'identité visuelle", "Atelier Nord", "", "F-2026-014", addDays(today, -20), "1800", "Payée"], ["Refonte de la page d'accueil", "Maison Lenoir", "Studio Pixel", "F-2026-015", addDays(today, -6), "2400", "Envoyée"], ["Visuels de campagne", "Maison Lenoir", "", "F-2026-016", today, "950", "À envoyer"]]
+    .forEach((r, i) => mk("invoices", { id: uid("f"), ordre: i + 1, createdAt: Date.now() + i, cells: { sujet: r[0], client: r[1], presta: r[2], numero: r[3], date: r[4], montant: r[5], statut: r[6] } }));
+  const P = (o) => mk("posts", Object.assign({ id: uid("s"), texte: "", format: "post", rappel: true, createdAt: Date.now() }, o));
+  P({ titre: "Coulisses de la refonte", reseaux: ["instagram"], date: today, heure: "18:00", statut: "brouillon", priorite: 3, format: "carrousel" });
+  P({ titre: "Retour d'expérience : refondre un site en 6 semaines", reseaux: ["linkedin"], date: addDays(today, 2), heure: "08:30", statut: "pret", priorite: 2, format: "article" });
+  P({ titre: "Annonce de la campagne de janvier", reseaux: ["linkedin", "instagram"], date: addDays(today, 8), statut: "idee", priorite: 3 });
+  P({ titre: "Avant / après du logo", reseaux: ["instagram"], date: addDays(today, -4), statut: "publie", priorite: 2, format: "video" });
+  P({ titre: "Série « un outil par semaine »", reseaux: ["linkedin"], date: "", statut: "idee", priorite: 1 });
+}
+
+/* ---- actions et saisies des nouveaux modules ---- */
+const ACTIONS_EXTRA = {
+  "manage-calendars": () => openCalendarsModal(),
+  "cal-add": () => addCalendarFromForm(),
+  "cal-import-file": () => importCalendarFile(),
+  "cal-refresh": () => refreshAllCalendars(false),
+  "cal-delete": el => deleteCalendar(el.dataset.id),
+  "cal-toggle-src": el => { UI.calHide = Object.assign({}, UI.calHide); UI.calHide[el.dataset.v] = !UI.calHide[el.dataset.v]; saveUI(); render(); },
+  "open-ext": el => openExtEvent(el.dataset.id, el.dataset.day),
+  "ext-to-task": el => { closeModal(true); openTaskForm(null, { titre: el.dataset.title, echeance: el.dataset.date, heure: el.dataset.time }); },
+  "set-proj-tab": el => { rememberBoardScroll(); UI.projTab = el.dataset.v; saveUI(); render(); },
+  "wb-add": el => addBoardNote(el.dataset.kind),
+  "wb-color": el => { wbColor = el.dataset.color; el.parentNode.querySelectorAll(".swatch").forEach(s => s.classList.toggle("selected", s === el)); },
+  "wb-recolor": el => { const k = byId("notes", el.dataset.id); if (k) { k.couleur = wbColor; upsert("notes", k); commit("notes"); rememberBoardScroll(); render(); } },
+  "wb-del": el => { const k = byId("notes", el.dataset.id); if (!k) return; const backup = JSON.parse(JSON.stringify(k)); tombstone("notes", k.id); commit("notes"); rememberBoardScroll(); render(); toast("Note supprimée.", "", { label: "Annuler", fn: () => { upsert("notes", backup); commit("notes"); render(); } }); },
+  "inv-add": () => addInvoiceRow(),
+  "inv-del": el => { const r = byId("invoices", el.dataset.id); if (!r) return; const backup = JSON.parse(JSON.stringify(r)); tombstone("invoices", r.id); commit("invoices"); render(); toast("Ligne supprimée.", "", { label: "Annuler", fn: () => { upsert("invoices", backup); commit("invoices"); render(); } }); },
+  "inv-sort": el => { const c = el.dataset.col, s = UI.invSort; UI.invSort = !c ? null : s && s.col === c ? (s.dir === "asc" ? { col: c, dir: "desc" } : null) : { col: c, dir: "asc" }; saveUI(); render(); },
+  "inv-col": el => openColumnForm(el.dataset.col),
+  "inv-csv": () => exportInvoicesCSV(),
+  "col-save": el => saveColumn(el.dataset.col),
+  "col-del": el => { saveInvCols(invCols().filter(c => c.id !== el.dataset.col)); closeModal(); toast("Colonne supprimée (les valeurs déjà saisies sont conservées en mémoire).", "success"); render(); },
+  "col-move": el => { const cols = invCols().slice(), i = cols.findIndex(c => c.id === el.dataset.col), j = i + (+el.dataset.v); if (i < 0 || j < 0 || j >= cols.length) return; const t = cols[i]; cols[i] = cols[j]; cols[j] = t; saveInvCols(cols); render(); openColumnForm(el.dataset.col); },
+  "opt-add": () => { document.getElementById("col-opts").insertAdjacentHTML("beforeend", window.__optRow({ label: "", c: PALETTE[document.querySelectorAll("#col-opts .opt-row").length % PALETTE.length] })); },
+  "opt-del": el => el.closest(".opt-row").remove(),
+  "new-post": el => openPostForm(null, el.dataset.date ? { date: el.dataset.date } : null),
+  "open-post": el => openPostForm(el.dataset.id),
+  "save-post": el => savePost(el.dataset.id || null),
+  "delete-post": el => { tombstone("posts", el.dataset.id); commit("posts"); closeModal(); toast("Publication supprimée.", "success"); render(); },
+  "toggle-chip": el => el.classList.toggle("on"),
+  "set-social-net": el => { UI.socialNet = el.dataset.v; saveUI(); render(); },
+  "soc-nav": el => { const v = +el.dataset.v; if (v === 0) socAnchor = socSel = todayStr(); else { const a = parseYmd(socAnchor); socAnchor = ymd(new Date(a.getFullYear(), a.getMonth() + v, 1)); } render(); },
+  "soc-select": el => { socSel = el.dataset.date; render(); },
+  "qn-add": () => addQuickNote(),
+  "qn-pin": el => { const k = byId("notes", el.dataset.id); if (k) { k.pin = !k.pin; upsert("notes", k); commit("notes"); render(); } },
+  "qn-del": el => { tombstone("notes", el.dataset.id); commit("notes"); render(); },
+  "qn-post": el => { const k = byId("notes", el.dataset.id); if (k) openPostForm(null, { titre: (k.texte || "").split("\n")[0].slice(0, 80), texte: k.texte || "" }); }
+};
+document.body.addEventListener("input", (e) => {
+  const t = e.target, ds = t.dataset || {};
+  if (ds.note || ds.qn) { const k = byId("notes", ds.note || ds.qn); if (k) { k.texte = t.value; k.updatedAt = Date.now(); autoGrow(t); queueNoteSave(); } }
+  else if (t.id === "inv-search") { UI.invFilter = t.value; saveUI(); const pos = t.selectionStart; render(); const again = document.getElementById("inv-search"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch(err){} } }
+  else if (t.id === "po-texte") updatePostCount();
+});
+document.body.addEventListener("change", (e) => {
+  const t = e.target, ds = t.dataset || {};
+  if (ds.cell) {
+    const r = byId("invoices", ds.cell); if (!r) return;
+    r.cells = Object.assign({}, r.cells); r.cells[ds.col] = t.value; upsert("invoices", r); commit("invoices");
+    if (t.tagName === "SELECT" || t.classList.contains("amount")) softRenderKeepFocus(t);
+  } else if (t.id === "col-type") document.getElementById("col-opts-wrap").style.display = t.value === "status" ? "" : "none";
+});
+/* après une saisie qui change un total ou une couleur, on redessine sans faire perdre la case en cours */
+function softRenderKeepFocus(t){
+  const a = document.activeElement, key = a && a.dataset && a.dataset.cell ? [a.dataset.cell, a.dataset.col] : null;
+  render();
+  if (key) { const again = document.querySelector('[data-cell="' + key[0] + '"][data-col="' + key[1] + '"]'); if (again) again.focus(); }
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || !unlocked) return;
+  const t = e.target;
+  if (t.id === "qn-input") { e.preventDefault(); addQuickNote(); }
+  else if (t.id === "po-titre" || (t.id === "po-texte" && (e.metaKey || e.ctrlKey))) { const b = document.querySelector('[data-action="save-post"]'); if (b) b.click(); }
+  else if (t.id === "cal-url") addCalendarFromForm();
+  else if (t.id === "col-label") { const b = document.querySelector('[data-action="col-save"]'); if (b) b.click(); }
+  else if (t.dataset && t.dataset.cell && t.tagName === "INPUT") {   // Entrée dans une case : case du dessous
+    const rows = Array.from(document.querySelectorAll('#inv-body [data-col="' + t.dataset.col + '"]')), i = rows.indexOf(t);
+    if (rows[i + 1]) rows[i + 1].focus(); else t.blur();
+  }
+});
 
 /* ============ FORMULAIRE : TÂCHE ============ */
 let draft = null;
@@ -2239,6 +2956,7 @@ function renderReglages(){
     '<div class="settings-section-title">Données</div>' +
     renderSyncCard() +
     sCard("Sauvegarde manuelle", lastExportText(), '<button class="btn btn-sm" data-action="export-json">Exporter</button><button class="btn btn-sm" data-action="import-json">Importer</button>') +
+    sCard("Calendriers externes (Outlook, Google, iCloud…)", plural(calendars().length, "calendrier") + " affiché" + (calendars().length > 1 ? "s" : "") + " dans la page Calendrier, en lecture seule.", '<button class="btn btn-sm" data-action="manage-calendars">Gérer</button>') +
     sCard("Calendrier (.ics)", "Exporte les tâches datées non terminées vers Calendrier d'Apple, Outlook ou Google Agenda.", '<button class="btn btn-sm" data-action="export-ics">Exporter en .ics</button>') +
     (hasSampleData() ? sCard("Données d'exemple", "Des projets, tâches et tags de démonstration sont présents.", '<button class="btn btn-sm btn-danger danger" data-action="remove-sample">Les supprimer</button>') : "") +
 
@@ -2247,7 +2965,7 @@ function renderReglages(){
       '<button class="btn btn-sm" data-action="check-update">Rechercher une mise à jour</button>') +
     sCard("Recherche automatique des mises à jour", "À chaque ouverture, puis toutes les 30 minutes. Une nouvelle version s'installe à l'ouverture ; en cours d'utilisation, un bandeau te la propose sans rien interrompre.", swHtml("autoUpdate", DEVICE.autoUpdate, "Recherche automatique"), true) +
     '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div></div>' +
-    '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">4</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
+    '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">6</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
 
     '<div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
     sCard('<span style="color:var(--brick)">Réinitialiser cet appareil</span>', "Efface tâches, projets, tags, réglages et mot de passe de cet appareil. Le coffre de synchronisation en ligne n'est pas touché.", '<button class="btn btn-danger btn-sm danger" data-action="reset-data">Réinitialiser</button>') +
@@ -2286,7 +3004,8 @@ function download(filename, text, mime){
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 function exportData(){
-  const data = { app: "comet", exportedAt: new Date().toISOString(), appVersion: APP_VERSION, tasks: tasks(), projects: projects(), tags: tags(), settings: DB.settings };
+  const data = { app: "comet", exportedAt: new Date().toISOString(), appVersion: APP_VERSION, settings: DB.settings };
+  COLLS.forEach(c => { data[c] = live(DB[c]); });
   download("comet-export-" + todayStr() + ".json", JSON.stringify(data, null, 2), "application/json");
   localStorage.setItem(K.lastExport, Date.now().toString());
   toast("Export terminé (fichier en clair : range-le en lieu sûr).", "success");
@@ -2318,14 +3037,14 @@ function applyImport(mode){
   if (!data) return;
   const now = Date.now(), clean = arr => (arr || []).filter(x => x && x.id && !x.deleted);
   if (mode === "replace") {
-    ["tasks", "projects", "tags"].forEach(c => {
+    COLLS.forEach(c => {
       const keep = new Set(clean(data[c]).map(x => x.id));
       DB[c].filter(x => !x.deleted && !keep.has(x.id)).forEach(x => tombstone(c, x.id));
       clean(data[c]).forEach(x => upsert(c, Object.assign({}, x, { updatedAt: now })));
     });
     if (data.settings) DB.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings, { updatedAt: now });
   } else {
-    ["tasks", "projects", "tags"].forEach(c => { DB[c] = mergeById(DB[c], clean(data[c]).map(x => Object.assign({ updatedAt: 1 }, x))); });
+    COLLS.forEach(c => { DB[c] = mergeById(DB[c], clean(data[c]).map(x => Object.assign({ updatedAt: 1 }, x))); });
   }
   commit(SYNCED);
   closeModal(); toast("Import terminé.", "success"); render();
@@ -2378,6 +3097,7 @@ const ACTIONS = {
   "go-date": el => { calSel = calAnchor = el.dataset.date; UI.calMode = "mois"; saveUI(); setView("calendrier"); },
   "reset-filters": () => { Object.assign(UI, { fStatus: "active", fProject: "", fTag: "", fImp: "" }); searchQuery = ""; saveUI(); render(); },
   "new-task": el => openTaskForm(null, presetFrom(el)),
+  "fab": el => { if (currentView === "social") openPostForm(null); else if (currentView === "factures") addInvoiceRow(); else openTaskForm(null, presetFrom(el)); },
   "open-task": el => openTaskForm(el.dataset.id),
   "toggle-done": el => { const t = taskById(el.dataset.id); if (t) setTaskStatus(t.id, t.statut === "done" ? "todo" : "done"); },
   "advance-task": el => { const t = taskById(el.dataset.id); if (t) setTaskStatus(t.id, t.statut === "todo" ? "doing" : "done"); },
@@ -2442,6 +3162,7 @@ const ACTIONS = {
   "confirm-wipe": () => wipeAllDataAndOnboard(),
   "close-modal": () => closeModal()
 };
+Object.assign(ACTIONS, ACTIONS_EXTRA);
 document.body.addEventListener("click", (e) => {
   if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
     if (!e.target.querySelector(".modal.sticky")) closeModal();   // les formulaires ne se ferment pas sur un clic à côté (pas de saisie perdue)
@@ -2491,35 +3212,48 @@ document.addEventListener("keydown", (e) => {
   }
   if (typing || modalOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (k === "n") { e.preventDefault(); openTaskForm(null, presetFrom(document.body)); }
+  if (k === "n" && currentView === "social") { e.preventDefault(); openPostForm(null); }
+  else if (k === "n") { e.preventDefault(); openTaskForm(null, presetFrom(document.body)); }
   else if (k === "/") { e.preventDefault(); if (currentView !== "taches") setView("taches"); const s = document.getElementById("task-search"); if (s) s.focus(); }
   else if (k === "l") lockApp();
-  else if (["1", "2", "3", "4"].includes(k)) setView(["today", "taches", "calendrier", "projets"][+k - 1]);
+  else if (["1", "2", "3", "4", "5", "6"].includes(k)) setView(["today", "taches", "calendrier", "projets", "factures", "social"][+k - 1]);
 });
 
-/* ---- glisser-déposer (bureau) : vers un jour du calendrier ou une colonne du kanban ---- */
-let dragId = null;
+/* ---- glisser-déposer (bureau) : tâche ou publication vers un jour, tâche vers une colonne du kanban, ligne de facture vers une autre ---- */
+let dragId = null, dragKind = null;
+const DROP_OK = { task: ["day", "status"], post: ["day"], row: ["row"] };
+function dropZone(e){
+  const zone = dragId && e.target.closest && e.target.closest("[data-drop]");
+  return zone && (DROP_OK[dragKind] || []).includes(zone.dataset.drop) ? zone : null;
+}
 document.addEventListener("dragstart", (e) => {
-  const el = e.target.closest && e.target.closest('[data-drag="task"]');
+  const el = e.target.closest && e.target.closest("[data-drag]");
   if (!el) return;
-  dragId = el.dataset.id;
+  dragId = el.dataset.id; dragKind = el.dataset.drag;
   try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch(err){}
   setTimeout(() => el.classList.add("dragging"), 0);
 });
 document.addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".dragging,.drop-on").forEach(n => n.classList.remove("dragging", "drop-on")); });
 document.addEventListener("dragover", (e) => {
-  const zone = dragId && e.target.closest && e.target.closest("[data-drop]");
+  const zone = dropZone(e);
   if (!zone) return;
   e.preventDefault();
   document.querySelectorAll(".drop-on").forEach(n => { if (n !== zone) n.classList.remove("drop-on"); });
   zone.classList.add("drop-on");
 });
 document.addEventListener("drop", (e) => {
-  const zone = dragId && e.target.closest && e.target.closest("[data-drop]");
+  const zone = dropZone(e);
   if (!zone) return;
   e.preventDefault();
-  const t = taskById(dragId);
+  const id = dragId, kind = dragKind;
   dragId = null;
+  if (kind === "row") { moveInvoiceRow(id, zone.dataset.id); return; }
+  if (kind === "post") {
+    const p = byId("posts", id);
+    if (p && p.date !== zone.dataset.date) { p.date = zone.dataset.date; upsert("posts", p); commit("posts"); toast("Publication déplacée au " + fmtDate(p.date).replace(/\.$/, "") + ".", "success"); }
+    render(); return;
+  }
+  const t = taskById(id);
   if (!t) return;
   if (zone.dataset.drop === "day") {
     if (t.echeance === zone.dataset.date) { render(); return; }
