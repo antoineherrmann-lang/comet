@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.0.6
+  COMET — v0.0.7
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -368,7 +368,39 @@
   .swatches{display:flex;gap:8px;flex-wrap:wrap}
   .swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
   .swatch.selected{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card)}
-  .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;flex-wrap:wrap}
+  .modal{--mp:1.5rem}
+  /* barre de validation : collée en bas de la fenêtre tant que le formulaire dépasse, à sa place naturelle sinon */
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:calc(-1 * var(--mp));z-index:4;
+    margin:1.1rem calc(-1 * var(--mp)) calc(-1 * var(--mp));padding:12px var(--mp) calc(12px + env(safe-area-inset-bottom, 0px));
+    background:rgba(var(--card-rgb),0.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:0.5px solid var(--border);border-radius:0 0 20px 20px}
+  #tip{display:none;position:fixed;z-index:400;pointer-events:none;background:rgba(58,34,27,0.94);color:#fff;font-size:12px;font-weight:500;padding:6px 10px;border-radius:9px;max-width:260px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+  .nav-item.only-desktop{display:flex}
+  .stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  .stat-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+  .stat-cols .card{margin-bottom:14px}
+  .stat-cols > div{min-width:0}
+  .stat-h{font-weight:700;font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .stat-h span{font-size:12px;font-weight:500;color:var(--muted)}
+  .hb{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 44px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+  .hb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+  .hb .b{height:10px;border-radius:5px;background:var(--paper-alt);overflow:hidden}
+  .hb .b i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brass);min-width:2px}
+  .hb .v{text-align:right;font-weight:600}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart rect.bar{fill:var(--brass)}
+  .chart rect.hit{fill:transparent}
+  .chart g:hover rect.bar{fill:var(--brass-hover)}
+  .chart text{font-family:var(--sans);font-size:10.5px;fill:var(--muted)}
+  .chart line{stroke:var(--border);stroke-width:1}
+  table.mini{width:100%;border-collapse:collapse;font-size:13px}
+  table.mini th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:4px 8px 6px 0}
+  table.mini td{padding:7px 8px 7px 0;border-top:0.5px solid var(--border);vertical-align:middle}
+  table.mini .num{text-align:right;font-variant-numeric:tabular-nums}
+  table.mini tr[data-action]{cursor:pointer}
+  table.mini tr[data-action]:hover td{background:var(--paper-alt)}
+  @media (max-width:1100px){ .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .stat-cols{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:760px){ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .nav-item.only-desktop{display:none} }
+  @media (max-width:480px){ .modal{--mp:1.1rem} }
   .modal-actions .left{margin-right:auto;display:flex;gap:8px}
 
   /* Notifications */
@@ -680,6 +712,7 @@
     <button class="nav-item" data-view="projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span class="nav-label">Projets</span><span class="nav-count" id="nc-projets"></span></button>
     <button class="nav-item" data-view="factures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14.500 3v4.500H19"/><path d="M9 12h7M9 15.500h7M9 8.500h2.500"/></svg><span class="nav-label">Factures</span></button>
     <button class="nav-item" data-view="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9.500a3.500 3.500 0 0 1 0 5"/><path d="M7.500 14l1 5h2.500l-1-4.500"/></svg><span class="nav-label">Réseaux</span><span class="nav-count" id="nc-social"></span></button>
+    <button class="nav-item only-desktop" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="nav-label">Statistiques</span></button>
     <div class="nav-spacer"></div>
     <button class="nav-item" id="lock-now" data-action="lock-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><span class="nav-label">Verrouiller</span></button>
     <button class="nav-item" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span></button>
@@ -697,7 +730,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.0.6";
+const APP_VERSION = "0.0.7";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -705,7 +738,8 @@ const CHANGELOG = [
   { version: "0.0.3", date: "2026-12-16", notes: "Calendrier repensé façon iPhone (grille épurée, journée détaillée, filtres par source) avec calendriers externes Outlook / .ics. Projets en dossiers avec aperçu visuel et tableau blanc de notes libres. Nouvel onglet Factures : tableau entièrement personnalisable. Nouvel onglet Réseaux : notes rapides et calendrier éditorial LinkedIn / Instagram avec priorités et rappels." },
   { version: "0.0.4", date: "2026-12-16", notes: "Calendrier : vue Année, et passage d'un mois, d'une semaine ou d'une année à l'autre en glissant horizontalement (doigt ou pavé tactile). Synchronisation : « Ajouter un autre appareil » par QR code, lien ou code de liaison, sans retaper ni token ni mot de passe." },
   { version: "0.0.5", date: "2026-12-16", notes: "Synchronisation sans aucune clé à saisir : plus de token GitHub ni de mot de passe de chiffrement. Ton prénom et ton mot de passe Comet suffisent : sur un nouvel appareil, entre les mêmes et tes données arrivent toutes seules. Le coffre reste chiffré de bout en bout. La liaison par QR code, lien ou code n'est plus nécessaire et disparaît." },
-  { version: "0.0.6", date: "2026-12-16", notes: "Calendriers externes : Outlook, Google et iCloud se lisent désormais sans rien configurer, grâce à un relais intégré (plus de champ « Relais » à remplir). Nouveau mode démo dans les Réglages : l'app se remplit de données fictives (tâches, projets, factures, réseaux, agendas, rappels et notifications) pour montrer tout ce qu'elle sait faire, sans toucher à tes vraies données ni à la synchronisation." }
+  { version: "0.0.6", date: "2026-12-16", notes: "Calendriers externes : Outlook, Google et iCloud se lisent désormais sans rien configurer, grâce à un relais intégré (plus de champ « Relais » à remplir). Nouveau mode démo dans les Réglages : l'app se remplit de données fictives (tâches, projets, factures, réseaux, agendas, rappels et notifications) pour montrer tout ce qu'elle sait faire, sans toucher à tes vraies données ni à la synchronisation." },
+  { version: "0.0.7", date: "2026-12-16", notes: "Nouvelle page Statistiques : tâches terminées, ponctualité, délai moyen, avancement par projet, factures par statut, publications. Boutons de validation toujours visibles en bas des fenêtres. Un clic à côté d'une fenêtre la ferme. Factures : récapitulatif retiré du haut du tableau, date du statut au survol de la pastille. Publications : statut et priorité retirés." }
 ];
 
 /* ============ STOCKAGE ============ */
@@ -1936,8 +1970,7 @@ function refreshChrome(){
   set("nc-today", late + due, late > 0);
   set("nc-taches", open.length);
   set("nc-projets", projects().filter(p => p.statut !== "archive").length);
-  const pl = posts().filter(p => p.statut !== "publie" && p.date && p.date <= today);
-  set("nc-social", pl.length, pl.some(p => p.date < today));
+  set("nc-social", posts().filter(p => p.date === today).length);
   document.getElementById("nav-version").textContent = "v" + APP_VERSION;
   updateSyncIndicator(); updateBadge();
 }
@@ -1965,14 +1998,14 @@ function closeModal(immediate){
   draft = null;
   if (!backdrop) return;
   if (immediate === true) { root.innerHTML = ""; return; }
-  backdrop.classList.remove("open");
+  backdrop.classList.remove("open"); backdrop.dataset.closing = "1";
   clearTimeout(modalCloseTimer);
   modalCloseTimer = setTimeout(() => { if (!root.querySelector(".modal-backdrop.open")) root.innerHTML = ""; }, 160);
 }
 function openModal(html, cls){
   clearTimeout(modalCloseTimer);
   document.getElementById("modal-root").innerHTML = '<div class="modal-backdrop"><div class="modal ' + (cls || "") + '">' + html + '</div></div>';
-  requestAnimationFrame(() => { const b = document.querySelector(".modal-backdrop"); if (b) b.classList.add("open"); });
+  requestAnimationFrame(() => { const b = document.querySelector(".modal-backdrop"); if (b && !b.dataset.closing) b.classList.add("open"); });
 }
 function modalOpen(){ return !!document.querySelector(".modal-backdrop"); }
 
@@ -1989,12 +2022,13 @@ function render(){
   else if (currentView === "projets") view.innerHTML = renderProjets();
   else if (currentView === "factures") view.innerHTML = renderFactures();
   else if (currentView === "social") view.innerHTML = renderSocial();
+  else if (currentView === "stats") view.innerHTML = renderStats();
   else if (currentView === "reglages") { view.innerHTML = renderReglages(); refreshAppWeight(); }
   afterRender();
   view.classList.remove("view-enter");
   if (firstEntry) { viewsEntered[currentView] = true; void view.offsetWidth; view.classList.add("view-enter"); }
   const fab = document.getElementById("fab");
-  if (fab) fab.style.visibility = currentView === "reglages" ? "hidden" : "";
+  if (fab) fab.style.visibility = currentView === "reglages" || currentView === "stats" ? "hidden" : "";
 }
 /* rendu « poli » : si l'utilisateur est en train de taper dans la page, on attend qu'il ait fini */
 function softRender(){
@@ -2082,7 +2116,7 @@ function renderToday(){
   const h = new Date().getHours(), hello = h < 5 ? "Bonne nuit" : h < 18 ? "Bonjour" : "Bonsoir";
   let html = '<div class="row-between"><div><h1 class="page-title">' + hello + " " + esc(auth.prenom || "") + '</h1>' +
     '<p class="page-sub">' + cap(fmtDateLong(today)) + ' · ' + (due.length || late.length ? plural(due.length, "tâche") + " aujourd'hui" + (late.length ? ", " + late.length + " en retard" : "") : "rien de prévu aujourd'hui") + '</p></div>' +
-    '<div class="header-actions"><button class="icon-btn settings-shortcut" data-action="go" data-view="reglages" aria-label="Réglages">' + ICON.gear + '</button>' +
+    '<div class="header-actions"><button class="icon-btn settings-shortcut" data-action="go" data-view="stats" aria-label="Statistiques" title="Statistiques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></button><button class="icon-btn settings-shortcut" data-action="go" data-view="reglages" aria-label="Réglages">' + ICON.gear + '</button>' +
     '<button class="btn btn-primary primary hide-mobile" data-action="new-task">' + ICON.plus + 'Nouvelle tâche</button></div></div>';
 
   if (!all.length && !projects().length) {
@@ -2396,7 +2430,7 @@ function openCalendarsModal(){
     '<div class="field"><span class="flabel">Couleur</span><div class="swatches" id="cal-colors">' + PALETTE.slice(0, 10).map((c, i) => '<button type="button" class="swatch' + (i === (list.length + 4) % 10 ? " selected" : "") + '" style="background:' + c + '" data-action="pick-swatch" data-color="' + c + '" aria-label="' + c + '"></button>').join("") + '</div></div>' +
     '<div class="desc">Rien d\'autre à régler : Comet lit l\'agenda par son propre relais, puis le rafraîchit toutes les 30 minutes. Tu peux aussi importer un fichier .ics exporté.</div>' +
     '<div class="modal-actions"><div class="left"><button class="btn" data-action="cal-import-file">Importer un fichier .ics</button>' + (list.some(c => c.url) ? '<button class="btn" data-action="cal-refresh">Actualiser</button>' : "") + '</div>' +
-    '<button class="btn" data-action="close-modal">Fermer</button><button class="btn btn-primary primary" data-action="cal-add">S\'abonner</button></div>', "wide sticky");
+    '<button class="btn" data-action="close-modal">Fermer</button><button class="btn btn-primary primary" data-action="cal-add">S\'abonner</button></div>', "wide");
 }
 async function addCalendarFromForm(){
   const nom = document.getElementById("cal-nom").value.trim(), url = document.getElementById("cal-url").value.trim();
@@ -2442,14 +2476,14 @@ const PRIO_COLOR = { 1: "#8E8E93", 2: "var(--blue)", 3: "var(--brick)" };
 function postNets(p){ return (p.reseaux || []).filter(n => NET[n]); }
 function postColor(p){ const n = postNets(p); return n.length ? NET[n[0]].c : "var(--muted)"; }
 function netBadges(p){ return postNets(p).map(n => '<span class="netb" style="--c:' + NET[n].c + '" title="' + NET[n].label + '">' + NET[n].short + '</span>').join(" "); }
-function postLate(p){ return p.statut !== "publie" && p.date && p.date < todayStr(); }
+function postLate(p){ return false; }
+function postPast(p){ return !!p.date && p.date < todayStr(); }
 function socialInsights(push){
   const today = todayStr();
-  posts().filter(p => p.statut !== "publie" && p.date && p.rappel !== false).forEach(p => {
+  posts().filter(p => p.date && p.rappel !== false).forEach(p => {
     const n = diffDays(p.date, today), nets = postNets(p).map(x => NET[x].label).join(" + ") || "Publication", titre = nets + " : " + (p.titre || "sans titre");
-    if (n < 0) push({ key: "plate:" + p.id, lv: "alert", icon: "alert", rank: 76 + p.priorite * 3, title: titre, text: "Publication prévue il y a " + plural(-n, "jour") + ", toujours « " + POST_STATUTS[p.statut].toLowerCase() + " ».", postId: p.id });
-    else if (n === 0) push({ key: "ptoday:" + p.id, lv: "warn", icon: "flame", rank: 72 + p.priorite * 2, title: titre, text: "À publier aujourd'hui" + (p.heure ? " à " + p.heure.replace(":", " h ") : "") + (p.statut !== "pret" ? " · pas encore prête (" + POST_STATUTS[p.statut].toLowerCase() + ")" : " · prête") + ".", postId: p.id });
-    else if (p.statut !== "pret" && n <= (p.priorite >= 3 ? 3 : p.priorite === 2 ? 1 : 0)) push({ key: "plead:" + p.id, lv: "info", icon: "cal", rank: 48 + p.priorite * 3 - n, title: titre, text: "Publication " + (n === 1 ? "demain" : "dans " + n + " jours") + " · encore au stade « " + POST_STATUTS[p.statut].toLowerCase() + " ».", postId: p.id });
+    if (n === 0) push({ key: "ptoday:" + p.id, lv: "warn", icon: "flame", rank: 74, title: titre, text: "À publier aujourd'hui" + (p.heure ? " à " + p.heure.replace(":", " h ") : "") + ".", postId: p.id });
+    else if (n === 1) push({ key: "plead:" + p.id, lv: "info", icon: "cal", rank: 50, title: titre, text: "Publication prévue demain" + (p.heure ? " à " + p.heure.replace(":", " h ") : "") + ".", postId: p.id });
   });
 }
 function socialTick(now){
@@ -2479,7 +2513,7 @@ function dayMap(start, end, only){
   if (only === "posts" || (!only && !calHidden("posts"))) posts().forEach(p => {
     if (!p.date) return;
     if (only && UI.socialNet && !postNets(p).includes(UI.socialNet)) return;
-    add(p.date, { kind: "post", id: p.id, titre: p.titre || "Publication sans titre", heure: p.heure || "", color: postColor(p), done: p.statut === "publie", p: p });
+    add(p.date, { kind: "post", id: p.id, titre: p.titre || "Publication sans titre", heure: p.heure || "", color: postColor(p), done: postPast(p), p: p });
   });
   if (!only) {
     const key = start + end + JSON.stringify(UI.calHide || {}) + calendars().map(c => c.id + c.updatedAt).join();
@@ -2503,7 +2537,7 @@ function calChip(o){
 function agendaRow(o){
   let sub = "", time = o.heure ? '<b>' + o.heure + '</b>' + (o.kind === "ext" && o.fin && o.fin !== o.heure ? o.fin : "") : (o.kind === "ext" ? "Journée" : "");
   if (o.kind === "task") { const p = projectById(o.t.projetId); sub = [o.ghost ? "Occurrence à venir" : "", p ? p.nom : "", "Importance " + IMPORTANCE[o.t.importance].toLowerCase()].filter(Boolean).join(" · "); }
-  else if (o.kind === "post") sub = [postNets(o.p).map(n => NET[n].label).join(" + "), POST_STATUTS[o.p.statut], "Priorité " + PRIO[o.p.priorite || 2].toLowerCase()].filter(Boolean).join(" · ");
+  else if (o.kind === "post") sub = [postNets(o.p).map(n => NET[n].label).join(" + "), o.p.format && POST_FORMATS[o.p.format] ? POST_FORMATS[o.p.format] : ""].filter(Boolean).join(" · ");
   else sub = [o.cal.nom, o.ev.lieu].filter(Boolean).join(" · ");
   return '<div class="ag-row' + (o.done ? " done" : "") + (o.ghost ? " ghost" : "") + '" style="--c:' + esc(o.color) + '" data-action="' + ITEM_ACTION[o.kind] + '" data-id="' + esc(o.id) + '" data-day="' + (o.day || "") + '">' +
     '<div class="ag-time">' + time + '</div><div class="ag-bar"></div><div class="ag-main"><div class="ag-title">' + esc(o.titre) + '</div><div class="ag-sub">' + esc(sub) + '</div></div>' +
@@ -2718,7 +2752,7 @@ function cellHtml(row, col){
   const v = (row.cells || {})[col.id] || "", attr = ' data-cell="' + row.id + '" data-col="' + col.id + '" aria-label="' + esc(col.label) + '"';
   if (col.type === "status") {
     const opts = col.options || [], cur = opts.find(o => o.label === v);
-    return '<select class="st"' + attr + ' style="--c:' + esc(cur ? cur.c : "var(--muted)") + '"><option value="">—</option>' + opts.map(o => '<option' + (o.label === v ? " selected" : "") + '>' + esc(o.label) + '</option>').join("") + (v && !cur ? '<option selected>' + esc(v) + '</option>' : "") + '</select>';
+    return '<span data-tip="' + esc(statusTip(row, col, v)) + '"><select class="st"' + attr + ' style="--c:' + esc(cur ? cur.c : "var(--muted)") + '"><option value="">—</option>' + opts.map(o => '<option' + (o.label === v ? " selected" : "") + '>' + esc(o.label) + '</option>').join("") + (v && !cur ? '<option selected>' + esc(v) + '</option>' : "") + '</select></span>';
   }
   if (col.type === "date") return '<input type="date"' + attr + ' value="' + esc(v) + '">';
   if (col.type === "amount") return '<input type="text" inputmode="decimal" class="amount"' + attr + ' value="' + esc(v) + '" placeholder="0,00">';
@@ -2735,7 +2769,7 @@ function renderFactures(){
   const amountCols = cols.filter(c => c.type === "amount");
   const foot = rows.length && amountCols.length ? '<tfoot><tr><td></td>' + cols.map((c, i) => '<td' + (c.type === "amount" ? ' style="text-align:right"' : '') + '>' + (c.type === "amount" ? fmtEuro(rows.reduce((t, r) => t + amountOf((r.cells || {})[c.id]), 0)) : i === 0 ? plural(rows.length, "ligne") : "") + '</td>').join("") + '<td></td></tr></tfoot>' : "";
   const stCol = cols.find(c => c.type === "status"), amt = amountCols[0];
-  const recap = stCol && all.length ? '<div class="legend" style="margin:0 0 12px">' + (stCol.options || []).map(o => { const list = all.filter(r => (r.cells || {})[stCol.id] === o.label); return list.length ? '<span class="tag" style="--c:' + esc(o.c) + ';padding:4px 11px;font-size:12px">' + esc(o.label) + " · " + list.length + (amt ? " · " + fmtEuro(list.reduce((t, r) => t + amountOf((r.cells || {})[amt.id]), 0)) : "") + '</span>' : ""; }).join("") + '</div>' : "";
+  const recap = "";
   return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Factures</h1><p class="page-sub">Tableau libre : renomme, ajoute, déplace ou supprime les colonnes ; clique un en-tête pour trier.</p></div>' +
     '<div class="header-actions"><button class="btn" data-action="inv-csv">Exporter en CSV</button><button class="btn btn-primary primary hide-mobile" data-action="inv-add">' + ICON.plus + 'Nouvelle ligne</button></div></div>' +
     '<div class="toolbar" style="margin-top:0"><input type="search" class="inp grow" id="inv-search" placeholder="Rechercher dans le tableau…" value="' + esc(UI.invFilter || "") + '">' + (UI.invSort ? '<button class="btn btn-sm" data-action="inv-sort" data-col="">Ordre manuel</button>' : "") + '</div>' + recap +
@@ -2747,8 +2781,9 @@ function addInvoiceRow(){
   const max = invoices().reduce((m, r) => Math.max(m, r.ordre || 0), 0), cols = invCols(), cells = {};
   const dc = cols.find(c => c.type === "date"), sc = cols.find(c => c.type === "status");
   if (dc) cells[dc.id] = todayStr();
-  if (sc && sc.options && sc.options[0]) cells[sc.id] = sc.options[0].label;
-  const r = upsert("invoices", { id: uid("f"), cells: cells, ordre: max + 1, createdAt: Date.now() });
+  let stAt = null;
+  if (sc && sc.options && sc.options[0]) { cells[sc.id] = sc.options[0].label; stAt = {}; stAt[sc.id] = todayStr(); }
+  const r = upsert("invoices", { id: uid("f"), cells: cells, stAt: stAt || undefined, ordre: max + 1, createdAt: Date.now() });
   UI.invFilter = ""; UI.invSort = null; saveUI();
   commit("invoices"); render();
   const first = document.querySelector('[data-cell="' + r.id + '"]'); if (first) { first.focus(); first.scrollIntoView({ block: "nearest" }); }
@@ -2771,7 +2806,7 @@ function openColumnForm(colId){
     '<div class="field" id="col-opts-wrap" style="display:' + (d.type === "status" ? "" : "none") + '"><span class="flabel">Valeurs possibles</span><div id="col-opts">' + ((d.options && d.options.length ? d.options : [{ label: "", c: "#8E8E93" }]).map(optRow).join("")) + '</div><button type="button" class="link-btn" data-action="opt-add">+ Ajouter une valeur</button></div>' +
     (col ? '<div class="field"><span class="flabel">Position</span><div class="chips"><button type="button" class="chip" data-action="col-move" data-col="' + col.id + '" data-v="-1"' + (idx === 0 ? " disabled" : "") + '>← Vers la gauche</button><button type="button" class="chip" data-action="col-move" data-col="' + col.id + '" data-v="1"' + (idx === cols.length - 1 ? " disabled" : "") + '>Vers la droite →</button></div></div>' : "") +
     '<div class="modal-actions">' + (col ? '<div class="left"><button class="btn btn-danger danger" data-action="col-del" data-col="' + col.id + '">Supprimer</button></div>' : "") +
-    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="col-save" data-col="' + (col ? col.id : "") + '">Enregistrer</button></div>', "sticky");
+    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="col-save" data-col="' + (col ? col.id : "") + '">Enregistrer</button></div>');
   window.__optRow = optRow;
   if (!col && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("col-label"); if (i) i.focus(); }, 60);
 }
@@ -2795,18 +2830,16 @@ function exportInvoicesCSV(){
 /* ============ VUE : RÉSEAUX SOCIAUX (notes rapides + calendrier éditorial) ============ */
 let socAnchor = todayStr(), socSel = todayStr();
 function postRow(p){
-  const late = postLate(p);
-  return '<div class="ag-row post-row' + (p.statut === "publie" ? " done" : "") + '" style="--c:' + esc(postColor(p)) + '" data-action="open-post" data-id="' + p.id + '" draggable="true" data-drag="post">' +
+  return '<div class="ag-row post-row' + (postPast(p) ? " done" : "") + '" style="--c:' + esc(postColor(p)) + '" data-action="open-post" data-id="' + p.id + '" draggable="true" data-drag="post">' +
     '<div class="ag-time">' + (p.date ? '<b>' + parseYmd(p.date).getDate() + " " + MONTHS_SHORT[parseYmd(p.date).getMonth()] + '</b>' + (p.heure || "") : "—") + '</div><div class="ag-bar"></div>' +
-    '<div class="ag-main"><div class="ag-title">' + esc(p.titre || "Publication sans titre") + '</div><div class="ag-sub">' + netBadges(p) + ' <span class="tag" style="--c:' + (p.statut === "publie" ? "var(--green)" : p.statut === "pret" ? "var(--blue)" : "var(--muted)") + '">' + POST_STATUTS[p.statut] + '</span> ' +
-      '<span class="tag" style="--c:' + PRIO_COLOR[p.priorite || 2] + '">Priorité ' + PRIO[p.priorite || 2].toLowerCase() + '</span>' + (POST_FORMATS[p.format] && p.format ? ' <span class="tag">' + POST_FORMATS[p.format] + '</span>' : "") + (late ? ' <span class="tag" style="--c:var(--brick)">en retard</span>' : "") + '</div></div></div>';
+    '<div class="ag-main"><div class="ag-title">' + esc(p.titre || "Publication sans titre") + '</div><div class="ag-sub">' + netBadges(p) + (POST_FORMATS[p.format] && p.format ? ' <span class="tag">' + POST_FORMATS[p.format] + '</span>' : "") + '</div></div></div>';
 }
 function renderSocial(){
   const a = parseYmd(socAnchor), r = monthRange(socAnchor), map = dayMap(r.start, r.end, "posts"), today = todayStr();
   let list = posts().filter(p => !UI.socialNet || postNets(p).includes(UI.socialNet));
-  const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || "")) || (y.priorite || 2) - (x.priorite || 2);
-  const late = list.filter(postLate).sort(byDate), coming = list.filter(p => p.statut !== "publie" && p.date && p.date >= today).sort(byDate);
-  const ideas = list.filter(p => p.statut !== "publie" && !p.date).sort((x, y) => (y.priorite || 2) - (x.priorite || 2)), done = list.filter(p => p.statut === "publie").sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
+  const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || ""));
+  const late = list.filter(postLate).sort(byDate), coming = list.filter(p => p.date && p.date >= today).sort(byDate);
+  const ideas = list.filter(p => !p.date).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)), done = list.filter(postPast).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
   const sel = (map[socSel] || []).map(o => o.p);
   const group = (label, items, color) => items.length ? '<div class="group-head"' + (color ? ' style="color:' + color + '"' : "") + '>' + label + ' <span style="font-weight:500">' + items.length + '</span></div>' + items.map(postRow).join("") : "";
   const qn = notes().filter(k => k.scope === "social").sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (y.createdAt || 0) - (x.createdAt || 0));
@@ -2816,8 +2849,8 @@ function renderSocial(){
       '<div data-swipe="soc">' + monthGrid(socAnchor, map, r.start, r.weeks, "soc-select") + '</div>' +
       '<div style="border-top:0.5px solid var(--border);margin-top:10px;padding-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13.5px">' + esc(cap(fmtDateLong(socSel))) + '</div><button class="link-btn" data-action="new-post" data-date="' + socSel + '" style="padding:0">+ Publication ce jour</button></div>' +
       (sel.length ? sel.map(postRow).join("") : '<div class="desc" style="padding:8px 0 2px">Rien de prévu ce jour.</div>') + '</div></div>' +
-    (group("En retard", late, "var(--brick)") + group("À venir", coming) + group("Idées sans date", ideas) + group("Publiées récemment", done) ||
-      '<div style="margin-top:14px">' + emptyState("Aucune publication", "Planifie un post LinkedIn ou Instagram : date, statut, priorité, et un rappel si elle n'est pas prête à temps.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>') + '</div>');
+    (group("En retard", late, "var(--brick)") + group("À venir", coming) + group("Idées sans date", ideas) + group("Passées", done) ||
+      '<div style="margin-top:14px">' + emptyState("Aucune publication", "Planifie un post LinkedIn ou Instagram : date, format, texte, et un rappel la veille et le jour J.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>') + '</div>');
   const right = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Notes rapides</div>' +
     '<div class="quick-add"><input type="text" id="qn-input" placeholder="Une idée de post, une accroche, un lien…" autocomplete="off" enterkeyhint="done"><button class="btn btn-primary btn-sm primary" data-action="qn-add">Noter</button></div>' +
     '<div style="margin-top:8px">' + (qn.length ? qn.map(k => '<div class="qn' + (k.pin ? " pin" : "") + '"><textarea data-qn="' + k.id + '" rows="1">' + esc(k.texte || "") + '</textarea>' +
@@ -2830,19 +2863,17 @@ function renderSocial(){
 }
 function openPostForm(id, preset){
   const p = id ? byId("posts", id) : null;
-  const d = p || Object.assign({ titre: "", texte: "", reseaux: UI.socialNet ? [UI.socialNet] : ["linkedin"], date: "", heure: "", statut: "idee", priorite: 2, format: "", rappel: true }, preset || {});
+  const d = p || Object.assign({ titre: "", texte: "", reseaux: UI.socialNet ? [UI.socialNet] : ["linkedin"], date: "", heure: "", format: "", rappel: true }, preset || {});
   const netChips = Object.keys(NET).map(n => '<button type="button" class="chip' + ((d.reseaux || []).includes(n) ? " on" : "") + '" style="--c:' + NET[n].c + '" data-action="toggle-chip" data-net="' + n + '">' + NET[n].label + '</button>').join("");
   openModal('<h3>' + (p ? "Modifier la publication" : "Nouvelle publication") + '</h3>' +
     '<div class="field"><input type="text" id="po-titre" class="title-input" placeholder="Sujet de la publication" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
     '<div class="field"><span class="flabel">Réseaux</span><div class="chips" id="po-nets">' + netChips + '</div></div>' +
     '<div class="field-row"><div class="field"><label for="po-date">Date de publication</label><input type="date" id="po-date" value="' + esc(d.date || "") + '"></div><div class="field"><label for="po-heure">Heure (facultatif)</label><input type="time" id="po-heure" value="' + esc(d.heure || "") + '"></div></div>' +
-    '<div class="field-row stack"><div class="field"><label for="po-statut">Statut</label>' + selectHtml('id="po-statut"', Object.entries(POST_STATUTS), d.statut) + '</div>' +
-      '<div class="field"><label for="po-prio">Priorité</label>' + selectHtml('id="po-prio"', [[3, "Haute"], [2, "Normale"], [1, "Basse"]], d.priorite || 2) + '</div>' +
-      '<div class="field"><label for="po-format">Format</label>' + selectHtml('id="po-format"', Object.entries(POST_FORMATS), d.format || "") + '</div></div>' +
+    '<div class="field"><label for="po-format">Format</label>' + selectHtml('id="po-format"', Object.entries(POST_FORMATS), d.format || "") + '</div>' +
     '<div class="field"><label for="po-texte">Texte, accroche, hashtags</label><textarea id="po-texte" style="min-height:120px" placeholder="Brouillon du post…">' + esc(d.texte || "") + '</textarea><div class="desc" id="po-count" style="margin-top:4px"></div></div>' +
-    '<div class="settings-row inline" style="margin-bottom:4px"><div><div class="t" style="font-size:13.5px">Rappel</div><div class="desc">Prévient si elle n\'est pas prête à l\'approche de la date (plus tôt en priorité haute), et le jour J.</div></div><label class="sw"><input type="checkbox" id="po-rappel"' + (d.rappel !== false ? " checked" : "") + ' aria-label="Rappel"><span class="sw-track"></span></label></div>' +
+    '<div class="settings-row inline" style="margin-bottom:4px"><div><div class="t" style="font-size:13.5px">Rappel</div><div class="desc">Te prévient la veille et le jour de la publication.</div></div><label class="sw"><input type="checkbox" id="po-rappel"' + (d.rappel !== false ? " checked" : "") + ' aria-label="Rappel"><span class="sw-track"></span></label></div>' +
     '<div class="modal-actions">' + (p ? '<div class="left"><button class="btn btn-danger danger" data-action="delete-post" data-id="' + p.id + '">Supprimer</button></div>' : "") +
-    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-post" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>', "wide sticky");
+    '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-post" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>', "wide");
   updatePostCount();
   if (!p && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("po-titre"); if (i) i.focus(); }, 60);
 }
@@ -2857,7 +2888,7 @@ function savePost(id){
   if (!reseaux.length) { toast("Choisis au moins un réseau.", "error"); return; }
   upsert("posts", Object.assign(id ? byId("posts", id) : { id: uid("s"), createdAt: Date.now() }, {
     titre: titre || v("po-texte").trim().slice(0, 60), texte: v("po-texte"), reseaux: reseaux, date: v("po-date"), heure: v("po-date") ? v("po-heure") : "",
-    statut: v("po-statut"), priorite: parseInt(v("po-prio"), 10) || 2, format: v("po-format"), rappel: document.getElementById("po-rappel").checked
+    format: v("po-format"), rappel: document.getElementById("po-rappel").checked
   }));
   commit("posts"); closeModal(); toast(id ? "Publication enregistrée." : "Publication ajoutée.", "success"); render();
 }
@@ -2934,7 +2965,9 @@ document.body.addEventListener("change", (e) => {
   const t = e.target, ds = t.dataset || {};
   if (ds.cell) {
     const r = byId("invoices", ds.cell); if (!r) return;
-    r.cells = Object.assign({}, r.cells); r.cells[ds.col] = t.value; upsert("invoices", r); commit("invoices");
+    r.cells = Object.assign({}, r.cells);
+    if (t.tagName === "SELECT" && r.cells[ds.col] !== t.value) { r.stAt = Object.assign({}, r.stAt); r.stAt[ds.col] = todayStr(); }   // date du changement de statut, montrée au survol
+    r.cells[ds.col] = t.value; upsert("invoices", r); commit("invoices");
     if (t.tagName === "SELECT" || t.classList.contains("amount")) softRenderKeepFocus(t);
   } else if (t.id === "col-type") document.getElementById("col-opts-wrap").style.display = t.value === "status" ? "" : "none";
 });
@@ -2964,7 +2997,7 @@ function openTaskForm(id, preset){
   if (id && !t) return;
   const d = t ? JSON.parse(JSON.stringify(t)) : newTask(preset);
   d.tags = (d.tags || []).filter(tagById); d.sous = d.sous || [];
-  openModal(taskFormHtml(d, !t), "wide sticky");
+  openModal(taskFormHtml(d, !t), "wide");
   draft = d; draft._new = !t;
   renderDraftParts();
   if (!t && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("tf-titre"); if (i) i.focus(); }, 60);
@@ -3063,7 +3096,7 @@ function openProjectForm(id){
       '<div class="field"><label for="pf-statut">Statut</label>' + selectHtml('id="pf-statut"', [["actif", "Actif"], ["archive", "Archivé"]], d.statut || "actif") + '</div></div>' +
     '<div class="field"><span class="flabel">Couleur</span><div class="swatches" id="pf-colors">' + PALETTE.map(c => '<button type="button" class="swatch' + (c === d.couleur ? " selected" : "") + '" style="background:' + c + '" data-action="pick-swatch" data-color="' + c + '" aria-label="' + c + '"></button>').join("") + '</div></div>' +
     '<div class="modal-actions">' + (p ? '<div class="left"><button class="btn btn-danger danger" data-action="delete-project" data-id="' + p.id + '">Supprimer</button></div>' : "") +
-      '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-project" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>', "sticky");
+      '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-project" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>');
   if (!p && !isMobileViewport()) setTimeout(() => { const i = document.getElementById("pf-nom"); if (i) i.focus(); }, 60);
 }
 function pickedSwatch(containerId){ const el = document.querySelector("#" + containerId + " .swatch.selected"); return el ? el.dataset.color : PALETTE[0]; }
@@ -3198,7 +3231,7 @@ function renderReglages(){
       '<button class="btn btn-sm" data-action="check-update">Rechercher une mise à jour</button>') +
     sCard("Recherche automatique des mises à jour", "À chaque ouverture, puis toutes les 30 minutes. Une nouvelle version s'installe à l'ouverture ; en cours d'utilisation, un bandeau te la propose sans rien interrompre.", swHtml("autoUpdate", DEVICE.autoUpdate, "Recherche automatique"), true) +
     '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div></div>' +
-    '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">6</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
+    '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">7</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
 
     '<div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
     sCard('<span style="color:var(--brick)">Réinitialiser cet appareil</span>', "Efface tâches, projets, tags, réglages et mot de passe de cet appareil. Le coffre de synchronisation en ligne n'est pas touché.", '<button class="btn btn-danger btn-sm danger" data-action="reset-data">Réinitialiser</button>') +
@@ -3218,7 +3251,7 @@ function openChangePasswordForm(){
     '<div class="field"><label for="cp-new">Nouveau mot de passe</label><input type="password" id="cp-new" placeholder="Au moins 6 caractères (vide = inchangé)" autocomplete="new-password"></div>' +
     '<div class="field"><label for="cp-new2">Confirme le nouveau mot de passe</label><input type="password" id="cp-new2" autocomplete="new-password"></div>' +
     (getSyncConfig() ? '<p class="desc">La synchronisation repose sur ce prénom et ce mot de passe : après un changement, fais le même sur tes autres appareils pour qu\'ils continuent à se synchroniser avec celui-ci.</p>' : '') +
-    '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-password">Enregistrer</button></div>', "sticky");
+    '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-password">Enregistrer</button></div>');
 }
 async function savePasswordChange(){
   const prenom = document.getElementById("cp-prenom").value.trim(), current = document.getElementById("cp-current").value;
@@ -3433,7 +3466,7 @@ const ACTIONS = {
 Object.assign(ACTIONS, ACTIONS_EXTRA);
 document.body.addEventListener("click", (e) => {
   if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
-    if (!e.target.querySelector(".modal.sticky")) closeModal();   // les formulaires ne se ferment pas sur un clic à côté (pas de saisie perdue)
+    closeModal();   // un clic à côté d'une fenêtre la ferme, formulaires compris   // les formulaires ne se ferment pas sur un clic à côté (pas de saisie perdue)
     return;
   }
   const el = e.target.closest("[data-action]");
@@ -3484,7 +3517,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "n") { e.preventDefault(); openTaskForm(null, presetFrom(document.body)); }
   else if (k === "/") { e.preventDefault(); if (currentView !== "taches") setView("taches"); const s = document.getElementById("task-search"); if (s) s.focus(); }
   else if (k === "l") lockApp();
-  else if (["1", "2", "3", "4", "5", "6"].includes(k)) setView(["today", "taches", "calendrier", "projets", "factures", "social"][+k - 1]);
+  else if (["1", "2", "3", "4", "5", "6", "7"].includes(k)) setView(["today", "taches", "calendrier", "projets", "factures", "social", "stats"][+k - 1]);
 });
 
 /* ---- glisser-déposer (bureau) : tâche ou publication vers un jour, tâche vers une colonne du kanban, ligne de facture vers une autre ---- */
@@ -3580,6 +3613,130 @@ new MutationObserver(mirrorGlassTheme).observe(document.documentElement, { attri
   const mq = window.matchMedia("(prefers-color-scheme: dark)"), on = () => { applyAccent(); mirrorGlassTheme(); };
   if (mq.addEventListener) mq.addEventListener("change", on); else if (mq.addListener) mq.addListener(on);
 })();
+
+/* ============ FACTURES : date du statut au survol ============ */
+function statusTip(row, col, v){
+  const at = row.stAt && row.stAt[col.id], dc = invCols().find(c => c.type === "date"), d = dc && (row.cells || {})[dc.id];
+  if (at && v) return "« " + v + " » depuis le " + fmtDate(at, true).replace(/\.$/, "");
+  if (d && /^\d{4}-\d\d-\d\d$/.test(d)) return dc.label + " : " + fmtDate(d, true).replace(/\.$/, "");
+  return "";
+}
+/* bulle d'information au survol (pastilles de statut, barres des graphiques) */
+(function tips(){
+  const tip = document.createElement("div"); tip.id = "tip"; document.body.appendChild(tip);
+  const hide = () => { tip.style.display = "none"; };
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest && e.target.closest("[data-tip]");
+    if (!el || !el.dataset.tip) { hide(); return; }
+    tip.textContent = el.dataset.tip; tip.style.display = "block";
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
+  });
+  window.addEventListener("scroll", hide, true); window.addEventListener("pointerdown", hide, true);
+})();
+
+/* ============ VUE : STATISTIQUES ============ */
+const STAT_PERIODS = [["7", "7 jours"], ["30", "30 jours"], ["90", "3 mois"], ["365", "12 mois"], ["all", "Tout"]];
+function statBuckets(period){
+  /* tranches du graphique : jours (7 et 30 j), semaines (3 mois), mois (12 mois et « tout ») */
+  const today = todayStr(), out = [];
+  if (period === "7" || period === "30") {
+    for (let i = +period - 1; i >= 0; i--) { const d = addDays(today, -i), dt = parseYmd(d); out.push({ from: d, to: d, label: dt.getDate() + (period === "7" ? " " + MONTHS_SHORT[dt.getMonth()] : ""), full: cap(fmtDateLong(d)) }); }
+  } else if (period === "90") {
+    const w = startOfWeek(today);
+    for (let i = 12; i >= 0; i--) { const from = addDays(w, -7 * i), dt = parseYmd(from); out.push({ from: from, to: addDays(from, 6), label: dt.getDate() + "/" + (dt.getMonth() + 1), full: "Semaine du " + fmtDate(from, true).replace(/\.$/, "") }); }
+  } else {
+    const n = new Date();
+    for (let i = 11; i >= 0; i--) { const a = new Date(n.getFullYear(), n.getMonth() - i, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 0); out.push({ from: ymd(a), to: ymd(b), label: MONTHS_SHORT[a.getMonth()].replace(".", ""), full: cap(MONTHS[a.getMonth()]) + " " + a.getFullYear() }); }
+  }
+  return out;
+}
+function barChart(buckets, unit){
+  const W = 640, H = 190, padL = 26, padB = 22, padT = 12, n = buckets.length, max = Math.max(1, ...buckets.map(b => b.n));
+  const top = max <= 4 ? max : Math.ceil(max / 4) * 4, slot = (W - padL) / n, bw = Math.max(3, Math.min(34, slot - 2)), ph = H - padB - padT;
+  const every = n > 16 ? Math.ceil(n / 8) : 1;
+  let g = "";
+  [0, top / 2, top].forEach(v => { if (v !== Math.round(v)) return; const y = padT + ph - v / top * ph; g += '<line x1="' + padL + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text x="' + (padL - 6) + '" y="' + (y + 3.500) + '" text-anchor="end">' + v + '</text>'; });
+  buckets.forEach((b, i) => {
+    const x = padL + i * slot + (slot - bw) / 2, h = b.n / top * ph, y = padT + ph - h;
+    g += '<g data-tip="' + esc(b.full + " : " + plural(b.n, unit, unit.replace("tâche terminée", "tâches terminées"))) + '"><rect class="hit" x="' + (padL + i * slot) + '" y="' + padT + '" width="' + slot + '" height="' + ph + '"/>' +
+      (b.n ? '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(4, bw / 2, h) + '"/>' : '') + '</g>' +
+      (i % every === 0 || i === n - 1 ? '<text x="' + (padL + i * slot + slot / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(b.label) + '</text>' : '');
+  });
+  return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tâches terminées par période">' + g + '</svg></div>';
+}
+function hbar(label, value, max, dot, tip){
+  return '<div class="hb"' + (tip ? ' data-tip="' + esc(tip) + '"' : "") + '><div class="l">' + (dot ? '<i class="pdot" style="--c:' + esc(dot) + '"></i>' : "") + '<span style="overflow:hidden;text-overflow:ellipsis">' + esc(label) + '</span></div><div class="b">' + (value ? '<i style="width:' + (max ? value / max * 100 : 0) + '%"></i>' : '') + '</div><div class="v">' + value + '</div></div>';
+}
+function renderStats(){
+  const period = STAT_PERIODS.some(p => p[0] === UI.statPeriod) ? UI.statPeriod : "30", today = todayStr(), all = tasks();
+  const startDay = period === "all" ? "0000-00-00" : addDays(today, -(+period - 1)), startTs = period === "all" ? 0 : parseYmd(startDay).getTime();
+  const done = all.filter(t => t.statut === "done" && (t.doneAt || 0) >= startTs), created = all.filter(t => (t.createdAt || 0) >= startTs);
+  const open = all.filter(isOpen), late = open.filter(isLate), doneDay = t => ymd(new Date(t.doneAt));
+  const dated = done.filter(t => t.echeance && t.doneAt), onTime = dated.filter(t => doneDay(t) <= t.echeance).length;
+  const withLead = done.filter(t => t.doneAt && t.createdAt && t.doneAt >= t.createdAt), lead = withLead.length ? withLead.reduce((a, t) => a + (t.doneAt - t.createdAt), 0) / withLead.length / 86400000 : null;
+  const days = new Set(all.filter(t => t.statut === "done" && t.doneAt).map(doneDay));
+  let streak = 0; for (let d = days.has(today) ? today : addDays(today, -1); days.has(d); d = addDays(d, -1)) streak++;
+  const tile = (label, val, sub, cls) => '<div class="card"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div><div class="desc" style="margin-top:6px">' + sub + '</div></div>';
+  const perLabel = period === "all" ? "depuis le début" : "sur " + STAT_PERIODS.find(p => p[0] === period)[1];
+  const buckets = statBuckets(period); buckets.forEach(b => { b.n = all.filter(t => t.statut === "done" && t.doneAt && doneDay(t) >= b.from && doneDay(t) <= b.to).length; });
+
+  /* par projet */
+  const rows = projects().map(p => { const l = all.filter(t => t.projetId === p.id), d = l.filter(t => t.statut === "done"); return { p: p, nom: p.nom, c: p.couleur, total: l.length, done: d.length, per: d.filter(t => (t.doneAt || 0) >= startTs).length, open: l.length - d.length, late: l.filter(isLate).length }; });
+  const lone = all.filter(t => !projectById(t.projetId));
+  if (lone.length) rows.push({ p: null, nom: "Sans projet", c: "var(--muted)", total: lone.length, done: lone.filter(t => t.statut === "done").length, per: lone.filter(t => t.statut === "done" && (t.doneAt || 0) >= startTs).length, open: lone.filter(isOpen).length, late: lone.filter(isLate).length });
+  rows.sort((a, b) => b.per - a.per || b.done - a.done);
+  const projTable = rows.length ? '<div style="overflow-x:auto"><table class="mini" style="min-width:420px"><thead><tr><th>Projet</th><th class="num">Terminées</th><th class="num">Ouvertes</th><th class="num">En retard</th><th style="width:30%">Avancement</th></tr></thead><tbody>' + rows.map(r => {
+    const pct = r.total ? Math.round(r.done / r.total * 100) : 0;
+    return '<tr' + (r.p ? ' data-action="open-project" data-id="' + r.p.id + '"' : "") + '><td><span style="display:flex;align-items:center;gap:8px"><i class="pdot" style="--c:' + esc(r.c) + '"></i>' + esc(r.nom) + (r.p && r.p.statut === "archive" ? ' <span class="desc" style="margin:0">(archivé)</span>' : "") + '</span></td><td class="num"><b>' + r.per + '</b></td><td class="num">' + r.open + '</td><td class="num"' + (r.late ? ' style="color:var(--brick);font-weight:600"' : "") + '>' + r.late + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress" style="flex:1;--c:' + esc(r.c) + '"><i style="width:' + pct + '%"></i></div><span class="desc" style="margin:0;width:34px;text-align:right">' + pct + '%</span></div></td></tr>';
+  }).join("") + '</tbody></table></div>' : '<div class="desc">Aucun projet pour l\'instant.</div>';
+
+  /* importance et tags des tâches terminées sur la période */
+  const impMax = Math.max(1, ...[1, 2, 3, 4].map(i => done.filter(t => t.importance === i).length));
+  const impBars = [4, 3, 2, 1].map(i => hbar(IMPORTANCE[i], done.filter(t => t.importance === i).length, impMax, IMP_COLOR[i])).join("");
+  const tagRows = tags().map(g => [g, done.filter(t => (t.tags || []).includes(g.id)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const tagBars = tagRows.length ? tagRows.map(x => hbar("#" + x[0].nom, x[1], tagRows[0][1], x[0].couleur)).join("") : '<div class="desc">Aucune tâche terminée avec un tag sur la période.</div>';
+
+  /* factures */
+  const cols = invCols(), inv = invoices(), stCol = cols.find(c => c.type === "status"), amt = cols.find(c => c.type === "amount"), sum = l => l.reduce((t, r) => t + amountOf((r.cells || {})[amt.id]), 0);
+  let invHtml = '<div class="desc">Aucune facture pour l\'instant.</div>';
+  if (inv.length) {
+    const groups = stCol ? (stCol.options || []).map(o => [o.label, o.c, inv.filter(r => (r.cells || {})[stCol.id] === o.label)]).filter(g => g[2].length) : [];
+    const none = stCol ? inv.filter(r => !(stCol.options || []).some(o => o.label === (r.cells || {})[stCol.id])) : [];
+    if (none.length && stCol) groups.push(["Sans statut", "var(--muted)", none]);
+    invHtml = '<table class="mini"><thead><tr><th>' + (stCol ? esc(stCol.label) : "Factures") + '</th><th class="num">Nombre</th>' + (amt ? '<th class="num">' + esc(amt.label) + '</th>' : "") + '</tr></thead><tbody>' +
+      groups.map(g => '<tr><td><span class="tag" style="--c:' + esc(g[1]) + '">' + esc(g[0]) + '</span></td><td class="num">' + g[2].length + '</td>' + (amt ? '<td class="num">' + fmtEuro(sum(g[2])) + '</td>' : "") + '</tr>').join("") +
+      '<tr><td><b>Total</b></td><td class="num"><b>' + inv.length + '</b></td>' + (amt ? '<td class="num"><b>' + fmtEuro(sum(inv)) + '</b></td>' : "") + '</tr></tbody></table>';
+  }
+  /* publications */
+  const po = posts(), poPer = po.filter(p => p.date && p.date >= startDay && p.date <= today), poNext = po.filter(p => p.date && p.date > today), netMax = Math.max(1, ...Object.keys(NET).map(n => poPer.filter(p => postNets(p).includes(n)).length));
+  const poHtml = '<div class="task-meta" style="margin:0 0 10px;font-size:13px"><span class="m"><b style="color:var(--ink)">' + poPer.length + '</b> publiée' + (poPer.length > 1 ? "s" : "") + " " + perLabel + '</span><span class="m"><b style="color:var(--ink)">' + poNext.length + '</b> à venir</span><span class="m"><b style="color:var(--ink)">' + po.filter(p => !p.date).length + '</b> idée' + (po.filter(p => !p.date).length > 1 ? "s" : "") + '</span></div>' +
+    Object.keys(NET).map(n => hbar(NET[n].label, poPer.filter(p => postNets(p).includes(n)).length, netMax, NET[n].c)).join("");
+
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Statistiques</h1><p class="page-sub">' + plural(all.length, "tâche") + " au total · " + plural(projects().length, "projet") + " · " + plural(notes().length, "note") + '</p></div>' +
+    '<div class="header-actions">' + segHtml("set-stat-period", STAT_PERIODS, period) + '</div></div>' +
+    '<div class="stat-grid">' +
+      tile("Tâches terminées", done.length, perLabel, done.length ? "pos" : "") +
+      tile("Tâches créées", created.length, perLabel) +
+      tile("Terminées à temps", dated.length ? Math.round(onTime / dated.length * 100) + " %" : "—", dated.length ? onTime + " sur " + dated.length + " avec échéance" : "aucune échéance sur la période") +
+      tile("Délai moyen", lead === null ? "—" : (lead < 1 ? "< 1 j" : (Math.round(lead * 10) / 10).toLocaleString("fr-FR") + " j"), "de la création à la fin") +
+      tile("En retard", late.length, "sur " + plural(open.length, "tâche ouverte", "tâches ouvertes"), late.length ? "neg" : "") +
+      tile("Série en cours", streak + " j", streak ? "d'affilée avec une tâche terminée" : "aucune tâche terminée hier ni aujourd'hui") +
+    '</div>' +
+    '<div class="stat-cols"><div>' +
+      '<div class="card"><div class="stat-h">Tâches terminées <span>' + (period === "7" || period === "30" ? "par jour" : period === "90" ? "par semaine" : "par mois, 12 derniers mois") + '</span></div>' + barChart(buckets, "tâche terminée") +
+        '<details style="margin-top:8px"><summary class="desc" style="cursor:pointer;margin:0">Voir les chiffres</summary><table class="mini" style="margin-top:6px"><tbody>' + buckets.filter(b => b.n).map(b => '<tr><td>' + esc(b.full) + '</td><td class="num">' + b.n + '</td></tr>').join("") + '</tbody></table></details></div>' +
+      '<div class="card"><div class="stat-h">Par projet <span>terminées ' + perLabel + '</span></div>' + projTable + '</div>' +
+    '</div><div>' +
+      '<div class="card"><div class="stat-h">Terminées par importance <span>' + perLabel + '</span></div>' + impBars + '</div>' +
+      '<div class="card"><div class="stat-h">Terminées par tag <span>' + perLabel + '</span></div>' + tagBars + '</div>' +
+      '<div class="card"><div class="stat-h">Factures <span>toutes</span></div>' + invHtml + '</div>' +
+      '<div class="card"><div class="stat-h">Publications</div>' + poHtml + '</div>' +
+    '</div></div>';
+}
+Object.assign(ACTIONS, { "set-stat-period": el => { UI.statPeriod = el.dataset.v; saveUI(); render(); } });
 
 /* ============ INITIALISATION ============ */
 loadDB();
