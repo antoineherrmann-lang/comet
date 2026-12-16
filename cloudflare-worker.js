@@ -2,7 +2,9 @@
    Le Worker ne voit que du chiffré : la clé reste sur les appareils.
    GET    /v/<id>  -> le coffre (404 s'il n'existe pas)
    PUT    /v/<id>  -> écrit le coffre (en-tête X-Write-Key ; le premier qui écrit en devient propriétaire)
-   DELETE /v/<id>  -> supprime le coffre (même clé d'écriture) */
+   DELETE /v/<id>  -> supprime le coffre (même clé d'écriture)
+   GET    /ics?url=<adresse https d'un calendrier .ics>  -> relais de lecture pour les agendas (Outlook, Google, iCloud…)
+          qui refusent d'être lus directement par une page web. Rien n'est stocké. Réservé à l'app (origine vérifiée). */
 const ORIGINS = ["https://antoineherrmann-lang.github.io"];
 const MAX_BYTES = 8 * 1024 * 1024;
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -30,6 +32,21 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
     if (url.pathname === "/") return reply(200, { app: "comet-sync", ok: true });
+    if (url.pathname === "/ics") {
+      if (request.method !== "GET") return reply(405, { error: "méthode non prise en charge" });
+      if (!allowed) return reply(403, { error: "origine refusée" });
+      let target;
+      try { target = new URL(url.searchParams.get("url") || ""); } catch (e) { return reply(400, { error: "adresse de calendrier invalide" }); }
+      if (target.protocol !== "https:") return reply(400, { error: "l'adresse doit commencer par https://" });
+      let res;
+      try { res = await fetch(target.toString(), { headers: { "Accept": "text/calendar, text/plain, */*", "User-Agent": "Comet-Calendar/1.0" }, redirect: "follow" }); }
+      catch (e) { return reply(502, { error: "serveur d'agenda injoignable" }); }
+      if (!res.ok) return reply(502, { error: "le serveur d'agenda a répondu " + res.status });
+      const text = await res.text();
+      if (text.length > MAX_BYTES) return reply(413, { error: "calendrier trop volumineux" });
+      if (!/BEGIN:VCALENDAR/.test(text.slice(0, 4000))) return reply(422, { error: "cette adresse ne renvoie pas un calendrier .ics" });
+      return new Response(text, { status: 200, headers: Object.assign({ "Content-Type": "text/calendar; charset=utf-8" }, cors) });
+    }
     const m = /^\/v\/([0-9a-f]{64})$/.exec(url.pathname);
     if (!m) return reply(404, { error: "introuvable" });
     if (origin && !allowed) return reply(403, { error: "origine refusée" });

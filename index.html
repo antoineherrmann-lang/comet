@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.0.5
+  COMET — v0.0.6
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -159,6 +159,12 @@
   }
   #update-banner button{background:rgba(255,255,255,0.22);border:none;color:#fff;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600}
   #update-banner button:hover{background:rgba(255,255,255,0.32)}
+  #demo-banner{
+    display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    background:var(--accent,#3573B9);color:#fff;padding:8px 16px;font-size:12.5px;font-weight:600;text-align:center;position:relative;z-index:150;
+  }
+  #demo-banner button{background:rgba(255,255,255,0.22);border:none;color:#fff;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600}
+  #demo-banner button:hover{background:rgba(255,255,255,0.32)}
   .icon-btn.settings-shortcut{display:none}
 
   /* Page */
@@ -659,6 +665,10 @@
   <span id="update-banner-text"></span>
   <button data-action="apply-update">Mettre à jour maintenant</button>
 </div>
+<div id="demo-banner">
+  <span>Mode démo · données fictives, rien n'est enregistré</span>
+  <button data-action="demo-exit">Quitter la démo</button>
+</div>
 <div id="app" style="display:none">
   <nav class="sidebar">
     <div id="nav-pill"></div>
@@ -687,14 +697,15 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.0.5";
+const APP_VERSION = "0.0.6";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
   { version: "0.0.2", date: "2026-12-16", notes: "L'app s'appelle désormais Comet : nouvelle icône, nouvelle palette (bleu de l'étoile en accent, brun en couleur secondaire, thème sombre brun profond). Les données de la 0.0.1 sont reprises automatiquement." },
   { version: "0.0.3", date: "2026-12-16", notes: "Calendrier repensé façon iPhone (grille épurée, journée détaillée, filtres par source) avec calendriers externes Outlook / .ics. Projets en dossiers avec aperçu visuel et tableau blanc de notes libres. Nouvel onglet Factures : tableau entièrement personnalisable. Nouvel onglet Réseaux : notes rapides et calendrier éditorial LinkedIn / Instagram avec priorités et rappels." },
   { version: "0.0.4", date: "2026-12-16", notes: "Calendrier : vue Année, et passage d'un mois, d'une semaine ou d'une année à l'autre en glissant horizontalement (doigt ou pavé tactile). Synchronisation : « Ajouter un autre appareil » par QR code, lien ou code de liaison, sans retaper ni token ni mot de passe." },
-  { version: "0.0.5", date: "2026-12-16", notes: "Synchronisation sans aucune clé à saisir : plus de token GitHub ni de mot de passe de chiffrement. Ton prénom et ton mot de passe Comet suffisent : sur un nouvel appareil, entre les mêmes et tes données arrivent toutes seules. Le coffre reste chiffré de bout en bout. La liaison par QR code, lien ou code n'est plus nécessaire et disparaît." }
+  { version: "0.0.5", date: "2026-12-16", notes: "Synchronisation sans aucune clé à saisir : plus de token GitHub ni de mot de passe de chiffrement. Ton prénom et ton mot de passe Comet suffisent : sur un nouvel appareil, entre les mêmes et tes données arrivent toutes seules. Le coffre reste chiffré de bout en bout. La liaison par QR code, lien ou code n'est plus nécessaire et disparaît." },
+  { version: "0.0.6", date: "2026-12-16", notes: "Calendriers externes : Outlook, Google et iCloud se lisent désormais sans rien configurer, grâce à un relais intégré (plus de champ « Relais » à remplir). Nouveau mode démo dans les Réglages : l'app se remplit de données fictives (tâches, projets, factures, réseaux, agendas, rappels et notifications) pour montrer tout ce qu'elle sait faire, sans toucher à tes vraies données ni à la synchronisation." }
 ];
 
 /* ============ STOCKAGE ============ */
@@ -724,11 +735,17 @@ const K = {
 const COLLS = ["tasks", "projects", "tags", "notes", "invoices", "posts", "calendars", "docs"];
 const SYNCED = COLLS.concat(["settings"]);
 
+/* mode démo : toutes les clés de données sont détournées vers la mémoire ; le vrai stockage n'est ni lu ni écrit */
+let DEMO = false;
+const DEMO_MEM = new Map();
+const DEMO_KEYS = new Set(SYNCED.concat(["ext", "sync", "ui", "fired", "dismissed", "lastExport"]).map(k => K[k]));
 function loadJSON(key, fallback){
+  if (DEMO && DEMO_KEYS.has(key)) { return DEMO_MEM.has(key) ? JSON.parse(DEMO_MEM.get(key)) : fallback; }
   try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
   catch(e){ return fallback; }
 }
 function saveJSON(key, value){
+  if (DEMO && DEMO_KEYS.has(key)) { DEMO_MEM.set(key, JSON.stringify(value)); return true; }
   try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
   catch(e){ toast("Impossible d'enregistrer les données (stockage plein ?).", "error"); return false; }
 }
@@ -971,7 +988,9 @@ async function decryptVault(keyB64, envelope){
    et du mot de passe. Aucun secret n'est écrit dans ce fichier, et le Worker ne reçoit que du chiffré. */
 const SYNC_URL = "https://comet-sync.antoine-herrmann.workers.dev";
 const SYNC_ITER = 600000;
+const ICS_RELAY = SYNC_URL + "/ics?url=";   // relais de lecture des agendas, sur le même Worker
 let syncBusy = false, syncAgain = false, syncTimer = null, syncState = "idle";
+let syncEpoch = 0;   // change quand on entre en démo ou qu'on en sort : une synchro en cours s'arrête alors sans rien fusionner ni envoyer
 
 function getSyncConfig(){ const c = loadJSON(K.sync, null); return c && c.v === 2 && c.id && c.wk && c.key ? c : null; }
 function syncDisabled(){ const c = loadJSON(K.sync, null); return !!(c && c.off); }
@@ -1050,7 +1069,7 @@ async function pushVault(cfg){
 }
 /* active la synchro sur cet appareil à partir du prénom et du mot de passe (appelée dès qu'on vient de taper le mot de passe) */
 async function enableSync(prenom, password){
-  if (!hasCrypto()) return false;
+  if (DEMO || !hasCrypto()) return false;
   const cfg = await deriveSyncKeys(prenom, password), cur = getSyncConfig();
   if (cur && cur.id === cfg.id) return true;
   cfg.isNew = true;
@@ -1063,15 +1082,16 @@ async function ensureSync(prenom, password){
 }
 /* prénom ou mot de passe modifié : le coffre change d'adresse et de clé ; l'ancien est supprimé une fois le nouveau écrit */
 async function rekeySync(prenom, password){
-  if (syncDisabled() || !hasCrypto()) return;
+  if (DEMO || syncDisabled() || !hasCrypto()) return;
   const old = getSyncConfig(), cfg = await deriveSyncKeys(prenom, password);
-  if (old && old.id === cfg.id) return;
+  if (DEMO || (old && old.id === cfg.id)) return;
   cfg.isNew = true; cfg.moved = !!old;
   setSyncConfig(cfg);
   const ok = await syncNow(true);
   if (ok && old) { try { await vaultRequest(old, "DELETE"); } catch(e){} }
 }
 async function activateSyncFromSettings(){
+  if (demoBlocks()) return;
   const input = document.getElementById("sync-enable-pass"), pass = input ? input.value : "";
   if (!hasCrypto()) { toast("Le chiffrement nécessite une connexion sécurisée (https).", "error"); return; }
   if (!(await verifyPassword(pass))) { toast("Mot de passe incorrect.", "error"); return; }
@@ -1082,24 +1102,29 @@ async function activateSyncFromSettings(){
 }
 
 async function syncNow(silent){
+  if (DEMO) return false;
   const cfg = getSyncConfig();
   if (!cfg) return false;
   if (syncBusy) { syncAgain = true; return false; }
   syncBusy = true; setSyncState("busy");
   let ok = false;
+  const epoch = syncEpoch, stillMine = () => { if (epoch !== syncEpoch) throw new Error("__interrompue"); };
   try {
     const env = await readEnvelope(cfg);
+    stillMine();
     let remote = null;
     if (env) {
       try { remote = await decryptVault(cfg.key, env); }
       catch(e){ throw new Error("déchiffrement impossible (coffre illisible)"); }
     }
+    stillMine();
     const before = canonPayload(collectPayload());
     if (remote) mergePayload(remote);
     const after = canonPayload(collectPayload());
     const localChanged = after !== before;
     if (localChanged) { persistAll(); refreshChrome(); softRender(); }
     if (!remote || canonPayload(remote) !== after) await pushVault(cfg);
+    stillMine();
     const fresh = getSyncConfig() || cfg;
     const first = fresh.isNew, moved = fresh.moved;
     delete fresh.isNew; delete fresh.moved;
@@ -1109,6 +1134,7 @@ async function syncNow(silent){
     else if (!silent) toast(localChanged ? "Synchronisé : nouveautés récupérées." : "Synchronisé.", "success");
     ok = true;
   } catch(e){
+    if (e.message === "__interrompue") { syncBusy = false; syncAgain = false; setSyncState("idle"); return false; }
     const fresh = getSyncConfig();
     if (fresh) { fresh.lastError = e.message; setSyncConfig(fresh); }
     setSyncState("err");
@@ -1120,6 +1146,7 @@ async function syncNow(silent){
   return ok;
 }
 function disconnectSync(){
+  if (demoBlocks()) return;
   saveJSON(K.sync, { v: 2, off: true });
   setSyncState("idle");
   toast("Synchronisation désactivée sur cet appareil (le coffre en ligne est conservé).", "success");
@@ -1128,6 +1155,7 @@ function disconnectSync(){
 function updateSyncIndicator(){
   const el = document.getElementById("nav-sync");
   if (!el) return;
+  if (DEMO) { el.innerHTML = '<span class="sync-dot"></span>Démo'; el.title = "Mode démo : rien n'est enregistré ni synchronisé"; return; }
   const cfg = getSyncConfig();
   if (!cfg) { el.innerHTML = '<span class="sync-dot"></span>Local'; el.title = "Synchronisation inactive sur cet appareil"; return; }
   const map = { busy: ["busy", "Synchro…"], err: ["err", "Erreur synchro"], ok: ["ok", "Synchronisé"], idle: ["ok", "Synchronisé"] };
@@ -1241,6 +1269,7 @@ function unlockApp(){
 }
 function lockApp(){
   if (!unlocked) return;
+  exitDemo(true);
   closeModal(true);
   stopReminders();
   clearTimeout(autoLockTimer);
@@ -1631,6 +1660,177 @@ async function toggleNotifications(on){
     }
   }
   DEVICE.notifications = on; saveDevice(); render();
+}
+
+/* ============ MODE DÉMO (données fictives en mémoire : ni stockage, ni synchronisation) ============ */
+let demoTimers = [];
+function demoBlocks(){
+  if (!DEMO) return false;
+  toast("Indisponible en mode démo. Quitte la démo pour modifier ce réglage.", "error");
+  return true;
+}
+function enterDemo(){
+  if (DEMO || !unlocked) return;
+  clearTimeout(syncTimer); syncEpoch++;
+  closeModal(true);
+  DEMO = true; DEMO_MEM.clear();
+  COLLS.forEach(c => { DB[c] = []; });
+  EXT = {}; extMemo = null;
+  DB.settings = Object.assign({}, DEFAULT_SETTINGS, { updatedAt: 1 });
+  UI = Object.assign({}, DEFAULT_UI);
+  const cue = buildDemoData();
+  persistAll(); saveUI();
+  document.getElementById("demo-banner").style.display = "flex";
+  setSyncState("idle");
+  calAnchor = calSel = todayStr();
+  refreshChrome(); setView("today");
+  toast("Mode démo lancé : balade-toi partout, rien n'est enregistré.", "success", null, 4500);
+  /* quelques rappels arrivent comme en vrai (bulle dans l'app, et notification du système si elle est activée) */
+  const later = (ms, fn) => demoTimers.push(setTimeout(() => { if (DEMO && unlocked) fn(); }, ms));
+  later(1800, reminderTick);
+  later(7000, () => fireOnce("demo:1", "Dans 10 min", "Appel avec l'imprimeur", cue.call));
+  later(14000, () => fireOnce("demo:2", "Publication LinkedIn", "Retour d'expérience : refondre un site en 6 semaines — 18 h 00"));
+  later(22000, () => fireOnce("demo:3", "Rappel", "Relancer Maison Lenoir pour la facture F-2026-021", cue.relance));
+  later(30000, () => toast("Synchronisé : 2 nouveautés reçues de ton iPhone (simulation).", "success", null, 5000));
+}
+function exitDemo(quiet){
+  if (!DEMO) return;
+  demoTimers.forEach(clearTimeout); demoTimers = [];
+  DEMO = false; DEMO_MEM.clear(); syncEpoch++;
+  document.getElementById("demo-banner").style.display = "none";
+  extMemo = null;
+  loadDB();
+  calAnchor = calSel = todayStr();
+  if (quiet) return;
+  closeModal(true);
+  refreshChrome(); setView("reglages"); updateBadge();
+  toast("Démo quittée : tes données sont de retour.", "success");
+  syncNow(true);
+}
+function buildDemoData(){
+  const today = todayStr(), now = Date.now(), DAY = 86400000;
+  const mk = (coll, o) => upsert(coll, Object.assign({ demo: true }, o));
+  const hm = d => pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  const soon = mins => { const d = new Date(now + mins * 60000); return ymd(d) === today ? hm(d) : "23:55"; };
+  const subs = list => list.map(x => ({ id: uid("s"), titre: x.replace(/^\*/, ""), fait: x[0] === "*" }));
+
+  const G = {}; [["client", 0], ["admin", 2], ["créa", 4], ["perso", 1], ["urgent", 9], ["dev", 6], ["compta", 8], ["idée", 10]]
+    .forEach(g => { G[g[0]] = mk("tags", { id: uid("g"), nom: g[0], couleur: PALETTE[g[1]] }).id; });
+  const P = {}; [
+    ["site", "Refonte du site Maison Lenoir", "Nouvelle page d'accueil, fiches produit et tunnel de commande.", 0, "actif", 6],
+    ["camp", "Campagne de janvier", "Visuels, textes et planning de diffusion sur LinkedIn et Instagram.", 2, "actif", 24],
+    ["ident", "Identité visuelle Atelier Nord", "Logo, palette, typographies et charte complète.", 4, "actif", 13],
+    ["app", "Application mobile", "Maquettes, prototype et tests utilisateurs.", 6, "actif", 48],
+    ["salon", "Salon de printemps", "Stand, supports imprimés et logistique.", 7, "actif", 75],
+    ["admin", "Administratif et compta", "Factures, déclarations et papiers.", 8, "actif", null],
+    ["shoot", "Shooting d'automne", "Terminé et livré.", 3, "archive", -30]
+  ].forEach(p => { P[p[0]] = mk("projects", { id: uid("p"), nom: p[1], description: p[2], couleur: PALETTE[p[3]], statut: p[4], echeance: p[5] == null ? "" : addDays(today, p[5]) }).id; });
+
+  /* tâches : [titre, projet, importance, jour (décalage) ou null, heure, tags, options] */
+  const T = (titre, proj, imp, day, heure, tg, o) => mk("tasks", newTask(Object.assign({ titre: titre, projetId: proj ? P[proj] : "", importance: imp,
+    echeance: day == null ? "" : addDays(today, day), heure: heure || "", tags: (tg || []).map(n => G[n]), createdAt: now - 12 * DAY }, o || {})));
+  const done = d => ({ statut: "done", doneAt: now + d * DAY });
+  // en retard
+  T("Valider la maquette de la page d'accueil", "site", 4, -1, "", ["client", "créa"], { statut: "doing", sous: subs(["*Version mobile", "*Version bureau", "Retours du client"]), notes: "Le client veut voir deux variantes du bandeau." });
+  const relance = T("Relancer Maison Lenoir pour la facture F-2026-021", "admin", 3, -2, "", ["compta", "urgent"]);
+  T("Envoyer le devis du stand", "salon", 3, -4, "", ["client"]);
+  // aujourd'hui
+  const call = T("Appel avec l'imprimeur", "camp", 3, 0, soon(22), ["client"], { notes: "Valider le grammage et le délai de livraison." });
+  T("Rédiger les textes des fiches produit", "site", 3, 0, "", ["créa"], { statut: "doing", sous: subs(["*Matelas", "*Oreillers", "Linge de lit", "Accessoires"]) });
+  T("Envoyer la facture de décembre", "admin", 2, 0, "", ["compta"]);
+  T("Choisir les trois pistes de logo", "ident", 4, 0, "16:30", ["créa", "client"]);
+  T("Répondre aux commentaires LinkedIn", "camp", 1, 0, "", []);
+  T("Sauvegarder les fichiers sources", "", 2, 0, "", ["admin"], done(0));
+  // à venir
+  T("Point d'équipe hebdomadaire", "", 2, 1, "10:00", [], { recurrence: "weekly" });
+  T("Préparer les visuels de la campagne", "camp", 3, 2, "", ["créa"], { statut: "doing" });
+  T("Présentation des pistes à Atelier Nord", "ident", 4, 2, "14:00", ["client"], { rappel: "custom", rappelAt: addDays(today, 2) + "T09:00" });
+  [["Intégrer la nouvelle page d'accueil", "site", 3, ["dev"]], ["Tester le tunnel de commande", "site", 4, ["dev", "urgent"]], ["Optimiser les images", "site", 2, ["dev"]], ["Relire les mentions légales", "site", 2, ["admin"]],
+   ["Brief photographe", "camp", 3, ["créa"]], ["Commander les échantillons", "salon", 2, []], ["Planifier les publications de la semaine", "camp", 2, []]]
+    .forEach((x, i) => T(x[0], x[1], x[2], 3, i === 1 ? "11:00" : "", x[3], i === 1 ? { sous: subs(["Paiement", "E-mails de confirmation", "Retours et remboursements"]) } : null));   // journée chargée
+  T("Mise en ligne du nouveau site", "site", 4, 6, "09:00", ["client", "urgent"]);
+  T("Déclaration de chiffre d'affaires", "admin", 3, 9, "", ["compta"], { recurrence: "monthly" });
+  T("Décliner la charte sur les supports", "ident", 2, 8, "", ["créa"], { sous: subs(["Cartes de visite", "Papier à en-tête", "Signature e-mail"]) });
+  T("Livrer la charte graphique", "ident", 4, 13, "", ["client"]);
+  T("Maquettes des écrans principaux", "app", 3, 11, "", ["créa"], { statut: "doing", sous: subs(["*Accueil", "*Recherche", "Fiche", "Panier", "Compte"]) });
+  T("Prototype cliquable", "app", 3, 20, "", ["dev"]);
+  T("Tests utilisateurs (5 personnes)", "app", 3, 27, "", []);
+  T("Lancer la campagne de janvier", "camp", 4, 24, "08:00", ["urgent"]);
+  T("Bilan de la campagne", "camp", 2, 45, "", []);
+  T("Réserver le stand", "salon", 3, 16, "", ["admin"]);
+  T("Imprimer les kakémonos", "salon", 2, 55, "", []);
+  T("Montage du stand", "salon", 3, 74, "08:00", []);
+  T("Renouveler l'assurance professionnelle", "admin", 2, 33, "", ["admin"], { recurrence: "yearly" });
+  T("Rendez-vous expert-comptable", "admin", 2, 18, "17:00", ["compta"]);
+  // sans date
+  T("Idée : une série de tutoriels vidéo", "", 1, null, "", ["idée"]);
+  T("Trouver un nouveau fond d'écran d'équipe", "", 1, null, "", ["perso"]);
+  T("Refaire le portfolio", "", 2, null, "", ["créa", "idée"]);
+  T("Comparer les outils d'emailing", "camp", 2, null, "", ["idée"]);
+  // perso
+  T("Séance de sport", "", 1, 1, "18:30", ["perso"], { recurrence: "weekly" });
+  T("Anniversaire de Camille : cadeau", "", 2, 5, "", ["perso"]);
+  // terminées (alimente les statistiques et l'avancement)
+  [["Choisir la palette de couleurs", "site", -3], ["Arborescence validée", "site", -6], ["Benchmark des concurrents", "site", -9], ["Brief de lancement", "camp", -5], ["Moodboard", "ident", -4], ["Atelier de marque", "ident", -8],
+   ["Cahier des charges", "app", -7], ["Devis signé", "salon", -10], ["Sélection des photos", "shoot", -32], ["Retouches", "shoot", -31], ["Livraison des fichiers", "shoot", -30], ["Facture de novembre", "admin", -15]]
+    .forEach(x => T(x[0], x[1], 2, x[2], "", [], done(x[2])));
+  // une tâche qui stagne (en cours, sans mouvement depuis 9 jours)
+  const stale = T("Rédiger la page « À propos »", "site", 2, 10, "", ["créa"], { statut: "doing" }); stale.updatedAt = now - 9 * DAY;
+
+  /* tableaux blancs des projets */
+  const N = (scope, list) => list.forEach(n => mk("notes", { id: uid("n"), scope: P[scope], kind: n[4] || "note", texte: n[0], x: n[1], y: n[2], w: n[4] ? 320 : 210, couleur: n[3], createdAt: now }));
+  N("site", [["Valider l'arborescence avec le client", 40, 40, "#FFD60A"], ["Idée : vidéo de 20 s en page d'accueil", 280, 70, "#0A84FF"], ["Références visuelles\n– sites concurrents\n– typographies", 80, 190, "#30D158"], ["Budget photo à confirmer", 330, 230, "#FF375F"], ["Pistes à explorer", 40, 340, "#AC8E68", "titre"], ["Avis clients en haut de page ?", 560, 60, "#BF5AF2"], ["Temps de chargement < 2 s", 560, 190, "#64D2FF"]]);
+  N("ident", [["Trois pistes", 40, 30, "#AC8E68", "titre"], ["Piste A : monogramme", 40, 100, "#0A84FF"], ["Piste B : typographique", 280, 100, "#30D158"], ["Piste C : illustration", 520, 100, "#FF9F0A"], ["Couleurs : terre, sable, bleu nuit", 160, 240, "#FFD60A"]]);
+  N("camp", [["Message clé : « bien dormir, ça se prépare »", 40, 40, "#FF9F0A"], ["3 visuels + 1 vidéo courte", 290, 60, "#0A84FF"], ["Budget : à répartir 60 / 40", 120, 190, "#30D158"]]);
+  [["Accroche : « 3 erreurs que je vois sur toutes les pages d'accueil »", true], ["Montrer les coulisses du tournage", false], ["Sondage : papier ou numérique ?", false], ["Citer le client dans le prochain post", false], ["Format carrousel = 2 fois plus de partages", true]]
+    .forEach((n, i) => mk("notes", { id: uid("n"), scope: "social", texte: n[0], pin: n[1], createdAt: now - i * 1000 }));
+
+  /* factures : tableau personnalisé (une colonne ajoutée) */
+  mk("docs", { id: "factures", columns: DEFAULT_INV_COLS.concat([{ id: "paiement", label: "Paiement", type: "text" }]) });
+  [["Création d'identité visuelle (acompte)", "Atelier Nord", "", "F-2026-014", -48, "1800", "Payée", "Virement"], ["Shooting d'automne", "Maison Lenoir", "Studio Pixel", "F-2026-015", -31, "2650", "Payée", "Virement"],
+   ["Refonte du site (acompte 30 %)", "Maison Lenoir", "", "F-2026-016", -40, "2400", "Payée", "Virement"], ["Maintenance trimestrielle", "Café Marguerite", "", "F-2026-017", -35, "450", "Payée", "Prélèvement"],
+   ["Maquettes application mobile", "Start-up Oryx", "", "F-2026-018", -22, "3200", "Envoyée", ""], ["Supports imprimés", "Salon de printemps", "Imprimerie Dupré", "F-2026-019", -18, "780", "Envoyée", ""],
+   ["Formation à la prise en main du site", "Café Marguerite", "", "F-2026-020", -47, "600", "En retard", ""], ["Refonte du site (2e acompte)", "Maison Lenoir", "", "F-2026-021", -34, "2400", "En retard", ""],
+   ["Visuels de campagne", "Maison Lenoir", "", "F-2026-022", -6, "950", "Envoyée", ""], ["Identité visuelle (solde)", "Atelier Nord", "", "F-2026-023", 0, "1800", "À envoyer", ""],
+   ["Conseil stratégie de contenu", "Start-up Oryx", "", "F-2026-024", 0, "1200", "À envoyer", ""], ["Vidéo de présentation", "Atelier Nord", "Studio Pixel", "F-2026-025", 3, "2100", "À envoyer", ""]]
+    .forEach((r, i) => mk("invoices", { id: uid("f"), ordre: i + 1, createdAt: now + i, cells: { sujet: r[0], client: r[1], presta: r[2], numero: r[3], date: addDays(today, r[4]), montant: r[5], statut: r[6], paiement: r[7] } }));
+
+  /* réseaux : calendrier éditorial LinkedIn et Instagram */
+  const S = (titre, nets, day, heure, statut, prio, format, texte) => mk("posts", { id: uid("s"), titre: titre, texte: texte || "", reseaux: nets, date: day == null ? "" : addDays(today, day), heure: heure || "", statut: statut, priorite: prio, format: format || "post", rappel: true, createdAt: now });
+  S("Avant / après du logo", ["instagram"], -12, "18:00", "publie", 2, "video");
+  S("Les coulisses du shooting", ["instagram"], -8, "12:30", "publie", 2, "carrousel");
+  S("5 questions à se poser avant de refaire son site", ["linkedin"], -6, "08:30", "publie", 3, "article");
+  S("Merci à Atelier Nord pour leur confiance", ["linkedin", "instagram"], -3, "09:00", "publie", 1);
+  S("Coulisses de la refonte", ["instagram"], 0, soon(40), "pret", 3, "carrousel", "Six semaines, quatre maquettes, une page d'accueil. On vous montre tout.");
+  S("Retour d'expérience : refondre un site en 6 semaines", ["linkedin"], 1, "18:00", "pret", 3, "article");
+  S("Une typographie peut tout changer", ["instagram"], 3, "18:00", "brouillon", 2, "carrousel");
+  S("Dans notre boîte à outils cette semaine", ["linkedin"], 4, "08:30", "brouillon", 1);
+  S("Le nouveau site est en ligne", ["linkedin", "instagram"], 6, "10:00", "idee", 3, "video");
+  S("Annonce de la campagne de janvier", ["linkedin", "instagram"], 8, "09:00", "idee", 3);
+  S("Portrait d'équipe", ["instagram"], 11, "12:30", "idee", 1, "story");
+  S("Bilan de l'année en chiffres", ["linkedin"], 14, "08:30", "brouillon", 2, "carrousel");
+  S("Série « un outil par semaine »", ["linkedin"], null, "", "idee", 1);
+  S("Témoignage client en vidéo", ["instagram"], null, "", "idee", 2, "video");
+
+  /* agendas externes (comme un Outlook, un agenda perso et les jours fériés), en lecture seule */
+  const E = (titre, day, time, endTime, o) => Object.assign({ uid: uid("e"), titre: titre, lieu: "", date: addDays(today, day), time: time || "", allDay: !time, endDate: addDays(today, day + (time ? 0 : 1)), endTime: endTime || "", rrule: null, ex: [] }, o || {});
+  const weekly = (byday, n) => ({ freq: "WEEKLY", interval: n || 1, byday: byday, until: "", count: 0 });
+  mk("calendars", { id: uid("c"), nom: "Outlook pro", couleur: PALETTE[0], url: "", events: [
+    E("Réunion d'équipe", -357, "09:30", "10:15", { rrule: weekly(["MO"]), lieu: "Teams" }),
+    E("Point client Maison Lenoir", -350, "14:00", "15:00", { rrule: weekly(["TH"], 2), lieu: "Visio" }),
+    E("Déjeuner avec Atelier Nord", 2, "12:30", "14:00", { lieu: "Le Comptoir" }), E("Comité de pilotage", 5, "15:00", "16:30"), E("Démo du prototype", 20, "11:00", "12:00", { lieu: "Start-up Oryx" }),
+    E("Formation accessibilité", 9, "09:00", "17:00"), E("Entretien annuel", 15, "10:00", "11:00"), E("Séminaire d'équipe", 37, "", "", { endDate: addDays(today, 39) }),
+    E("Salon de printemps", 75, "", "", { endDate: addDays(today, 78), lieu: "Parc des expositions" }), E("Revue trimestrielle", 105, "14:00", "16:00"), E("Atelier de marque", -8, "09:00", "12:00"), E("Salon d'automne", -80, "", "", { endDate: addDays(today, -77) }), E("Séminaire d'été", -170, "", "", { endDate: addDays(today, -168) }), E("Vacances d'été", -140, "", "", { endDate: addDays(today, -126) }), E("Conférence design", 150, "", "", { endDate: addDays(today, 152) })
+  ] });
+  mk("calendars", { id: uid("c"), nom: "Perso", couleur: PALETTE[1], url: "", events: [
+    E("Course à pied", -355, "07:00", "08:00", { rrule: weekly(["WE", "SA"]) }), E("Dîner chez Camille", 5, "20:00", "23:00"), E("Dentiste", 12, "08:30", "09:00"),
+    E("Week-end à la montagne", 23, "", "", { endDate: addDays(today, 25) }), E("Concert", 31, "20:30", "23:00"), E("Vacances", 120, "", "", { endDate: addDays(today, 130) }), E("Vacances d'été", 225, "", "", { endDate: addDays(today, 240) })
+  ] });
+  const y = new Date().getFullYear(), feries = [];
+  [y, y + 1].forEach(a => [["01-01", "Jour de l'an"], ["05-01", "Fête du Travail"], ["05-08", "Victoire 1945"], ["07-14", "Fête nationale"], ["08-15", "Assomption"], ["11-01", "Toussaint"], ["11-11", "Armistice"], ["12-25", "Noël"]]
+    .forEach(f => { const d = a + "-" + f[0]; feries.push({ uid: uid("e"), titre: f[1], lieu: "", date: d, time: "", allDay: true, endDate: addDays(d, 1), endTime: "", rrule: null, ex: [] }); }));
+  mk("calendars", { id: uid("c"), nom: "Jours fériés", couleur: PALETTE[9], url: "", events: feries });
+  return { call: call.id, relance: relance.id };
 }
 
 /* ============ DONNÉES D'EXEMPLE ============ */
@@ -2148,16 +2348,21 @@ function calEvents(cal){ return cal.events || (EXT[cal.id] && EXT[cal.id].events
 async function refreshCalendar(cal){
   if (!cal.url) return true;
   const url = cal.url.trim().replace(/^webcal:/i, "https:"), proxy = (DB.settings.icsProxy || "").trim();
-  const tries = proxy ? [proxy + encodeURIComponent(url), url] : [url];
+  /* le relais intégré d'abord (Outlook, Google et iCloud refusent la lecture directe par une page web), puis un éventuel relais personnel, puis en direct */
+  const tries = [ICS_RELAY + encodeURIComponent(url)].concat(proxy ? [proxy + encodeURIComponent(url)] : [], [url]);
   let text = null, err = "";
   for (const u of tries) {
     try {
       const res = await fetch(u, { cache: "no-store" });
-      if (!res.ok) throw new Error("réponse " + res.status);
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json()).error || ""; } catch(e){}
+        throw new Error(detail || "réponse " + res.status);
+      }
       const t = await res.text();
       if (!/BEGIN:VCALENDAR/.test(t)) throw new Error("la réponse n'est pas un calendrier .ics");
       text = t; break;
-    } catch(e){ err = /fetch|network|load/i.test(e.message || "") ? "lecture refusée depuis un navigateur (le serveur n'autorise pas les autres sites)" : e.message; }
+    } catch(e){ if (!err) err = /fetch|network|load/i.test(e.message || "") ? "relais injoignable (hors ligne ?)" : e.message; }
   }
   const prev = EXT[cal.id] || { events: [] };
   EXT[cal.id] = text !== null ? { at: Date.now(), events: parseICS(text) } : Object.assign({}, prev, { error: err, triedAt: Date.now() });
@@ -2189,15 +2394,13 @@ function openCalendarsModal(){
     '<div class="field" style="margin-top:14px"><label for="cal-nom">Nom</label><input type="text" id="cal-nom" placeholder="ex. Outlook pro" autocomplete="off"></div>' +
     '<div class="field"><label for="cal-url">Adresse du calendrier (.ics)</label><input type="url" id="cal-url" placeholder="https://outlook.office365.com/owa/calendar/…/calendar.ics" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
     '<div class="field"><span class="flabel">Couleur</span><div class="swatches" id="cal-colors">' + PALETTE.slice(0, 10).map((c, i) => '<button type="button" class="swatch' + (i === (list.length + 4) % 10 ? " selected" : "") + '" style="background:' + c + '" data-action="pick-swatch" data-color="' + c + '" aria-label="' + c + '"></button>').join("") + '</div></div>' +
-    '<div class="field"><label for="cal-proxy">Relais (facultatif)</label><input type="url" id="cal-proxy" value="' + esc(DB.settings.icsProxy || "") + '" placeholder="https://mon-relais.workers.dev/?url=" autocapitalize="off" autocorrect="off" spellcheck="false">' +
-      '<div class="desc" style="margin-top:5px">La plupart des serveurs d\'agenda, Outlook compris, refusent d\'être lus directement par une page web. Si l\'abonnement échoue : indique ici l\'adresse d\'un relais (un petit Worker Cloudflare suffit), ou importe un fichier .ics exporté.</div></div>' +
+    '<div class="desc">Rien d\'autre à régler : Comet lit l\'agenda par son propre relais, puis le rafraîchit toutes les 30 minutes. Tu peux aussi importer un fichier .ics exporté.</div>' +
     '<div class="modal-actions"><div class="left"><button class="btn" data-action="cal-import-file">Importer un fichier .ics</button>' + (list.some(c => c.url) ? '<button class="btn" data-action="cal-refresh">Actualiser</button>' : "") + '</div>' +
     '<button class="btn" data-action="close-modal">Fermer</button><button class="btn btn-primary primary" data-action="cal-add">S\'abonner</button></div>', "wide sticky");
 }
 async function addCalendarFromForm(){
-  const nom = document.getElementById("cal-nom").value.trim(), url = document.getElementById("cal-url").value.trim(), proxy = document.getElementById("cal-proxy").value.trim();
-  if (proxy !== (DB.settings.icsProxy || "")) setSetting("icsProxy", proxy);
-  if (!url) { if (calendars().some(c => c.url)) { toast("Relais enregistré, nouvelle tentative…", "success"); refreshAllCalendars(false); } else toast("Colle l'adresse .ics du calendrier.", "error"); return; }
+  const nom = document.getElementById("cal-nom").value.trim(), url = document.getElementById("cal-url").value.trim();
+  if (!url) { toast("Colle l'adresse .ics du calendrier.", "error"); return; }
   if (!/^(https|webcal):\/\//i.test(url)) { toast("L'adresse doit commencer par https:// ou webcal://", "error"); return; }
   const cal = upsert("calendars", { id: uid("c"), nom: nom || "Calendrier", couleur: pickedSwatch("cal-colors"), url: url });
   commit("calendars");
@@ -2934,6 +3137,7 @@ function lastExportText(){
   return "Dernière sauvegarde manuelle : " + (days < 1 ? "aujourd'hui" : days === 1 ? "hier" : "il y a " + days + " jours") + ".";
 }
 function renderSyncCard(){
+  if (DEMO) return sCard("Synchronisation", "En pause pendant la démo : les données fictives ne quittent jamais cet appareil. Elle reprend toute seule quand tu quittes la démo.", "");
   const cfg = getSyncConfig();
   if (!cfg) {
     return '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:4px">Synchronisation chiffrée entre appareils</div>' +
@@ -2984,7 +3188,10 @@ function renderReglages(){
     sCard("Sauvegarde manuelle", lastExportText(), '<button class="btn btn-sm" data-action="export-json">Exporter</button><button class="btn btn-sm" data-action="import-json">Importer</button>') +
     sCard("Calendriers externes (Outlook, Google, iCloud…)", plural(calendars().length, "calendrier") + " affiché" + (calendars().length > 1 ? "s" : "") + " dans la page Calendrier, en lecture seule.", '<button class="btn btn-sm" data-action="manage-calendars">Gérer</button>') +
     sCard("Calendrier (.ics)", "Exporte les tâches datées non terminées vers Calendrier d'Apple, Outlook ou Google Agenda.", '<button class="btn btn-sm" data-action="export-ics">Exporter en .ics</button>') +
-    (hasSampleData() ? sCard("Données d'exemple", "Des projets, tâches et tags de démonstration sont présents.", '<button class="btn btn-sm btn-danger danger" data-action="remove-sample">Les supprimer</button>') : "") +
+    sCard("Mode démo", DEMO ? "En cours : tout ce que tu vois est fictif. Tes vraies données sont intactes et reviennent dès que tu quittes la démo."
+      : "Remplit l'app de données fictives pour montrer tout ce qu'elle sait faire : tâches, projets, calendrier, agendas externes, factures, réseaux, rappels et notifications. Tes vraies données ne sont ni modifiées ni synchronisées, et reviennent dès que tu quittes la démo.",
+      DEMO ? '<button class="btn btn-sm btn-primary primary" data-action="demo-exit">Quitter la démo</button>' : '<button class="btn btn-sm btn-primary primary" data-action="demo-enter">Lancer la démo</button>') +
+    (hasSampleData() && !DEMO ? sCard("Données d'exemple", "Des projets, tâches et tags de démonstration sont présents.", '<button class="btn btn-sm btn-danger danger" data-action="remove-sample">Les supprimer</button>') : "") +
 
     '<div class="settings-section-title">Application</div>' +
     sCard("Version", 'Actuelle : <b>' + APP_VERSION + '</b> · <span id="app-weight">calcul…</span><br>Dernière recherche : ' + ago(upd.checkedAt) + (upd.checkedAt ? (upd.ok === false ? " (échec, hors ligne ?)" : upd.remote ? " · en ligne : " + esc(upd.remote) : "") : ""),
@@ -3003,6 +3210,7 @@ async function refreshAppWeight(){
   const el = document.getElementById("app-weight"); if (el) el.textContent = text;
 }
 function openChangePasswordForm(){
+  if (demoBlocks()) return;
   const auth = getAuth() || {};
   openModal('<h3>Modifier le mot de passe</h3>' +
     '<div class="field"><label for="cp-prenom">Prénom</label><input type="text" id="cp-prenom" value="' + esc(auth.prenom || "") + '"></div>' +
@@ -3206,6 +3414,8 @@ const ACTIONS = {
   "confirm-import": el => applyImport(el.dataset.v),
   "export-ics": () => exportICS(),
   "enable-sync": () => activateSyncFromSettings(),
+  "demo-enter": () => enterDemo(),
+  "demo-exit": () => exitDemo(false),
   "sync-now": () => syncNow(false),
   "disconnect-sync": () => disconnectSync(),
   "check-update": () => checkForUpdate("manual"),
@@ -3216,7 +3426,7 @@ const ACTIONS = {
   "enable-biometric": () => enableBiometricUnlock(),
   "disable-biometric": () => disableBiometricUnlock(),
   "lock-now": () => lockApp(),
-  "reset-data": () => openModal('<h3>Réinitialiser cet appareil ?</h3><p class="lead">Toutes les données de ' + APP_NAME + ' seront effacées de cet appareil, mot de passe compris. Pense à exporter une sauvegarde avant si tu n\'as pas de synchronisation.</p><div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-danger danger" data-action="confirm-wipe">Réinitialiser</button></div>'),
+  "reset-data": () => demoBlocks() || openModal('<h3>Réinitialiser cet appareil ?</h3><p class="lead">Toutes les données de ' + APP_NAME + ' seront effacées de cet appareil, mot de passe compris. Pense à exporter une sauvegarde avant si tu n\'as pas de synchronisation.</p><div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-danger danger" data-action="confirm-wipe">Réinitialiser</button></div>'),
   "confirm-wipe": () => wipeAllDataAndOnboard(),
   "close-modal": () => closeModal()
 };
