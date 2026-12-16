@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.0.4
+  COMET — v0.0.5
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -687,13 +687,14 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.0.4";
+const APP_VERSION = "0.0.5";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
   { version: "0.0.2", date: "2026-12-16", notes: "L'app s'appelle désormais Comet : nouvelle icône, nouvelle palette (bleu de l'étoile en accent, brun en couleur secondaire, thème sombre brun profond). Les données de la 0.0.1 sont reprises automatiquement." },
   { version: "0.0.3", date: "2026-12-16", notes: "Calendrier repensé façon iPhone (grille épurée, journée détaillée, filtres par source) avec calendriers externes Outlook / .ics. Projets en dossiers avec aperçu visuel et tableau blanc de notes libres. Nouvel onglet Factures : tableau entièrement personnalisable. Nouvel onglet Réseaux : notes rapides et calendrier éditorial LinkedIn / Instagram avec priorités et rappels." },
-  { version: "0.0.4", date: "2026-12-16", notes: "Calendrier : vue Année, et passage d'un mois, d'une semaine ou d'une année à l'autre en glissant horizontalement (doigt ou pavé tactile). Synchronisation : « Ajouter un autre appareil » par QR code, lien ou code de liaison, sans retaper ni token ni mot de passe." }
+  { version: "0.0.4", date: "2026-12-16", notes: "Calendrier : vue Année, et passage d'un mois, d'une semaine ou d'une année à l'autre en glissant horizontalement (doigt ou pavé tactile). Synchronisation : « Ajouter un autre appareil » par QR code, lien ou code de liaison, sans retaper ni token ni mot de passe." },
+  { version: "0.0.5", date: "2026-12-16", notes: "Synchronisation sans aucune clé à saisir : plus de token GitHub ni de mot de passe de chiffrement. Ton prénom et ton mot de passe Comet suffisent : sur un nouvel appareil, entre les mêmes et tes données arrivent toutes seules. Le coffre reste chiffré de bout en bout. La liaison par QR code, lien ou code n'est plus nécessaire et disparaît." }
 ];
 
 /* ============ STOCKAGE ============ */
@@ -924,8 +925,7 @@ function announceVersionChange(){
   localStorage.setItem(K.lastVersion, APP_VERSION);
 }
 
-/* ============ CHIFFREMENT (AES-256-GCM, clé dérivée du mot de passe de chiffrement par PBKDF2) ============ */
-const KDF_ITER = 250000;
+/* ============ CHIFFREMENT (AES-256-GCM, clé dérivée du prénom et du mot de passe par PBKDF2) ============ */
 function hasCrypto(){ return !!(window.crypto && window.crypto.subtle); }
 function bufToBase64(buf){
   const bytes = new Uint8Array(buf); let bin = "";
@@ -954,7 +954,7 @@ async function encryptVault(cfg, payload){
   if (window.CompressionStream) { try { bytes = await streamThrough(bytes, new CompressionStream("gzip")); z = 1; } catch(e){ z = 0; } }
   const iv = randomBytes(12), key = await importVaultKey(cfg.key);
   const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, bytes);
-  return { app: "comet", v: 1, kdf: { name: "PBKDF2", hash: "SHA-256", iter: cfg.iter, salt: cfg.salt }, z: z, iv: bufToBase64(iv), data: bufToBase64(data) };
+  return { app: "comet", v: 2, z: z, iv: bufToBase64(iv), data: bufToBase64(data) };
 }
 async function decryptVault(keyB64, envelope){
   const key = await importVaultKey(keyB64);
@@ -966,12 +966,15 @@ async function decryptVault(keyB64, envelope){
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-/* ============ SYNCHRONISATION (Gist GitHub privé, chiffré de bout en bout, fusion élément par élément) ============ */
-const GIST_FILENAME = "comet-sync.json";
-const LEGACY_GIST_FILENAME = "projet-sync.json";   // coffre créé par la 0.0.1
+/* ============ SYNCHRONISATION (coffre chiffré de bout en bout sur un Worker Cloudflare, fusion élément par élément) ============
+   Rien à configurer : l'identifiant du coffre, la clé d'écriture et la clé de chiffrement sont tous dérivés du prénom
+   et du mot de passe. Aucun secret n'est écrit dans ce fichier, et le Worker ne reçoit que du chiffré. */
+const SYNC_URL = "https://comet-sync.antoine-herrmann.workers.dev";
+const SYNC_ITER = 600000;
 let syncBusy = false, syncAgain = false, syncTimer = null, syncState = "idle";
 
-function getSyncConfig(){ return loadJSON(K.sync, null); }
+function getSyncConfig(){ const c = loadJSON(K.sync, null); return c && c.v === 2 && c.id && c.wk && c.key ? c : null; }
+function syncDisabled(){ const c = loadJSON(K.sync, null); return !!(c && c.off); }
 function setSyncConfig(cfg){ saveJSON(K.sync, cfg); }
 function scheduleSync(delay){
   if (!getSyncConfig()) return;
@@ -1014,77 +1017,68 @@ function mergePayload(remote){
   if (remote.settings && (remote.settings.updatedAt || 0) > (DB.settings.updatedAt || 0)) DB.settings = Object.assign({}, DEFAULT_SETTINGS, remote.settings);
 }
 
-async function githubRequest(path, options, token){
-  const res = await fetch("https://api.github.com" + path, Object.assign({}, options, {
-    headers: Object.assign({ "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }, (options && options.headers) || {})
-  }));
+async function deriveSyncKeys(prenom, password){
+  const who = String(prenom || "").normalize("NFKC").trim().toLowerCase();
+  const master = new Uint8Array(await deriveVaultKeyRaw(password, new TextEncoder().encode("comet-sync/v2/" + who), SYNC_ITER));
+  const part = async label => {
+    const l = new TextEncoder().encode(label), b = new Uint8Array(l.length + master.length);
+    b.set(l); b.set(master, l.length);
+    return crypto.subtle.digest("SHA-256", b);
+  };
+  return { v: 2, id: toHex(await part("id:")), wk: toHex(await part("wk:")), key: bufToBase64(await part("ek:")), lastSyncedAt: null };
+}
+async function vaultRequest(cfg, method, body){
+  let res;
+  try {
+    res = await fetch(SYNC_URL + "/v/" + cfg.id, { method: method, cache: "no-store",
+      headers: method === "GET" ? {} : { "X-Write-Key": cfg.wk, "Content-Type": "application/json" }, body: body });
+  } catch(e){ throw new Error("serveur injoignable (hors ligne ?)"); }
+  if (res.status === 404 && method !== "PUT") return null;
   if (!res.ok) {
     let detail = "";
-    try { detail = (await res.json()).message || ""; } catch(e){}
-    throw new Error("GitHub (" + res.status + ")" + (detail ? " — " + detail : ""));
+    try { detail = (await res.json()).error || ""; } catch(e){}
+    throw new Error("serveur (" + res.status + ")" + (detail ? " — " + detail : ""));
   }
   return res.json();
 }
-async function findExistingGist(token){
-  for (let page = 1; page <= 10; page++) {
-    const gists = await githubRequest("/gists?per_page=100&page=" + page, {}, token);
-    if (!gists || gists.length === 0) break;
-    const match = gists.find(g => g.files && (g.files[GIST_FILENAME] || g.files[LEGACY_GIST_FILENAME]));
-    if (match) return match.id;
-    if (gists.length < 100) break;
-  }
-  return null;
-}
-async function readEnvelope(gistId, token){
-  const gist = await githubRequest("/gists/" + gistId, {}, token);
-  const file = gist.files && (gist.files[GIST_FILENAME] || gist.files[LEGACY_GIST_FILENAME]);
-  if (!file) return null;
-  let content = file.content;
-  if (file.truncated && file.raw_url) content = await (await fetch(file.raw_url)).text();   // au-delà de 1 Mo, l'API ne renvoie qu'un extrait
-  if (!content) return null;
-  const env = JSON.parse(content);
-  return (env && env.iv && env.data && env.kdf) ? env : null;
+async function readEnvelope(cfg){
+  const env = await vaultRequest(cfg, "GET");
+  return (env && env.iv && env.data) ? env : null;
 }
 async function pushVault(cfg){
-  const envelope = await encryptVault(cfg, collectPayload());
-  await githubRequest("/gists/" + cfg.gistId, { method: "PATCH", body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(envelope) } } }) }, cfg.token);
+  await vaultRequest(cfg, "PUT", JSON.stringify(await encryptVault(cfg, collectPayload())));
 }
-
-async function connectSync(token, passphrase){
+/* active la synchro sur cet appareil à partir du prénom et du mot de passe (appelée dès qu'on vient de taper le mot de passe) */
+async function enableSync(prenom, password){
+  if (!hasCrypto()) return false;
+  const cfg = await deriveSyncKeys(prenom, password), cur = getSyncConfig();
+  if (cur && cur.id === cfg.id) return true;
+  cfg.isNew = true;
+  setSyncConfig(cfg);
+  return true;
+}
+async function ensureSync(prenom, password){
+  if (getSyncConfig() || syncDisabled()) return;
+  try { await enableSync(prenom, password); } catch(e){}
+}
+/* prénom ou mot de passe modifié : le coffre change d'adresse et de clé ; l'ancien est supprimé une fois le nouveau écrit */
+async function rekeySync(prenom, password){
+  if (syncDisabled() || !hasCrypto()) return;
+  const old = getSyncConfig(), cfg = await deriveSyncKeys(prenom, password);
+  if (old && old.id === cfg.id) return;
+  cfg.isNew = true; cfg.moved = !!old;
+  setSyncConfig(cfg);
+  const ok = await syncNow(true);
+  if (ok && old) { try { await vaultRequest(old, "DELETE"); } catch(e){} }
+}
+async function activateSyncFromSettings(){
+  const input = document.getElementById("sync-enable-pass"), pass = input ? input.value : "";
   if (!hasCrypto()) { toast("Le chiffrement nécessite une connexion sécurisée (https).", "error"); return; }
-  if (!token) { toast("Colle ton token GitHub d'abord.", "error"); return; }
-  if (!passphrase || passphrase.length < 8) { toast("Le mot de passe de chiffrement doit faire au moins 8 caractères.", "error"); return; }
-  setSyncState("busy");
-  try {
-    let gistId = await findExistingGist(token), cfg, remote = null;
-    if (gistId) {
-      const env = await readEnvelope(gistId, token);
-      if (!env) throw new Error("coffre illisible");
-      const raw = await deriveVaultKeyRaw(passphrase, base64ToBuf(env.kdf.salt), env.kdf.iter);
-      cfg = { token: token, gistId: gistId, salt: env.kdf.salt, iter: env.kdf.iter, key: bufToBase64(raw), lastSyncedAt: null };
-      try { remote = await decryptVault(cfg.key, env); }
-      catch(e){ setSyncState("idle"); toast("Mot de passe de chiffrement incorrect pour le coffre existant.", "error"); return; }
-    } else {
-      const salt = randomBytes(16);
-      const raw = await deriveVaultKeyRaw(passphrase, salt, KDF_ITER);
-      cfg = { token: token, gistId: null, salt: bufToBase64(salt), iter: KDF_ITER, key: bufToBase64(raw), lastSyncedAt: null };
-      const envelope = await encryptVault(cfg, collectPayload());
-      const created = await githubRequest("/gists", { method: "POST", body: JSON.stringify({
-        description: APP_NAME + " — coffre synchronisé et chiffré (ne pas modifier à la main)", public: false,
-        files: { [GIST_FILENAME]: { content: JSON.stringify(envelope) } }
-      }) }, token);
-      cfg.gistId = created.id;
-    }
-    setSyncConfig(cfg);
-    if (remote) { mergePayload(remote); persistAll(); await pushVault(cfg); }
-    cfg.lastSyncedAt = Date.now(); setSyncConfig(cfg);
-    setSyncState("ok");
-    toast(remote ? "Coffre retrouvé : données fusionnées avec cet appareil." : "Coffre chiffré créé. Synchronisation active.", "success");
-    refreshChrome(); render();
-  } catch(e){
-    setSyncState(getSyncConfig() ? "err" : "idle");
-    toast("Connexion impossible — " + e.message, "error");
-  }
+  if (!(await verifyPassword(pass))) { toast("Mot de passe incorrect.", "error"); return; }
+  localStorage.removeItem(K.sync);
+  await enableSync((getAuth() || {}).prenom, pass);
+  render();
+  syncNow(false);
 }
 
 async function syncNow(silent){
@@ -1094,11 +1088,11 @@ async function syncNow(silent){
   syncBusy = true; setSyncState("busy");
   let ok = false;
   try {
-    const env = await readEnvelope(cfg.gistId, cfg.token);
+    const env = await readEnvelope(cfg);
     let remote = null;
     if (env) {
       try { remote = await decryptVault(cfg.key, env); }
-      catch(e){ throw new Error("déchiffrement impossible (le mot de passe de chiffrement a-t-il changé sur un autre appareil ?)"); }
+      catch(e){ throw new Error("déchiffrement impossible (coffre illisible)"); }
     }
     const before = canonPayload(collectPayload());
     if (remote) mergePayload(remote);
@@ -1107,9 +1101,12 @@ async function syncNow(silent){
     if (localChanged) { persistAll(); refreshChrome(); softRender(); }
     if (!remote || canonPayload(remote) !== after) await pushVault(cfg);
     const fresh = getSyncConfig() || cfg;
+    const first = fresh.isNew, moved = fresh.moved;
+    delete fresh.isNew; delete fresh.moved;
     fresh.lastSyncedAt = Date.now(); fresh.lastError = null; setSyncConfig(fresh);
     setSyncState("ok");
-    if (!silent) toast(localChanged ? "Synchronisé : nouveautés récupérées." : "Synchronisé.", "success");
+    if (first && !moved) toast(remote ? "Coffre retrouvé : tes données sont synchronisées sur cet appareil." : "Synchronisation activée : nouveau coffre chiffré créé pour ce prénom et ce mot de passe.", "success");
+    else if (!silent) toast(localChanged ? "Synchronisé : nouveautés récupérées." : "Synchronisé.", "success");
     ok = true;
   } catch(e){
     const fresh = getSyncConfig();
@@ -1123,16 +1120,16 @@ async function syncNow(silent){
   return ok;
 }
 function disconnectSync(){
-  localStorage.removeItem(K.sync);
+  saveJSON(K.sync, { v: 2, off: true });
   setSyncState("idle");
-  toast("Synchronisation déconnectée sur cet appareil (le coffre en ligne est conservé).", "success");
+  toast("Synchronisation désactivée sur cet appareil (le coffre en ligne est conservé).", "success");
   render();
 }
 function updateSyncIndicator(){
   const el = document.getElementById("nav-sync");
   if (!el) return;
   const cfg = getSyncConfig();
-  if (!cfg) { el.innerHTML = '<span class="sync-dot"></span>Local'; el.title = "Synchronisation non configurée"; return; }
+  if (!cfg) { el.innerHTML = '<span class="sync-dot"></span>Local'; el.title = "Synchronisation inactive sur cet appareil"; return; }
   const map = { busy: ["busy", "Synchro…"], err: ["err", "Erreur synchro"], ok: ["ok", "Synchronisé"], idle: ["ok", "Synchronisé"] };
   const m = map[syncState] || map.idle;
   el.innerHTML = '<span class="sync-dot ' + m[0] + '"></span>' + m[1];
@@ -1240,7 +1237,6 @@ function unlockApp(){
     startReminders();
     armAutoLock();
     refreshAllCalendars(true);
-    setTimeout(offerPendingLink, 500);
   }, 180);
 }
 function lockApp(){
@@ -1259,7 +1255,7 @@ function renderOnboarding(){
     '<div class="field"><label>Mot de passe</label><input type="password" id="ob-pass" placeholder="Au moins 6 caractères" autocomplete="new-password"></div>' +
     '<div class="field"><label>Confirme le mot de passe</label><input type="password" id="ob-pass2" placeholder="Retape le mot de passe" autocomplete="new-password"></div>' +
     '<button class="btn btn-primary primary" style="width:100%;margin-top:0.4rem" id="ob-submit">Commencer</button>' +
-    '<p style="font-size:11.5px;color:var(--muted);margin-top:1rem;text-align:center;line-height:1.4">Ce mot de passe verrouille l\'app sur cet appareil. Le chiffrement, lui, protège les données envoyées en synchronisation (Réglages → Synchronisation).</p>'
+    '<p style="font-size:11.5px;color:var(--muted);margin-top:1rem;text-align:center;line-height:1.4">Déjà Comet sur un autre appareil ? Entre le <b>même prénom</b> et le <b>même mot de passe</b> : tes données arrivent toutes seules. Ce mot de passe sert aussi à chiffrer la synchronisation : choisis-le long, il n\'est pas récupérable.</p>'
   );
   document.getElementById("ob-submit").addEventListener("click", submitOnboarding);
   el.querySelectorAll("input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") submitOnboarding(); }));
@@ -1272,6 +1268,7 @@ async function submitOnboarding(){
   if (pass.length < 6) { toast("Le mot de passe doit faire au moins 6 caractères.", "error"); return; }
   if (pass !== pass2) { toast("Les mots de passe ne correspondent pas.", "error"); return; }
   saveJSON(K.auth, await makeAuth(prenom, pass));
+  await ensureSync(prenom, pass);
   toast("Bienvenue, " + prenom + " !", "success");
   unlockApp();
 }
@@ -1300,7 +1297,7 @@ async function submitLock(){
   lockBusy = true;
   let ok = false;
   try { ok = await verifyPassword(passInput.value); } catch(e){}
-  if (ok) { lockFails = 0; lockBusy = false; unlockApp(); return; }
+  if (ok) { await ensureSync((getAuth() || {}).prenom, passInput.value); lockFails = 0; lockBusy = false; unlockApp(); return; }
   lockFails++;
   toast("Mot de passe incorrect.", "error");
   const card = document.getElementById("lock-card");
@@ -1312,7 +1309,7 @@ async function submitLock(){
 function forgotPasswordConfirm(){
   openModal(
     '<h3>Réinitialiser le mot de passe ?</h3>' +
-    '<p class="lead">Le mot de passe n\'est pas récupérable. Continuer efface toutes les données de ' + APP_NAME + ' <b>sur cet appareil</b>. Ton coffre de synchronisation en ligne, lui, n\'est pas touché : tu pourras le reconnecter ensuite avec ton token et ton mot de passe de chiffrement, ou réimporter une sauvegarde JSON.</p>' +
+    '<p class="lead">Le mot de passe n\'est pas récupérable. Continuer efface toutes les données de ' + APP_NAME + ' <b>sur cet appareil</b>. Ton coffre de synchronisation en ligne, lui, n\'est pas touché, mais il ne se rouvre qu\'avec le même prénom et le même mot de passe : si tu le retrouves, recrée l\'accès avec et tes données reviendront. Sinon, réimporte une sauvegarde JSON.</p>' +
     '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button>' +
     '<button class="btn btn-danger danger" data-action="confirm-wipe">Réinitialiser cet appareil</button></div>'
   );
@@ -2940,20 +2937,13 @@ function renderSyncCard(){
   const cfg = getSyncConfig();
   if (!cfg) {
     return '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:4px">Synchronisation chiffrée entre appareils</div>' +
-      '<p class="desc" style="margin:0 0 12px">Tes données sont chiffrées <b>sur l\'appareil</b> (AES-256) avant d\'être envoyées dans un Gist privé de ton compte GitHub. Crée un token sur <b>github.com/settings/tokens</b> (classic, case « gist » uniquement), puis choisis un mot de passe de chiffrement. Sur chaque autre appareil : le même token et le même mot de passe.</p>' +
-      '<div class="field" style="position:relative"><label for="sync-token-input">Token GitHub</label><input type="password" id="sync-token-input" placeholder="ghp_…" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" style="padding-right:40px">' +
-        '<button type="button" class="icon-btn" data-action="toggle-secret" data-input="sync-token-input" title="Afficher / masquer" style="position:absolute;right:4px;bottom:3px">' + ICON.eye + '</button></div>' +
-      '<div class="field" style="position:relative"><label for="sync-pass-input">Mot de passe de chiffrement (8 caractères minimum)</label><input type="password" id="sync-pass-input" placeholder="Le même sur tous tes appareils" autocomplete="off" style="padding-right:40px">' +
-        '<button type="button" class="icon-btn" data-action="toggle-secret" data-input="sync-pass-input" title="Afficher / masquer" style="position:absolute;right:4px;bottom:3px">' + ICON.eye + '</button></div>' +
-      '<button class="btn btn-primary btn-sm primary" data-action="connect-sync">Connecter</button>' +
-      '<div style="border-top:0.5px solid var(--border);margin:16px 0 0;padding-top:14px"><div class="t" style="font-weight:500;font-size:13.5px;margin-bottom:6px">Déjà configurée sur un autre appareil ?</div>' +
-      '<div class="quick-add"><input type="password" id="link-input" placeholder="Colle ici le code de liaison" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"><button class="btn btn-sm" data-action="link-paste">Lier</button></div>' +
-      '<div class="desc" style="margin-top:6px">Sur l\'appareil déjà synchronisé : Réglages → Synchronisation → « Ajouter un appareil » → « Copier le code ».</div></div>' +
-      '<p class="desc" style="margin-top:10px">Ni GitHub ni quelqu\'un qui aurait ton token ne peut lire le coffre sans ce mot de passe. Contrepartie : il n\'est pas récupérable. Si tu l\'oublies, le coffre en ligne devient illisible (tes données locales restent intactes).</p></div>';
+      '<p class="desc" style="margin:0 0 12px">' + (syncDisabled() ? "Désactivée sur cet appareil." : "Pas encore active sur cet appareil.") + ' Aucune clé à saisir : confirme simplement ton mot de passe Comet. Tes données sont chiffrées <b>sur l\'appareil</b> (AES-256) avant de partir, et tes autres appareils les retrouvent avec le même prénom et le même mot de passe.</p>' +
+      '<div class="quick-add"><input type="password" id="sync-enable-pass" placeholder="Ton mot de passe Comet" autocomplete="current-password"><button class="btn btn-sm btn-primary primary" data-action="enable-sync">Activer</button></div></div>';
   }
   return sCard('Synchronisation <span style="font-size:11px;color:var(--green);font-weight:600">chiffrée de bout en bout</span>',
-    "Dernière synchro : " + ago(cfg.lastSyncedAt) + "." + (cfg.lastError && syncState === "err" ? ' <span style="color:var(--brick)">Erreur : ' + esc(cfg.lastError) + '</span>' : " Automatique à l'ouverture et après chaque modification ; les changements de deux appareils sont fusionnés élément par élément."),
-    '<button class="btn btn-sm btn-primary primary" data-action="link-open">Ajouter un appareil</button><button class="btn btn-sm" data-action="sync-now">Synchroniser</button><button class="btn btn-sm btn-danger danger" data-action="disconnect-sync">Déconnecter</button>');
+    "Dernière synchro : " + ago(cfg.lastSyncedAt) + "." + (cfg.lastError && syncState === "err" ? ' <span style="color:var(--brick)">Erreur : ' + esc(cfg.lastError) + '</span>' : " Automatique à l'ouverture et après chaque modification ; les changements de deux appareils sont fusionnés élément par élément.") +
+    "<br>Autre appareil : ouvre Comet dessus et entre le même prénom (" + esc((getAuth() || {}).prenom || "") + ") et le même mot de passe. Rien d'autre à faire.",
+    '<button class="btn btn-sm btn-primary primary" data-action="sync-now">Synchroniser</button><button class="btn btn-sm btn-danger danger" data-action="disconnect-sync">Désactiver</button>');
 }
 function renderReglages(){
   const auth = getAuth() || {}, S = DB.settings, themePref = localStorage.getItem(K.theme) || "auto", upd = getUpdateInfo(), latest = CHANGELOG[CHANGELOG.length - 1];
@@ -3019,6 +3009,7 @@ function openChangePasswordForm(){
     '<div class="field"><label for="cp-current">Mot de passe actuel</label><input type="password" id="cp-current" autocomplete="current-password"></div>' +
     '<div class="field"><label for="cp-new">Nouveau mot de passe</label><input type="password" id="cp-new" placeholder="Au moins 6 caractères (vide = inchangé)" autocomplete="new-password"></div>' +
     '<div class="field"><label for="cp-new2">Confirme le nouveau mot de passe</label><input type="password" id="cp-new2" autocomplete="new-password"></div>' +
+    (getSyncConfig() ? '<p class="desc">La synchronisation repose sur ce prénom et ce mot de passe : après un changement, fais le même sur tes autres appareils pour qu\'ils continuent à se synchroniser avec celui-ci.</p>' : '') +
     '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-password">Enregistrer</button></div>', "sticky");
 }
 async function savePasswordChange(){
@@ -3031,6 +3022,7 @@ async function savePasswordChange(){
   saveJSON(K.auth, await makeAuth(prenom, next || current));
   toast(next ? "Mot de passe modifié." : "Prénom modifié.", "success");
   closeModal(); render();
+  rekeySync(prenom, next || current);
 }
 
 /* ============ EXPORT / IMPORT ============ */
@@ -3106,157 +3098,6 @@ function exportICS(){
   download("comet-" + todayStr() + ".ics", lines.join("\r\n"), "text/calendar");
   toast(plural(list.length, "tâche exportée", "tâches exportées") + ".", "success");
 }
-
-/* ============ QR CODE (générateur intégré : octets, correction L, versions 1 à 20) ============ */
-const QR = (function(){
-  const EC = [null,[7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],[18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69],[20,4,81,0,0],[24,2,92,2,93],[26,4,107,0,0],[30,3,115,1,116],[22,5,87,1,88],[24,5,98,1,99],[28,1,107,5,108],[30,5,120,1,121],[28,3,113,4,114],[28,3,107,5,108]];
-  const AL = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90]];
-  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
-  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
-  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-  const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
-  function rs(data, n){
-    let gen = [1];
-    for (let i = 0; i < n; i++) { const next = new Array(gen.length + 1).fill(0); gen.forEach((c, j) => { next[j] ^= c; next[j + 1] ^= mul(c, EXP[i]); }); gen = next; }
-    const rem = new Array(n).fill(0);
-    data.forEach(b => { const f = b ^ rem.shift(); rem.push(0); for (let j = 0; j < n; j++) rem[j] ^= mul(gen[j + 1], f); });
-    return rem;
-  }
-  function encode(text){
-    const bytes = Array.from(new TextEncoder().encode(text));
-    let v = 0, cap = 0;
-    for (let k = 1; k <= 20; k++) { const e = EC[k]; cap = e[1] * e[2] + e[3] * e[4]; if (4 + (k < 10 ? 8 : 16) + bytes.length * 8 <= cap * 8) { v = k; break; } }
-    if (!v) return null;
-    const bits = [], put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
-    put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
-    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
-    for (let p = 0; cw.length < cap; p++) cw.push(p % 2 ? 0x11 : 0xEC);
-    const e = EC[v], blocks = []; let pos = 0;
-    [[e[1], e[2]], [e[3], e[4]]].forEach(g => { for (let i = 0; i < g[0]; i++) { const d = cw.slice(pos, pos + g[1]); pos += g[1]; blocks.push({ d: d, e: rs(d, e[0]) }); } });
-    const out = [], maxD = Math.max.apply(null, blocks.map(b => b.d.length));
-    for (let i = 0; i < maxD; i++) blocks.forEach(b => { if (i < b.d.length) out.push(b.d[i]); });
-    for (let i = 0; i < e[0]; i++) blocks.forEach(b => out.push(b.e[i]));
-    const n = 17 + 4 * v, M = Array.from({ length: n }, () => new Uint8Array(n)), F = Array.from({ length: n }, () => new Uint8Array(n));
-    const set = (x, y, on) => { M[y][x] = on ? 1 : 0; F[y][x] = 1; };
-    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
-    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(c => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = c[0] + dx, y = c[1] + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4); } });
-    const al = AL[v];
-    al.forEach((ay, i) => al.forEach((ax, j) => { if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
-    const format = (mask) => {
-      const data = (1 << 3) | mask; let rem = data;
-      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
-      const b = ((data << 10) | rem) ^ 0x5412, bit = i => (b >>> i) & 1;
-      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
-      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
-      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
-      for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i));
-      for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i));
-      set(8, n - 8, 1);
-    };
-    format(0);
-    if (v >= 7) { let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); const b = (v << 12) | rem; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = Math.floor(i / 3), on = (b >>> i) & 1; set(a, c, on); set(c, a, on); } }
-    let k = 0;
-    for (let right = n - 1; right >= 1; right -= 2) {
-      if (right === 6) right = 5;
-      for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
-        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
-        if (!F[y][x] && k < out.length * 8) { M[y][x] = (out[k >>> 3] >>> (7 - (k & 7))) & 1; k++; }
-      }
-    }
-    const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
-    const apply = m => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] ^= 1; };
-    const penalty = () => {
-      let p = 0;
-      for (let a = 0; a < n; a++) for (let dir = 0; dir < 2; dir++) { let run = 1; for (let b = 1; b < n; b++) { const cur = dir ? M[b][a] : M[a][b], prev = dir ? M[b - 1][a] : M[a][b - 1]; if (cur === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
-      for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
-      return p;
-    };
-    let best = 0, bestP = Infinity;
-    for (let m = 0; m < 8; m++) { apply(m); format(m); const p = penalty(); if (p < bestP) { bestP = p; best = m; } apply(m); }
-    apply(best); format(best);
-    return M;
-  }
-  function svg(text, px){
-    const M = encode(text);
-    if (!M) return "";
-    const n = M.length, q = 4, size = n + q * 2; let d = "";
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) d += "M" + (x + q) + " " + (y + q) + "h1v1h-1z";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + (px || 240) + '" height="' + (px || 240) + '" shape-rendering="crispEdges" style="border-radius:12px;display:block"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
-  }
-  return { encode: encode, svg: svg };
-})();
-
-/* ============ LIER UN AUTRE APPAREIL (sans rien retaper : QR code, lien ou code à coller) ============ */
-function b64url(s){ return bufToBase64(new TextEncoder().encode(s)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
-function unb64url(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return new TextDecoder().decode(base64ToBuf(s)); }
-function linkCode(){ const c = getSyncConfig(); return c ? b64url(JSON.stringify({ v: 1, t: c.token, g: c.gistId, s: c.salt, i: c.iter, k: c.key })) : ""; }
-function linkUrl(){ return location.origin + location.pathname + "#lier=" + linkCode(); }
-function parseLink(text){
-  try {
-    const m = /lier=([A-Za-z0-9_-]+)/.exec(text), o = JSON.parse(unb64url(m ? m[1] : String(text).trim()));
-    return o && o.t && o.g && o.s && o.i && o.k ? o : null;
-  } catch(e){ return null; }
-}
-let pendingLink = null;
-/* un lien de liaison ouvert dans le navigateur : on le retient en mémoire et on l'efface aussitôt de la barre d'adresse et de l'historique */
-(function captureLinkFromUrl(){
-  if (!/[#&]lier=/.test(location.hash)) return;
-  pendingLink = parseLink(location.hash);
-  try { history.replaceState(null, "", location.pathname + location.search); } catch(e){ location.hash = ""; }
-})();
-async function linkDevice(o){
-  if (!hasCrypto()) { toast("La liaison nécessite une connexion sécurisée (https).", "error"); return; }
-  setSyncState("busy");
-  try {
-    const env = await readEnvelope(o.g, o.t);
-    if (!env) throw new Error("coffre introuvable");
-    let remote;
-    try { remote = await decryptVault(o.k, env); } catch(e){ throw new Error("code de liaison invalide ou périmé"); }
-    const cfg = { token: o.t, gistId: o.g, salt: o.s, iter: o.i, key: o.k, lastSyncedAt: null };
-    setSyncConfig(cfg);
-    mergePayload(remote); persistAll(); await pushVault(cfg);
-    cfg.lastSyncedAt = Date.now(); setSyncConfig(cfg);
-    setSyncState("ok");
-    toast("Appareil lié : tes données sont synchronisées.", "success");
-    refreshChrome(); closeModal(); render();
-  } catch(e){
-    setSyncState(getSyncConfig() ? "err" : "idle");
-    toast("Liaison impossible — " + e.message, "error");
-  }
-}
-function offerPendingLink(){
-  if (!pendingLink) return;
-  const cur = getSyncConfig();
-  if (cur && cur.gistId === pendingLink.g) { pendingLink = null; toast("Cet appareil est déjà lié à ce coffre.", "success"); return; }
-  openModal('<h3>Lier cet appareil ?</h3><p class="lead">Tu as ouvert un lien de liaison. Cet appareil va rejoindre ton coffre chiffré : ses données seront fusionnées avec celles de tes autres appareils.</p>' +
-    (cur ? '<p class="lead" style="color:var(--brick)">Cet appareil est déjà relié à un autre coffre : il sera remplacé par celui du lien.</p>' : '') +
-    '<div class="modal-actions"><button class="btn" data-action="link-cancel">Annuler</button><button class="btn btn-primary primary" data-action="link-confirm">Lier cet appareil</button></div>', "sticky");
-}
-function openLinkModal(){
-  const url = linkUrl();
-  openModal('<h3>Ajouter un autre appareil</h3>' +
-    '<p class="lead">Scanne ce code avec l\'appareil à ajouter, ou copie le code de liaison et colle-le dans ses Réglages → Synchronisation. Rien à retaper : ni token, ni mot de passe de chiffrement.</p>' +
-    '<div style="display:flex;justify-content:center;margin:14px 0">' + (QR.svg(url, 250) || '<div class="desc">QR code indisponible : utilise le code de liaison.</div>') + '</div>' +
-    '<p class="desc"><b>Sur iPhone</b>, une app posée sur l\'écran d\'accueil ne partage pas ses données avec Safari : ouvre d\'abord Comet depuis l\'écran d\'accueil, puis colle le code de liaison dans ses Réglages (le QR code, lui, ouvrirait Safari).</p>' +
-    '<p class="desc" style="color:var(--brick)">Ce code donne accès à toutes tes données : traite-le comme un mot de passe, ne le publie nulle part.</p>' +
-    '<div class="modal-actions"><div class="left"><button class="btn" data-action="link-copy" data-v="code">Copier le code</button><button class="btn" data-action="link-copy" data-v="url">Copier le lien</button></div><button class="btn btn-primary primary" data-action="close-modal">Terminé</button></div>', "sticky");
-}
-async function copyText(text){
-  try { await navigator.clipboard.writeText(text); return true; }
-  catch(e){
-    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand("copy"); } catch(err){}
-    ta.remove(); return ok;
-  }
-}
-Object.assign(ACTIONS_EXTRA, {
-  "link-open": () => openLinkModal(),
-  "link-copy": async el => { const ok = await copyText(el.dataset.v === "url" ? linkUrl() : linkCode()); toast(ok ? (el.dataset.v === "url" ? "Lien copié." : "Code de liaison copié.") : "Copie impossible sur ce navigateur.", ok ? "success" : "error"); },
-  "link-paste": () => { const o = parseLink(document.getElementById("link-input").value); if (!o) { toast("Ce code de liaison n'est pas valide.", "error"); return; } linkDevice(o); },
-  "link-confirm": () => { const o = pendingLink; pendingLink = null; if (o) linkDevice(o); },
-  "link-cancel": () => { pendingLink = null; closeModal(); }
-});
 
 /* ============ CALENDRIER : glissement horizontal (doigt ou pavé tactile) ============ */
 let slideDir = 0;
@@ -3364,8 +3205,7 @@ const ACTIONS = {
   "import-json": () => triggerImport(),
   "confirm-import": el => applyImport(el.dataset.v),
   "export-ics": () => exportICS(),
-  "connect-sync": () => connectSync(document.getElementById("sync-token-input").value.replace(/\s+/g, ""), document.getElementById("sync-pass-input").value),
-  "toggle-secret": el => { const i = document.getElementById(el.dataset.input); if (i) i.type = i.type === "password" ? "text" : "password"; },
+  "enable-sync": () => activateSyncFromSettings(),
   "sync-now": () => syncNow(false),
   "disconnect-sync": () => disconnectSync(),
   "check-update": () => checkForUpdate("manual"),
@@ -3425,7 +3265,7 @@ document.addEventListener("keydown", (e) => {
     if (draft && (t.id === "tf-titre" || e.metaKey || e.ctrlKey)) { e.preventDefault(); saveTaskForm(); return; }
     if (t.id === "pf-nom") { const b = document.querySelector('[data-action="save-project"]'); if (b) b.click(); return; }
     if (t.id === "gf-nom") { const b = document.querySelector('[data-action="save-tag"]'); if (b) b.click(); return; }
-    if (t.id === "sync-pass-input") { ACTIONS["connect-sync"](); return; }
+    if (t.id === "sync-enable-pass") { activateSyncFromSettings(); return; }
     if (t.id === "cp-new2") { savePasswordChange(); return; }
   }
   if (typing || modalOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
