@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.1.2
+  COMET — v0.1.3
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -845,6 +845,33 @@
     .wn-list li{animation:popIn .4s cubic-bezier(.22,1,.36,1) both}
     .wn-list li:nth-child(2){animation-delay:.05s}.wn-list li:nth-child(3){animation-delay:.1s}.wn-list li:nth-child(4){animation-delay:.15s}.wn-list li:nth-child(n+5){animation-delay:.2s}
   }
+
+  /* ============ 0.1.3 — TABLEAU BLANC : TRAITS ET FLÈCHES ============ */
+  .wb-svg{position:absolute;left:0;top:0;width:3200px;height:2200px;pointer-events:none;overflow:visible}
+  .wb-svg .hit{stroke:transparent;stroke-width:20;stroke-linecap:round;pointer-events:stroke;cursor:move;touch-action:none}
+  .wb-svg .vis{stroke-width:3;stroke-linecap:round;fill:none}
+  .wb-svg .halo{stroke:var(--acc);stroke-width:11;stroke-linecap:round;opacity:.22}
+  .wb-svg .hdl{fill:var(--card);stroke:var(--acc);stroke-width:2;pointer-events:all;cursor:grab;touch-action:none}
+  .wb-svg .hdl-hit{fill:transparent;pointer-events:all;cursor:grab;touch-action:none}
+  .wb-svg .del{pointer-events:all;cursor:pointer}
+  .wb-svg .del circle{fill:var(--card);stroke:var(--border);stroke-width:1}
+  .wb-svg .del path{stroke:#E5484D;stroke-width:2;stroke-linecap:round;fill:none}
+  .board.drawing{cursor:crosshair;touch-action:none}
+  .wb-tool{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .wb-tool svg{width:16px;height:16px}
+  .wb-tool:hover{background:var(--paper-alt)}
+  .wb-tool.selected{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+  .wb-sep{width:1px;height:20px;background:var(--border);margin:0 2px}
+  .swatch.ink{background:var(--ink) !important}
+
+  /* ============ 0.1.3 — MENU DE GAUCHE : ICÔNES PLUS CALMES ============ */
+  @media (prefers-reduced-motion:no-preference) and (min-width:761px){
+    .sidebar .nav-item svg{transition:transform .16s ease}
+    .sidebar .nav-item:hover svg{transform:none}
+    .sidebar .nav-item:active svg{transform:scale(.94)}
+  }
+  .board{-webkit-user-select:none;user-select:none}
+  .board textarea{-webkit-user-select:text;user-select:text}
 </style>
 <script>
 (function(){
@@ -896,7 +923,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.1.2";
+const APP_VERSION = "0.1.3";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -909,6 +936,7 @@ const CHANGELOG = [
   { version: "0.1.0", date: "2026-12-17", notes: "Réseaux : bouton + sur chaque jour du calendrier, Instagram par défaut, publications à venir regroupées par mois ou par réseau, accès à l'agenda Outlook. Calendrier : bouton « Nouvel événement ». Projets : canevas libre avec magnétisme, catégories personnalisées, statut « Terminé ». Factures : colonne de liens vers des documents (SharePoint…). Statistiques réduites à trois indicateurs. Mise en page élargie sur grands écrans et micro-animations dans toute l'app.", points: [["Réseaux.","Un + sur chaque jour du calendrier, Instagram par défaut, publications regroupées par mois ou par réseau, accès à l'agenda Outlook."],["Projets.","Canevas libre : pose tes dossiers où tu veux, ils s'alignent tout seuls. Catégories personnalisées et statut « Terminé »."],["Factures.","Colonne « Documents » pour rattacher des liens SharePoint."],["Statistiques.","Trois chiffres seulement : publications, répartition par type, projets finalisés."],["Confort.","Mise en page élargie sur grands écrans et micro-animations partout."]] },
   { version: "0.1.1", date: "2026-12-17", notes: "Après une mise à jour, une fenêtre résume les nouveautés. Boutons flottants repensés : plus discrets, ils flottent en douceur puis se posent à leur place quand on arrive en bas de la page ou de la fenêtre. Sur téléphone, le gros bouton rond est remplacé par un petit bouton libellé.", points: [["Quoi de neuf.","Après chaque mise à jour, cette fenêtre résume les nouveautés."],["Boutons flottants.","Plus discrets : ils flottent en douceur, puis se posent à leur place quand tu arrives en bas."],["Sur téléphone.","Le gros bouton rond laisse place à un petit bouton libellé (Tâche, Événement, Publication, Ligne)."]] },
   { version: "0.1.2", date: "2026-12-17", notes: "Boutons de validation : le fond blanc qui les entourait disparaît. Seuls les boutons flottent, près du bord bas de la fenêtre, et se posent à leur place en fin de formulaire. Les fenêtres utilisent toute la hauteur de l'écran, donc flottent moins souvent.", points: [["Boutons de validation.","Plus de bandeau blanc : seuls les boutons flottent, puis se posent à leur place en bas du formulaire."],["Fenêtres.","Elles utilisent toute la hauteur de l'écran : moins de défilement."]] },
+  { version: "0.1.3", date: "2026-12-17", notes: "Tableau blanc des projets : outils Trait et Flèche. On clique puis on glisse sur le fond pour tracer ; un trait presque horizontal ou vertical s'aligne tout seul. Un clic sur un trait le sélectionne : on le déplace, on tire ses extrémités, on change sa couleur ou on le supprime. Nouvelle couleur « encre ». Menu de gauche : les icônes ne tournent et ne grossissent plus au survol.", points: [["Tableau blanc.","Nouveaux outils Trait et Flèche : clique, glisse, c'est tracé. Un trait presque droit s'aligne tout seul."],["Modifier un trait.","Clique dessus pour le déplacer, tirer ses extrémités, changer sa couleur ou le supprimer."],["Menu de gauche.","Icônes plus calmes : elles ne bougent plus au survol."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -2799,7 +2827,7 @@ function ringSvg(pct, color){
 }
 function renderProjectDetail(p){
   const st = projectStats(p.id), list = tasks().filter(t => t.projetId === p.id), tab = ["apercu", "taches", "tableau"].includes(UI.projTab) ? UI.projTab : "apercu";
-  const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done"), pn = notes().filter(k => k.scope === p.id);
+  const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done"), pn = notes().filter(k => k.scope === p.id && !isShape(k));
   let body;
   if (tab === "apercu") {
     const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, byImp = [4, 3, 2, 1].map(i => [i, open.filter(t => t.importance === i).length]), tot = open.length || 1;
@@ -2813,17 +2841,19 @@ function renderProjectDetail(p){
       '</div><div>' +
       '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14px">À faire en priorité</div><button class="link-btn" data-action="set-proj-tab" data-v="taches" style="padding:0">Tout voir</button></div>' + (open.length ? taskListHtml(open.slice(0, 5), { noProject: true }) : '<div class="desc" style="padding:8px 0">Aucune tâche ouverte.</div>') + '</div>' +
       '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;font-size:14px">Dernières idées</div><button class="link-btn" data-action="set-proj-tab" data-v="tableau" style="padding:0">Ouvrir le tableau blanc</button></div>' +
-        (pn.length ? pn.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).slice(0, 4).map(k => '<div class="tag" style="--c:' + esc(k.couleur) + ';display:block;white-space:normal;border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:12.5px">' + esc((k.texte || "Note vide").slice(0, 140)) + '</div>').join("") : '<div class="desc">Le tableau blanc est vide. Note-y idées, liens et pistes.</div>') + '</div>' +
+        (pn.length ? pn.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).slice(0, 4).map(k => '<div class="tag" style="--c:' + esc(wbNoteColor(k.couleur)) + ';display:block;white-space:normal;border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:12.5px">' + esc((k.texte || "Note vide").slice(0, 140)) + '</div>').join("") : '<div class="desc">Le tableau blanc est vide. Note-y idées, liens et pistes.</div>') + '</div>' +
       '</div></div>';
   } else if (tab === "taches") {
     body = quickAddHtml("qa-projet", "Ajouter une tâche à ce projet…", 'data-project="' + p.id + '"') +
       '<div class="section-title">À faire <span class="count">' + open.length + '</span></div>' + (open.length ? taskListHtml(open, { noProject: true }) : '<div class="desc" style="padding:4px 8px">Aucune tâche ouverte.</div>') +
       (done.length ? '<div class="section-title">Terminées <span class="count">' + done.length + '</span></div>' + taskListHtml(done.slice(0, 20), { noProject: true }) : '');
   } else {
-    body = '<div class="wb-tools"><button class="btn btn-sm btn-primary primary" data-action="wb-add" data-kind="note">' + ICON.plus + 'Note</button><button class="btn btn-sm" data-action="wb-add" data-kind="titre">Titre</button>' +
-      '<div class="swatches" id="wb-colors">' + ["#FFD60A", "#FF9F0A", "#FF375F", "#BF5AF2", "#0A84FF", "#30D158", "#AC8E68"].map(c => '<button type="button" class="swatch' + (c === wbColor ? " selected" : "") + '" style="background:' + c + ';width:22px;height:22px" data-action="wb-color" data-color="' + c + '" aria-label="Couleur ' + c + '"></button>').join("") + '</div>' +
-      '<span class="desc" style="margin:0">Double-clic sur le fond pour poser une note · glisse la barre du haut pour déplacer · coin bas-droit pour élargir</span></div>' +
-      '<div class="board-wrap" id="board-wrap"><div class="board" id="board" data-scope="' + p.id + '">' + pn.map(noteHtml).join("") + '</div></div>';
+    body = '<div class="wb-tools"><button class="btn btn-sm btn-primary primary" data-action="wb-add" data-kind="note">' + ICON.plus + 'Note</button><button class="btn btn-sm" data-action="wb-add" data-kind="titre">Titre</button><span class="wb-sep"></span>' +
+      '<button type="button" class="wb-tool' + (wbTool === "trait" ? " selected" : "") + '" data-action="wb-tool" data-tool="trait" data-glass-skip title="Tracer un trait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/></svg>Trait</button>' +
+      '<button type="button" class="wb-tool' + (wbTool === "fleche" ? " selected" : "") + '" data-action="wb-tool" data-tool="fleche" data-glass-skip title="Tracer une flèche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10 5h9v9"/></svg>Flèche</button><span class="wb-sep"></span>' +
+      '<div class="swatches" id="wb-colors">' + ["#FFD60A", "#FF9F0A", "#FF375F", "#BF5AF2", "#0A84FF", "#30D158", "#AC8E68", "ink"].map(c => '<button type="button" class="swatch' + (c === "ink" ? " ink" : "") + (c === wbColor ? " selected" : "") + '" style="background:' + c + ';width:22px;height:22px" data-action="wb-color" data-color="' + c + '" aria-label="Couleur ' + c + '"></button>').join("") + '</div>' +
+      '<span class="desc" style="margin:0">Double-clic sur le fond pour poser une note · Trait ou Flèche : clique puis glisse sur le fond · clique un trait pour le déplacer, le recolorer ou le supprimer</span></div>' +
+      '<div class="board-wrap" id="board-wrap"><div class="board' + (wbTool ? " drawing" : "") + '" id="board" data-scope="' + p.id + '"><svg class="wb-svg" id="wb-svg" xmlns="http://www.w3.org/2000/svg">' + shapesHtml(p.id) + '</svg>' + pn.map(noteHtml).join("") + '</div></div>';
   }
   return '<button class="link-btn" data-action="close-project" style="margin-bottom:8px;display:inline-flex;align-items:center;gap:4px"><span style="width:13px;display:inline-flex">' + ICON.chevL + '</span>Tous les projets</button>' +
     '<div class="row-between"><div><h1 class="page-title" style="display:flex;align-items:center;gap:10px"><i class="pdot" style="--c:' + esc(p.couleur) + ';width:13px;height:13px"></i>' + esc(p.nom) + '</h1></div>' +
@@ -2833,8 +2863,8 @@ function renderProjectDetail(p){
 /* ---- tableau blanc : notes libres, déplacées au doigt ou à la souris ---- */
 let wbColor = "#FFD60A", wbSaveTimer = null, wbScroll = {};
 function noteHtml(k){
-  return '<div class="wb-note' + (k.kind === "titre" ? " titre" : "") + '" data-id="' + k.id + '" style="left:' + (k.x || 0) + 'px;top:' + (k.y || 0) + 'px;width:' + (k.w || 200) + 'px;--c:' + esc(k.couleur || "#FFD60A") + '">' +
-    '<div class="wb-bar"><div class="grip"></div><button data-action="wb-recolor" data-id="' + k.id + '" aria-label="Changer la couleur" title="Appliquer la couleur choisie"><i class="pdot" style="--c:' + esc(k.couleur || "#FFD60A") + ';width:10px;height:10px"></i></button><button data-action="wb-del" data-id="' + k.id + '" aria-label="Supprimer la note" title="Supprimer">' + ICON.trash + '</button></div>' +
+  return '<div class="wb-note' + (k.kind === "titre" ? " titre" : "") + '" data-id="' + k.id + '" style="left:' + (k.x || 0) + 'px;top:' + (k.y || 0) + 'px;width:' + (k.w || 200) + 'px;--c:' + esc(wbNoteColor(k.couleur)) + '">' +
+    '<div class="wb-bar"><div class="grip"></div><button data-action="wb-recolor" data-id="' + k.id + '" aria-label="Changer la couleur" title="Appliquer la couleur choisie"><i class="pdot" style="--c:' + esc(wbNoteColor(k.couleur)) + ';width:10px;height:10px"></i></button><button data-action="wb-del" data-id="' + k.id + '" aria-label="Supprimer la note" title="Supprimer">' + ICON.trash + '</button></div>' +
     '<textarea data-note="' + k.id + '" rows="1" placeholder="' + (k.kind === "titre" ? "Titre" : "Écris ici…") + '">' + esc(k.texte || "") + '</textarea><div class="wb-size"></div></div>';
 }
 function autoGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
@@ -2851,7 +2881,7 @@ function afterRender(){
 function rememberBoardScroll(){ const wrap = document.getElementById("board-wrap"); if (wrap && projectOpen) wbScroll[projectOpen] = [wrap.scrollLeft, wrap.scrollTop]; }
 function addBoardNote(kind, x, y){
   const wrap = document.getElementById("board-wrap"); if (!wrap || !projectOpen) return;
-  const n = notes().filter(k => k.scope === projectOpen).length;
+  const n = notes().filter(k => k.scope === projectOpen && !isShape(k)).length;
   const k = upsert("notes", { id: uid("n"), scope: projectOpen, kind: kind || "note", texte: "", couleur: wbColor, w: kind === "titre" ? 320 : 200,
     x: Math.max(8, Math.round(x != null ? x : wrap.scrollLeft + 30 + (n % 6) * 26)), y: Math.max(8, Math.round(y != null ? y : wrap.scrollTop + 30 + (n % 6) * 26)), createdAt: Date.now() });
   commit("notes"); rememberBoardScroll(); render();
@@ -2878,7 +2908,7 @@ function queueNoteSave(){ clearTimeout(wbSaveTimer); wbSaveTimer = setTimeout(()
   const end = () => { if (!drag) return; drag.el.classList.remove("moving"); upsert("notes", drag.k); commit("notes"); drag = null; };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
   document.addEventListener("dblclick", (e) => {
-    if (!e.target.classList || !e.target.classList.contains("board")) return;
+    if (wbTool || !e.target.classList || !e.target.classList.contains("board")) return;
     const r = e.target.getBoundingClientRect(); addBoardNote("note", e.clientX - r.left - 20, e.clientY - r.top - 12);
   });
 })();
@@ -3068,7 +3098,7 @@ const ACTIONS_EXTRA = {
   "ext-to-task": el => { closeModal(true); openTaskForm(null, { titre: el.dataset.title, echeance: el.dataset.date, heure: el.dataset.time }); },
   "set-proj-tab": el => { rememberBoardScroll(); UI.projTab = el.dataset.v; saveUI(); render(); },
   "wb-add": el => addBoardNote(el.dataset.kind),
-  "wb-color": el => { wbColor = el.dataset.color; el.parentNode.querySelectorAll(".swatch").forEach(s => s.classList.toggle("selected", s === el)); },
+  "wb-color": el => { wbColor = wbStroke = el.dataset.color; const sh = wbSel && byId("notes", wbSel); if (sh) { sh.couleur = wbStroke; upsert("notes", sh); commit("notes"); refreshShapes(); } el.parentNode.querySelectorAll(".swatch").forEach(s => s.classList.toggle("selected", s === el)); },
   "wb-recolor": el => { const k = byId("notes", el.dataset.id); if (k) { k.couleur = wbColor; upsert("notes", k); commit("notes"); rememberBoardScroll(); render(); } },
   "wb-del": el => { const k = byId("notes", el.dataset.id); if (!k) return; const backup = JSON.parse(JSON.stringify(k)); tombstone("notes", k.id); commit("notes"); rememberBoardScroll(); render(); toast("Note supprimée.", "", { label: "Annuler", fn: () => { upsert("notes", backup); commit("notes"); render(); } }); },
   "inv-add": () => addInvoiceRow(),
@@ -3838,7 +3868,7 @@ function layoutProjects(list, W){
   return pos;
 }
 function projectCardHtml(x, style){
-  const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null, nn = notes().filter(k => k.scope === x.id).length, cat = projCat(x.categorie);
+  const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null, nn = notes().filter(k => k.scope === x.id && !isShape(k)).length, cat = projCat(x.categorie);
   const next = sortTasks(tasks().filter(t => t.projetId === x.id && isOpen(t)), "smart")[0];
   return '<div class="card proj-card folder' + (style ? " pc" : "") + '" style="--c:' + esc(x.couleur) + (style || "") + '" data-action="open-project" data-id="' + x.id + '">' +
     '<div class="proj-name"><span>' + esc(x.nom) + '</span>' + (x.statut === "termine" ? '<span class="pill" style="background:var(--green-soft);color:var(--green)">Terminé</span>' : st.late ? '<span class="pill" style="background:var(--brick-soft);color:var(--brick)">' + st.late + ' en retard</span>' : '') + '</div>' +
@@ -4078,6 +4108,103 @@ function placeFab(){
 document.addEventListener("scroll", queueFloat, true);
 window.addEventListener("resize", queueFloat);
 new MutationObserver(queueFloat).observe(document.getElementById("modal-root"), { childList: true, subtree: true });
+
+/* ============ 0.1.3 — TABLEAU BLANC : TRAITS ET FLÈCHES ============ */
+/* Un trait ou une flèche est une « note » de type trait / fleche : { x, y, x2, y2, couleur }. Même stockage, même synchronisation que les notes. */
+let wbTool = null, wbSel = null, wbStroke = "ink";
+function isShape(k){ return k.kind === "trait" || k.kind === "fleche"; }
+function wbNoteColor(c){ return c === "ink" ? "#8E8E93" : (c || "#FFD60A"); }
+function shapeStroke(c){ return !c || c === "ink" ? "var(--ink)" : esc(c); }
+function shapeInner(k){
+  const x1 = k.x || 0, y1 = k.y || 0, x2 = k.x2 || 0, y2 = k.y2 || 0, c = shapeStroke(k.couleur), sel = wbSel === k.id;
+  const a = Math.atan2(y2 - y1, x2 - x1), r = n => Math.round(n * 10) / 10;
+  let ex = x2, ey = y2, head = "";
+  if (k.kind === "fleche") {
+    const L = 15, W = 0.44;
+    head = '<polygon points="' + r(x2) + ',' + r(y2) + ' ' + r(x2 - L * Math.cos(a - W)) + ',' + r(y2 - L * Math.sin(a - W)) + ' ' + r(x2 - L * Math.cos(a + W)) + ',' + r(y2 - L * Math.sin(a + W)) + '" fill="' + c + '" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>';
+    ex = x2 - 9 * Math.cos(a); ey = y2 - 9 * Math.sin(a);
+  }
+  const ln = (cls, bx, by, extra) => '<line class="' + cls + '" x1="' + r(x1) + '" y1="' + r(y1) + '" x2="' + r(bx) + '" y2="' + r(by) + '"' + (extra || "") + '/>';
+  let s = (sel ? ln("halo", x2, y2) : "") + ln("vis", ex, ey, ' stroke="' + c + '"') + head + ln("hit", x2, y2);
+  if (sel) {
+    const mx = (x1 + x2) / 2 + 22 * Math.sin(a), my = (y1 + y2) / 2 - 22 * Math.cos(a);
+    const h = (n, x, y) => '<circle class="hdl" cx="' + r(x) + '" cy="' + r(y) + '" r="6"/><circle class="hdl-hit" data-hdl="' + n + '" cx="' + r(x) + '" cy="' + r(y) + '" r="15"/>';
+    s += h(1, x1, y1) + h(2, x2, y2) +
+      '<g class="del" data-action="wb-shape-del" transform="translate(' + r(mx) + ',' + r(my) + ')"><title>Supprimer</title><circle r="12"/><path d="M-4 -4L4 4M4 -4L-4 4"/></g>';
+  }
+  return s;
+}
+function shapeHtml(k){ return '<g data-shape="' + k.id + '"' + (wbSel === k.id ? ' class="sel"' : "") + '>' + shapeInner(k) + '</g>'; }
+function shapesHtml(scope){ return notes().filter(k => k.scope === scope && isShape(k)).map(shapeHtml).join(""); }
+function refreshShapes(){ const svg = document.getElementById("wb-svg"); if (svg && projectOpen) svg.innerHTML = shapesHtml(projectOpen); }
+function setWbTool(t){
+  wbTool = wbTool === t ? null : t;
+  document.querySelectorAll(".wb-tool").forEach(b => b.classList.toggle("selected", b.dataset.tool === wbTool));
+  const board = document.getElementById("board"); if (board) board.classList.toggle("drawing", !!wbTool);
+}
+function deleteSelectedShape(){
+  const k = wbSel && byId("notes", wbSel); if (!k) return;
+  const label = k.kind === "fleche" ? "Flèche supprimée." : "Trait supprimé.";
+  tombstone("notes", k.id); commit("notes"); wbSel = null; refreshShapes(); toast(label, "success");
+}
+ACTIONS["wb-tool"] = el => setWbTool(el.dataset.tool);
+ACTIONS["wb-shape-del"] = () => deleteSelectedShape();
+(function shapePointer(){
+  let d = null;
+  const pt = e => { const r = document.getElementById("board").getBoundingClientRect(); return [Math.max(0, Math.min(3200, e.clientX - r.left)), Math.max(0, Math.min(2200, e.clientY - r.top))]; };
+  /* magnétisme : à moins de 5° de l'horizontale ou de la verticale, le trait s'y aligne */
+  const snap = (ox, oy, x, y) => { const dx = x - ox, dy = y - oy, len = Math.hypot(dx, dy); if (len < 24) return [x, y]; const t = Math.tan(5 * Math.PI / 180); if (Math.abs(dy) < Math.abs(dx) * t) return [x, oy]; if (Math.abs(dx) < Math.abs(dy) * t) return [ox, y]; return [x, y]; };
+  const paint = () => { const g = document.querySelector('#wb-svg g[data-shape="' + d.k.id + '"]'); if (g) g.innerHTML = shapeInner(d.k); };
+  document.addEventListener("pointerdown", (e) => {
+    const board = document.getElementById("board"); if (!board || !e.target.closest || !board.contains(e.target)) return;
+    if (e.button) return;
+    if (e.target.closest(".del")) return;
+    const hd = e.target.closest("[data-hdl]"), g = e.target.closest("g[data-shape]");
+    if (hd && g) { const k = byId("notes", g.dataset.shape); if (!k) return; d = { mode: "end", which: +hd.dataset.hdl, k: k }; }
+    else if (g) {
+      const k = byId("notes", g.dataset.shape); if (!k) return;
+      if (wbSel !== k.id) { wbSel = k.id; refreshShapes(); }
+      const p = pt(e); d = { mode: "move", k: k, sx: p[0], sy: p[1], o: [k.x, k.y, k.x2, k.y2] };
+    }
+    else if (wbTool && !e.target.closest(".wb-note")) {
+      const p = pt(e), k = { id: uid("n"), scope: projectOpen, kind: wbTool, couleur: wbStroke, x: Math.round(p[0]), y: Math.round(p[1]), x2: Math.round(p[0]), y2: Math.round(p[1]), createdAt: Date.now() };
+      wbSel = null; refreshShapes();
+      document.getElementById("wb-svg").insertAdjacentHTML("beforeend", shapeHtml(k));
+      d = { mode: "draw", k: k };
+    }
+    else { if (wbSel && !e.target.closest(".wb-note")) { wbSel = null; refreshShapes(); } return; }
+    e.preventDefault();
+    try { board.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!d || !document.getElementById("board")) return;
+    const p = pt(e), k = d.k;
+    if (d.mode === "draw" || (d.mode === "end" && d.which === 2)) { const s = snap(k.x, k.y, p[0], p[1]); k.x2 = Math.round(s[0]); k.y2 = Math.round(s[1]); }
+    else if (d.mode === "end") { const s = snap(k.x2, k.y2, p[0], p[1]); k.x = Math.round(s[0]); k.y = Math.round(s[1]); }
+    else {
+      let dx = p[0] - d.sx, dy = p[1] - d.sy;
+      dx = Math.max(-Math.min(d.o[0], d.o[2]), Math.min(3200 - Math.max(d.o[0], d.o[2]), dx)); dy = Math.max(-Math.min(d.o[1], d.o[3]), Math.min(2200 - Math.max(d.o[1], d.o[3]), dy));
+      k.x = Math.round(d.o[0] + dx); k.y = Math.round(d.o[1] + dy); k.x2 = Math.round(d.o[2] + dx); k.y2 = Math.round(d.o[3] + dy);
+    }
+    paint();
+  });
+  const end = () => {
+    if (!d) return;
+    const k = d.k, len = Math.hypot(k.x2 - k.x, k.y2 - k.y), mode = d.mode; d = null;
+    if (mode === "draw" && len < 12) { refreshShapes(); return; }            // simple clic : rien n'est créé
+    upsert("notes", k); commit("notes");
+    if (mode === "draw") wbSel = k.id;
+    refreshShapes();
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("board")) return;
+    const t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+    if (typing || modalOpen()) return;
+    if ((e.key === "Delete" || e.key === "Backspace") && wbSel) { e.preventDefault(); deleteSelectedShape(); }
+    else if (e.key === "Escape") { if (wbSel) { wbSel = null; refreshShapes(); } else if (wbTool) setWbTool(wbTool); }
+  });
+})();
 
 /* ============ INITIALISATION ============ */
 loadDB();
