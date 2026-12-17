@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.0.7
+  COMET — v0.1.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -170,7 +170,7 @@
   /* Page */
   .main-outer{flex:1;min-width:0;display:flex;justify-content:center;padding:10px 12px 10px 10px}
   main{
-    width:100%;min-width:0;padding:2.25rem 3rem 3rem;max-width:1440px;
+    width:100%;min-width:0;padding:2.25rem 3rem 3rem;max-width:2200px;
     background:var(--card);border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,0.045);
   }
   .page-title{font-size:28px;font-weight:700;letter-spacing:-0.01em;margin:0;color:var(--ink)}
@@ -646,7 +646,7 @@
   .tbl th .th-in{display:flex;align-items:center;gap:2px;padding:7px 4px 7px 12px}
   .tbl th button.th-label{border:none;background:none;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;padding:2px 0;flex:1;text-align:left}
   .tbl th button.th-label:hover{color:var(--ink)}
-  .tbl td{padding:0;border-bottom:0.5px solid var(--border);min-width:120px;vertical-align:middle}
+  .tbl td{padding:0;border-bottom:0.5px solid var(--border);min-width:104px;vertical-align:middle}
   .tbl tr:last-child td{border-bottom:none}
   .tbl td.narrow,.tbl th.narrow{min-width:0;width:1%;text-align:center;padding:0 2px}
   .tbl td input,.tbl td select{width:100%;border:none;background:none;padding:10px 12px;font-size:13.5px;color:var(--ink);outline:none;font-family:inherit;min-width:0}
@@ -678,6 +678,168 @@
     .board-wrap{height:calc(100dvh - 330px)}
     .qn textarea,.wb-note textarea,.tbl td input,.tbl td select{font-size:16px}
     .wb-note.titre textarea{font-size:22px}
+  }
+
+  /* ===== 0.1.0 ===== */
+  /* Réseaux : bouton + au survol d'un jour */
+  .soc-cal .cal-cell{position:relative}
+  .cell-add{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:none;background:var(--brass);color:var(--on-acc);display:flex;align-items:center;justify-content:center;padding:0;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .2s cubic-bezier(.34,1.56,.64,1);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+  .cell-add svg{width:13px;height:13px}
+  .soc-cal .cal-cell:hover .cell-add,.cell-add:focus-visible{opacity:1;transform:scale(1)}
+  .cell-add:hover{transform:scale(1.12) !important}
+  @media (hover:none){ .cell-add{display:none} }
+  .social-grid.soc3{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"cal notes" "list notes"}
+  .sg-cal{grid-area:cal;min-width:0}.sg-list{grid-area:list;min-width:0}.sg-notes{grid-area:notes;min-width:0}
+  a.chip{color:var(--ink-soft)}
+  /* Projets : canevas libre */
+  .proj-canvas{position:relative;border-radius:18px;background-image:radial-gradient(var(--border) 1.1px, transparent 1.1px);background-size:22px 22px;background-position:-11px -11px}
+  .pc{position:absolute;margin-top:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+  .pc.folder{margin-top:14px}
+  .pc.moving{cursor:grabbing;z-index:20;transition:none !important;transform:scale(1.035) rotate(-0.6deg) !important;box-shadow:0 18px 40px rgba(40,20,10,0.24) !important}
+  .guide{display:none;position:absolute;background:var(--brass);opacity:.55;pointer-events:none;z-index:15}
+  .guide.gv{top:0;bottom:0;width:1.5px}
+  .guide.gh{left:0;right:0;height:1.5px;margin-top:14px}
+  /* Factures : liens */
+  .lk{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 6px 6px 12px;min-width:150px}
+  a.lk-a{text-decoration:none;max-width:210px;cursor:pointer}
+  a.lk-a span{overflow:hidden;text-overflow:ellipsis}
+  a.lk-a:hover{text-decoration:underline}
+  .lk .icon-btn{padding:4px}
+  .lk .icon-btn svg{width:14px;height:14px}
+  /* Statistiques */
+  .stat3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .stat-big{display:flex;flex-direction:column;justify-content:center;padding:1.6rem 1.6rem}
+  .stat-big .metric-value{font-size:54px}
+  .stat-big .metric-label{font-size:13.5px}
+  @media (max-width:1100px){ .stat3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .stat3 > .card:nth-child(2){grid-column:1 / -1;order:3} .social-grid.soc3{grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "notes"} }
+  @media (max-width:760px){ .stat3{grid-template-columns:minmax(0,1fr)} .stat-big .metric-value{font-size:44px} }
+
+  /* Grands écrans : la page s'élargit et gagne une colonne */
+  .dash-side-2 > .card:first-child{margin-top:12px !important}
+  @media (min-width:1700px){
+    main{padding:2.6rem 3.6rem 3.2rem}
+    .sidebar{width:240px;padding:1.8rem 1.2rem}
+    .nav-item{font-size:15px;padding:12px 14px}
+    .dash-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+    .dash-side{display:contents}
+    .dash-side-2 > .card:first-child{margin-top:0 !important}
+    .metrics-grid{gap:16px}
+    .social-grid.soc3{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,0.9fr);grid-template-areas:"cal list notes";gap:26px}
+    .cal-layout{grid-template-columns:minmax(0,1fr) 380px;gap:26px}
+    .cal-cell{min-height:max(104px, calc((100vh - 340px) / 6))}
+    .mini-cal .cal-cell{min-height:92px}
+    .year-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .kanban{gap:18px}
+    .settings-list{max-width:none;columns:2;column-gap:26px}
+    .settings-list .card{break-inside:avoid}
+    .settings-list .settings-section-title{break-after:avoid;margin-top:14px}
+    .ov-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) ;gap:20px}
+    .page-title{font-size:31px}
+    .stat-big .metric-value{font-size:68px}
+  }
+  @media (min-width:2200px){ .task-title{font-size:15px} .cal-layout{grid-template-columns:minmax(0,1fr) 440px} }
+
+  /* Micro-animations (désactivées si le système demande moins de mouvement) */
+  @media (prefers-reduced-motion:no-preference){
+    .btn,.chip,.icon-btn,.swatch,.segment,.chk,.link-btn{transition:transform .18s cubic-bezier(.34,1.5,.64,1),background .15s ease,border-color .15s ease,color .15s ease,box-shadow .2s ease,opacity .15s ease}
+    .btn:active,.chip:active,.swatch:active{transform:scale(.95)}
+    .icon-btn:active{transform:scale(.86)}
+    .icon-btn svg,.nav-item svg,.btn svg{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+    .icon-btn:hover svg{transform:scale(1.14)}
+    .btn-primary:hover svg{transform:rotate(90deg)}
+    .nav-item:hover svg{transform:scale(1.1) rotate(-4deg)}
+    .chip:hover{transform:translateY(-1px)}
+    .swatch:hover{transform:scale(1.14)}
+    .card{transition:transform .22s cubic-bezier(.34,1.3,.64,1),box-shadow .22s ease}
+    .kcard,.task,.ag-row,.cal-chip,.insight,.mini-proj,.qn{transition:transform .2s cubic-bezier(.34,1.4,.64,1),background .15s ease,box-shadow .2s ease,opacity .2s ease}
+    .kcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(40,20,10,0.12)}
+    .proj-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,20,10,0.13)}
+    .metric:hover{transform:translateY(-2px)}
+    .task:hover .task-title,.ag-row:hover .ag-title{transform:translateX(2px)}
+    .task-title,.ag-title{transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
+    .cal-chip:hover{transform:translateX(2px)}
+    .cal-cell{transition:background .18s ease,box-shadow .15s ease}
+    .cal-cell:hover{background:var(--paper-alt);border-radius:10px}
+    .yd{transition:transform .15s cubic-bezier(.34,1.5,.64,1),background .15s ease}
+    .yd:hover{transform:scale(1.18)}
+    .chk:hover{transform:scale(1.12)}
+    .is-done .chk svg,.sub.is-done .chk svg{animation:checkPop .38s cubic-bezier(.34,1.7,.64,1) both}
+    @keyframes checkPop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+    .landed{animation:landed .55s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes landed{0%{transform:scale(1.07);box-shadow:0 0 0 0 color-mix(in srgb, var(--brass) 45%, transparent)}55%{box-shadow:0 0 0 9px transparent}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+    tr.landed{animation:rowFlash .9s ease}
+    @keyframes rowFlash{0%{background:var(--brass-soft)}100%{background:transparent}}
+    .drop-on{transition:box-shadow .15s ease,background .15s ease}
+    .kcol.drop-on{background:var(--brass-soft)}
+    .dragging{transform:scale(.97) rotate(1deg)}
+    #view.view-enter{animation:viewFadeUp .34s cubic-bezier(.25,.46,.45,.94) both}
+    #view.view-enter .metrics-grid > .card,#view.view-enter .stat3 > .card,#view.view-enter .proj-card:not(.pc),#view.view-enter .kcol,#view.view-enter .year-grid > div{animation:popIn .42s cubic-bezier(.34,1.3,.64,1) both}
+    #view.view-enter .pc{animation:popInPc .42s cubic-bezier(.34,1.3,.64,1) both}
+    #view.view-enter :is(.metrics-grid,.stat3,.proj-grid,.proj-canvas,.kanban,.year-grid) > :nth-child(2){animation-delay:.04s}
+    #view.view-enter :is(.metrics-grid,.stat3,.proj-grid,.proj-canvas,.kanban,.year-grid) > :nth-child(3){animation-delay:.08s}
+    #view.view-enter :is(.metrics-grid,.stat3,.proj-grid,.proj-canvas,.kanban,.year-grid) > :nth-child(4){animation-delay:.12s}
+    #view.view-enter :is(.metrics-grid,.stat3,.proj-grid,.proj-canvas,.kanban,.year-grid) > :nth-child(5){animation-delay:.16s}
+    #view.view-enter :is(.metrics-grid,.stat3,.proj-grid,.proj-canvas,.kanban,.year-grid) > :nth-child(n+6){animation-delay:.2s}
+    @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+    @keyframes popInPc{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+    .modal{transition:transform .26s cubic-bezier(.34,1.35,.64,1),opacity .18s ease}
+    .hb .b i,.progress i,.bars i{transition:width .6s cubic-bezier(.25,.46,.45,.94)}
+    #fab{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+    #fab:hover{transform:scale(1.06) rotate(90deg)}
+    .guide{transition:left .08s ease,top .08s ease}
+    .pc{transition:left .28s cubic-bezier(.34,1.4,.64,1),top .28s cubic-bezier(.34,1.4,.64,1),transform .22s cubic-bezier(.34,1.3,.64,1),box-shadow .22s ease}
+  }
+
+/* panneau du jour : le bouton « Nouvel événement » reste sur une ligne, il passe sous le titre si la place manque */
+.btn[data-action="new-task"]{white-space:nowrap}
+
+/* le canevas des projets occupe toute la hauteur disponible */
+.proj-canvas{min-height:calc(100vh - 230px)}
+
+  /* ============ 0.1.1 — BOUTONS FLOTTANTS ORGANIQUES ============
+     --f vaut 1 quand le bouton flotte, 0 quand il est posé à son point d'ancrage ; il suit le défilement en continu. */
+  @property --f{syntax:'<number>';inherits:true;initial-value:0}
+  .modal-actions{
+    --f:0;position:sticky;bottom:10px;z-index:4;margin:1.1rem -8px -8px;padding:8px;border-radius:19px;
+    background:rgba(var(--card-rgb),calc(var(--f) * 0.74));
+    -webkit-backdrop-filter:blur(calc(var(--f) * 18px)) saturate(calc(1 + var(--f) * 0.5));backdrop-filter:blur(calc(var(--f) * 18px)) saturate(calc(1 + var(--f) * 0.5));
+    border:0.5px solid rgba(140,120,112,calc(var(--f) * 0.3));
+    box-shadow:0 calc(var(--f) * 10px) calc(var(--f) * 30px) rgba(30,16,12,calc(var(--f) * 0.2)), inset 0 1px 0 rgba(255,255,255,calc(var(--f) * 0.28));
+    scale:calc(1 - var(--f) * 0.015);transform-origin:50% 100%;
+  }
+  @media (max-width:760px){
+    #fab{
+      --f:0;display:flex;position:sticky;right:auto;bottom:calc(94px + env(safe-area-inset-bottom, 0px));width:-moz-fit-content;width:fit-content;height:40px;
+      margin:20px 0 0 auto;padding:0 16px 0 12px;gap:6px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;color:var(--acc);
+      background:rgba(var(--card-rgb),calc(0.3 + var(--f) * 0.58));
+      -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+      border:0.5px solid rgba(140,120,112,0.3);
+      box-shadow:0 calc(var(--f) * 8px) calc(var(--f) * 24px) rgba(30,16,12,calc(var(--f) * 0.2)), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    #fab svg{width:17px;height:17px}
+    #fab:hover{transform:none}
+    #fab:active{transform:scale(.95)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .modal-actions{transition:--f .34s cubic-bezier(.22,1,.36,1);animation:floatBob 5.5s ease-in-out infinite}
+    #fab{transition:--f .34s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.34,1.56,.64,1);animation:floatBob 5.5s ease-in-out infinite}
+    @keyframes floatBob{0%,100%{translate:0 0}50%{translate:0 calc(var(--f) * -2.5px)}}
+  }
+
+  /* ============ 0.1.1 — FENÊTRE « QUOI DE NEUF » ============ */
+  .wn-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+  .wn-head img{width:44px;height:44px;border-radius:11px;flex:none}
+  .wn-head h3{margin:0}
+  .wn-head .desc{margin:2px 0 0}
+  .wn-ver{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .35rem}
+  .wn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .wn-list li{display:flex;gap:10px;font-size:14px;line-height:1.4;color:var(--ink)}
+  .wn-list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:.45em}
+  .wn-list b{font-weight:700}
+  .wn-old{font-size:13.5px;line-height:1.45;color:var(--ink-soft);margin:0}
+  @media (prefers-reduced-motion:no-preference){
+    .wn-list li{animation:popIn .4s cubic-bezier(.22,1,.36,1) both}
+    .wn-list li:nth-child(2){animation-delay:.05s}.wn-list li:nth-child(3){animation-delay:.1s}.wn-list li:nth-child(4){animation-delay:.15s}.wn-list li:nth-child(n+5){animation-delay:.2s}
   }
 </style>
 <script>
@@ -719,7 +881,7 @@
     <div class="nav-foot"><span id="nav-sync"></span><span id="nav-version"></span></div>
   </nav>
   <div class="main-outer"><main id="view"></main></div>
-  <button id="fab" data-action="fab" aria-label="Ajouter" data-glass-skip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="fab" data-action="fab" aria-label="Ajouter" data-glass-skip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="fab-label">Tâche</span></button>
 </div>
 <div id="mobile-nav-blur"></div>
 
@@ -730,7 +892,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.0.7";
+const APP_VERSION = "0.1.1";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -739,7 +901,9 @@ const CHANGELOG = [
   { version: "0.0.4", date: "2026-12-16", notes: "Calendrier : vue Année, et passage d'un mois, d'une semaine ou d'une année à l'autre en glissant horizontalement (doigt ou pavé tactile). Synchronisation : « Ajouter un autre appareil » par QR code, lien ou code de liaison, sans retaper ni token ni mot de passe." },
   { version: "0.0.5", date: "2026-12-16", notes: "Synchronisation sans aucune clé à saisir : plus de token GitHub ni de mot de passe de chiffrement. Ton prénom et ton mot de passe Comet suffisent : sur un nouvel appareil, entre les mêmes et tes données arrivent toutes seules. Le coffre reste chiffré de bout en bout. La liaison par QR code, lien ou code n'est plus nécessaire et disparaît." },
   { version: "0.0.6", date: "2026-12-16", notes: "Calendriers externes : Outlook, Google et iCloud se lisent désormais sans rien configurer, grâce à un relais intégré (plus de champ « Relais » à remplir). Nouveau mode démo dans les Réglages : l'app se remplit de données fictives (tâches, projets, factures, réseaux, agendas, rappels et notifications) pour montrer tout ce qu'elle sait faire, sans toucher à tes vraies données ni à la synchronisation." },
-  { version: "0.0.7", date: "2026-12-16", notes: "Nouvelle page Statistiques : tâches terminées, ponctualité, délai moyen, avancement par projet, factures par statut, publications. Boutons de validation toujours visibles en bas des fenêtres. Un clic à côté d'une fenêtre la ferme. Factures : récapitulatif retiré du haut du tableau, date du statut au survol de la pastille. Publications : statut et priorité retirés." }
+  { version: "0.0.7", date: "2026-12-16", notes: "Nouvelle page Statistiques : tâches terminées, ponctualité, délai moyen, avancement par projet, factures par statut, publications. Boutons de validation toujours visibles en bas des fenêtres. Un clic à côté d'une fenêtre la ferme. Factures : récapitulatif retiré du haut du tableau, date du statut au survol de la pastille. Publications : statut et priorité retirés." },
+  { version: "0.1.0", date: "2026-12-17", notes: "Réseaux : bouton + sur chaque jour du calendrier, Instagram par défaut, publications à venir regroupées par mois ou par réseau, accès à l'agenda Outlook. Calendrier : bouton « Nouvel événement ». Projets : canevas libre avec magnétisme, catégories personnalisées, statut « Terminé ». Factures : colonne de liens vers des documents (SharePoint…). Statistiques réduites à trois indicateurs. Mise en page élargie sur grands écrans et micro-animations dans toute l'app.", points: [["Réseaux.","Un + sur chaque jour du calendrier, Instagram par défaut, publications regroupées par mois ou par réseau, accès à l'agenda Outlook."],["Projets.","Canevas libre : pose tes dossiers où tu veux, ils s'alignent tout seuls. Catégories personnalisées et statut « Terminé »."],["Factures.","Colonne « Documents » pour rattacher des liens SharePoint."],["Statistiques.","Trois chiffres seulement : publications, répartition par type, projets finalisés."],["Confort.","Mise en page élargie sur grands écrans et micro-animations partout."]] },
+  { version: "0.1.1", date: "2026-12-17", notes: "Après une mise à jour, une fenêtre résume les nouveautés. Boutons flottants repensés : plus discrets, ils flottent en douceur puis se posent à leur place quand on arrive en bas de la page ou de la fenêtre. Sur téléphone, le gros bouton rond est remplacé par un petit bouton libellé.", points: [["Quoi de neuf.","Après chaque mise à jour, cette fenêtre résume les nouveautés."],["Boutons flottants.","Plus discrets : ils flottent en douceur, puis se posent à leur place quand tu arrives en bas."],["Sur téléphone.","Le gros bouton rond laisse place à un petit bouton libellé (Tâche, Événement, Publication, Ligne)."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -972,7 +1136,7 @@ function startAutoUpdate(){
 }
 function announceVersionChange(){
   const last = localStorage.getItem(K.lastVersion);
-  if (last && last !== APP_VERSION) toast("Mise à jour installée : version " + APP_VERSION + ".", "success");
+  if (last && cmpVersion(APP_VERSION, last) > 0) setTimeout(() => { if (unlocked && !modalOpen()) openWhatsNew(last); }, 700);
   localStorage.setItem(K.lastVersion, APP_VERSION);
 }
 
@@ -1446,6 +1610,7 @@ function nextOccurrence(dateStr, rec){
   return "";
 }
 function setTaskStatus(id, statut, quiet){
+  land(id);
   const t = taskById(id);
   if (!t || t.statut === statut) return;
   const prev = JSON.parse(JSON.stringify(t));
@@ -2010,11 +2175,12 @@ function openModal(html, cls){
 function modalOpen(){ return !!document.querySelector(".modal-backdrop"); }
 
 /* ============ RENDU PRINCIPAL ============ */
-let viewsEntered = {}, pendingRender = false;
+let lastRenderedView = "", viewsEntered = {}, pendingRender = false;
 function render(){
   if (!unlocked) return;
   const view = document.getElementById("view");
-  const firstEntry = !viewsEntered[currentView];
+  const firstEntry = lastRenderedView !== currentView + "|" + (projectOpen || "");
+  lastRenderedView = currentView + "|" + (projectOpen || "");
   pendingRender = false;
   if (currentView === "today") view.innerHTML = renderToday();
   else if (currentView === "taches") { view.innerHTML = renderTaches(); updateTaskList(); }
@@ -2027,8 +2193,7 @@ function render(){
   afterRender();
   view.classList.remove("view-enter");
   if (firstEntry) { viewsEntered[currentView] = true; void view.offsetWidth; view.classList.add("view-enter"); }
-  const fab = document.getElementById("fab");
-  if (fab) fab.style.visibility = currentView === "reglages" || currentView === "stats" ? "hidden" : "";
+  placeFab();
 }
 /* rendu « poli » : si l'utilisateur est en train de taper dans la page, on attend qu'il ait fini */
 function softRender(){
@@ -2151,7 +2316,7 @@ function renderToday(){
     right += ins.slice(0, 6).map(insightHtml).join("");
     if (ins.length > 6) right += '<div class="desc" style="padding-top:8px">+ ' + (ins.length - 6) + ' autre' + (ins.length > 7 ? "s" : "") + '</div>';
   }
-  right += '</div>';
+  right += '</div></div><div class="dash-side-2">';
   const maxLoad = Math.max(1, ...Array.from({ length: 7 }, (_, i) => open.filter(t => t.echeance === addDays(today, i)).length));
   right += '<div class="card" style="margin-top:12px"><div style="font-weight:700;font-size:14.5px;margin-bottom:12px">Charge des 7 jours</div><div class="load-strip">' +
     Array.from({ length: 7 }, (_, i) => { const d = addDays(today, i), n = open.filter(t => t.echeance === d).length;
@@ -2161,7 +2326,7 @@ function renderToday(){
     const st = projectStats(p.id);
     return '<div class="mini-proj" data-action="open-project" data-id="' + p.id + '"><i class="pdot" style="--c:' + esc(p.couleur) + '"></i><span style="font-size:13px;font-weight:500;width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.nom) + '</span><div class="progress" style="--c:' + esc(p.couleur) + '"><i style="width:' + st.pct + '%"></i></div><span style="font-size:11.5px;color:var(--muted);width:34px;text-align:right">' + st.pct + '%</span></div>';
   }).join("") + '</div>';
-  return html + '<div class="dash-grid"><div>' + left + '</div><div>' + right + '</div></div>';
+  return html + '<div class="dash-grid"><div>' + left + '</div><div class="dash-side"><div>' + right + '</div></div></div>';
 }
 function insightHtml(o){
   let actions = "";
@@ -2468,7 +2633,7 @@ function deleteCalendar(id){
 }
 
 /* ============ RÉSEAUX SOCIAUX : données ============ */
-const NET = { linkedin: { label: "LinkedIn", short: "in", c: "#0A66C2" }, instagram: { label: "Instagram", short: "IG", c: "#D6336C" } };
+const NET = { instagram: { label: "Instagram", short: "IG", c: "#D6336C" }, linkedin: { label: "LinkedIn", short: "in", c: "#0A66C2" } };   // Instagram en premier partout
 const POST_STATUTS = { idee: "Idée", brouillon: "Brouillon", pret: "Prêt à publier", publie: "Publié" };
 const POST_FORMATS = { "": "—", post: "Post", carrousel: "Carrousel", video: "Vidéo / Reel", story: "Story", article: "Article" };
 const PRIO = { 1: "Basse", 2: "Normale", 3: "Haute" };
@@ -2515,7 +2680,7 @@ function dayMap(start, end, only){
     if (only && UI.socialNet && !postNets(p).includes(UI.socialNet)) return;
     add(p.date, { kind: "post", id: p.id, titre: p.titre || "Publication sans titre", heure: p.heure || "", color: postColor(p), done: postPast(p), p: p });
   });
-  if (!only) {
+  if (!only || (only === "posts" && UI.socialExt)) {
     const key = start + end + JSON.stringify(UI.calHide || {}) + calendars().map(c => c.id + c.updatedAt).join();
     if (!extMemo || extMemo.key !== key) {
       const list = [];
@@ -2549,6 +2714,7 @@ function monthGrid(anchor, map, start, weeks, selectAction){
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(start, i), items = map[d] || [], dt = parseYmd(d);
     cells += '<div class="cal-cell' + (dt.getMonth() === a.getMonth() ? "" : " other") + (d === today ? " today" : "") + (d === (selectAction === "soc-select" ? socSel : calSel) ? " sel" : "") + ([0, 6].includes(dt.getDay()) ? " we" : "") + '" data-action="' + selectAction + '" data-date="' + d + '" data-drop="day">' +
+      (selectAction === "soc-select" ? '<button class="cell-add" data-action="new-post" data-date="' + d + '" aria-label="Ajouter une publication le ' + esc(fmtDateLong(d)) + '" title="Ajouter une publication ce jour" data-glass-skip>' + ICON.plus + '</button>' : "") +
       '<div class="cal-num">' + dt.getDate() + '</div>' + items.slice(0, 3).map(calChip).join("") + (items.length > 3 ? '<div class="cal-more">+' + (items.length - 3) + '</div>' : '') +
       '<div class="cal-dots">' + items.slice(0, 4).map(o => '<i style="--c:' + esc(o.color) + (o.ghost || o.done ? ";opacity:.4" : "") + '"></i>').join("") + '</div></div>';
   }
@@ -2600,11 +2766,11 @@ function renderCalendrier(){
   return '<div class="row-between"><div class="cal-headline" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 class="page-title cal-title" style="margin-right:6px">' + esc(title) + '</h1>' +
       (mode === "agenda" ? "" : '<button class="icon-btn" data-action="cal-nav" data-v="-1" aria-label="Précédent">' + ICON.chevL + '</button><button class="btn btn-sm" data-action="cal-nav" data-v="0">Aujourd\'hui</button><button class="icon-btn" data-action="cal-nav" data-v="1" aria-label="Suivant">' + ICON.chevR + '</button>') + '</div>' +
     '<div class="header-actions">' + segHtml("set-cal-mode", [["annee", "Année"], ["mois", "Mois"], ["semaine", "Semaine"], ["agenda", "Agenda"]], mode) +
-      '<button class="btn btn-primary primary hide-mobile" data-action="new-task" data-date="' + (mode === "mois" ? calSel : "") + '">' + ICON.plus + 'Nouvelle tâche</button></div></div>' + legend + body;
+      '<button class="btn btn-primary primary hide-mobile" data-action="new-task" data-date="' + (mode === "mois" ? calSel : "") + '">' + ICON.plus + 'Nouvel événement</button></div></div>' + legend + body;
 }
 function dayPanel(items){
-  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div><div style="font-weight:700;font-size:15px">' + esc(cap(fmtDateLong(calSel))) + '</div><div class="desc" style="margin:0">' + (calSel === todayStr() ? "Aujourd'hui · " : "") + (items.length ? plural(items.length, "élément") : "journée libre") + '</div></div>' +
-    '<button class="icon-btn" data-action="new-task" data-date="' + calSel + '" aria-label="Ajouter une tâche ce jour" title="Ajouter une tâche ce jour">' + ICON.plus + '</button></div>' +
+  return '<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div><div style="font-weight:700;font-size:15px">' + esc(cap(fmtDateLong(calSel))) + '</div><div class="desc" style="margin:0">' + (calSel === todayStr() ? "Aujourd'hui · " : "") + (items.length ? plural(items.length, "élément") : "journée libre") + '</div></div>' +
+    '<button class="btn btn-sm" data-action="new-task" data-date="' + calSel + '" title="Ajouter un événement ce jour">' + ICON.plus + 'Nouvel événement</button></div>' +
     (items.length ? items.map(agendaRow).join("") : '<div class="desc" style="padding:14px 0">Rien de prévu.</div>') + '</div>';
 }
 function openExtEvent(id, day){
@@ -2625,23 +2791,6 @@ function projectStats(id){
 function ringSvg(pct, color){
   const c = 2 * Math.PI * 36;
   return '<svg class="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="var(--paper-alt)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="' + esc(color) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 43 43)"/><text x="43" y="50" text-anchor="middle">' + pct + '%</text></svg>';
-}
-function renderProjets(){
-  const p = projectById(projectOpen);
-  if (p) return renderProjectDetail(p);
-  projectOpen = null;
-  const all = projects(), act = all.filter(x => x.statut !== "archive"), arch = all.filter(x => x.statut === "archive");
-  const card = (x) => {
-    const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null, nn = notes().filter(k => k.scope === x.id).length;
-    const next = sortTasks(tasks().filter(t => t.projetId === x.id && isOpen(t)), "smart")[0];
-    return '<div class="card proj-card folder" style="--c:' + esc(x.couleur) + '" data-action="open-project" data-id="' + x.id + '">' +
-      '<div class="proj-name"><span>' + esc(x.nom) + '</span>' + (st.late ? '<span class="pill" style="background:var(--brick-soft);color:var(--brick)">' + st.late + ' en retard</span>' : '') + '</div>' +
-      '<div class="proj-desc">' + (next ? "Prochaine : " + esc(next.titre) : esc(x.description || "Aucune tâche ouverte")) + '</div><div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
-      '<div class="proj-foot"><span>' + st.done + '/' + st.total + ' tâches · ' + plural(nn, "note") + '</span><span' + (n !== null && n < 0 && st.open ? ' style="color:var(--brick);font-weight:600"' : '') + '>' + (x.echeance ? esc(relDate(x.echeance)) : "") + '</span></div></div>';
-  };
-  return '<div class="row-between"><h1 class="page-title">Projets</h1><div class="header-actions"><button class="btn btn-primary primary" data-action="new-project">' + ICON.plus + 'Nouveau projet</button></div></div>' +
-    (act.length ? '<div class="proj-grid">' + act.map(card).join("") + '</div>' : emptyState("Aucun projet", "Un projet est un dossier : ses tâches, un aperçu visuel de l'avancement et un tableau blanc pour noter les idées.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>')) +
-    (arch.length ? '<div class="section-title">Archivés <span class="count">' + arch.length + '</span></div><div class="proj-grid" style="opacity:.7">' + arch.map(card).join("") + '</div>' : '');
 }
 function renderProjectDetail(p){
   const st = projectStats(p.id), list = tasks().filter(t => t.projetId === p.id), tab = ["apercu", "taches", "tableau"].includes(UI.projTab) ? UI.projTab : "apercu";
@@ -2685,6 +2834,10 @@ function noteHtml(k){
 }
 function autoGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
 function afterRender(){
+  if (landIds.length) {
+    const ids = landIds; landIds = [];
+    ids.forEach(id => document.querySelectorAll('#view [data-id="' + String(id).replace(/"/g, "") + '"], #view [data-cell="' + String(id).replace(/"/g, "") + '"]').forEach(el => { if (el.parentElement && el.parentElement.closest('[data-id="' + String(id).replace(/"/g, "") + '"]')) return; const t = el.closest("tr") || el; t.classList.remove("landed"); void t.offsetWidth; t.classList.add("landed"); }));
+  }
   document.querySelectorAll("#view textarea[data-note], #view textarea[data-qn]").forEach(autoGrow);
   const wrap = document.getElementById("board-wrap");
   if (wrap && projectOpen && wbScroll[projectOpen]) { wrap.scrollLeft = wbScroll[projectOpen][0]; wrap.scrollTop = wbScroll[projectOpen][1]; }
@@ -2726,20 +2879,27 @@ function queueNoteSave(){ clearTimeout(wbSaveTimer); wbSaveTimer = setTimeout(()
 })();
 
 /* ============ VUE : FACTURES (tableau personnalisable) ============ */
-const COL_TYPES = { text: "Texte", date: "Date", amount: "Montant (€)", status: "Statut (liste)" };
+const COL_TYPES = { text: "Texte", date: "Date", amount: "Montant (€)", status: "Statut (liste)", link: "Liens (documents SharePoint…)" };
 const DEFAULT_INV_COLS = [
   { id: "sujet", label: "Sujet", type: "text" }, { id: "client", label: "Client", type: "text" }, { id: "presta", label: "Prestataire", type: "text" },
   { id: "numero", label: "N° de facture", type: "text" }, { id: "date", label: "Date", type: "date" }, { id: "montant", label: "Montant", type: "amount" },
-  { id: "statut", label: "Statut", type: "status", options: [{ label: "À envoyer", c: "#8E8E93" }, { label: "Envoyée", c: "#0A84FF" }, { label: "Payée", c: "#30D158" }, { label: "En retard", c: "#FF453A" }] }
+  { id: "statut", label: "Statut", type: "status", options: [{ label: "À envoyer", c: "#8E8E93" }, { label: "Envoyée", c: "#0A84FF" }, { label: "Payée", c: "#30D158" }, { label: "En retard", c: "#FF453A" }] },
+  { id: "docs", label: "Documents", type: "link" }
 ];
-function invCols(){ const d = byId("docs", "factures"); return d && Array.isArray(d.columns) ? d.columns : DEFAULT_INV_COLS; }
-function saveInvCols(cols){ upsert("docs", { id: "factures", columns: cols }); commit("docs"); }
+function invCols(){
+  const d = byId("docs", "factures");
+  if (!d || !Array.isArray(d.columns)) return DEFAULT_INV_COLS;
+  /* tableaux personnalisés avant la 0.1.0 : la colonne « Documents » est proposée une fois, puis reste supprimable */
+  if (!d.linkSeen && !d.columns.some(c => c.type === "link")) return d.columns.concat([{ id: "docs", label: "Documents", type: "link" }]);
+  return d.columns;
+}
+function saveInvCols(cols){ upsert("docs", { id: "factures", columns: cols, linkSeen: true }); commit("docs"); }
 function amountOf(v){ const n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; }
 function fmtEuro(n){ return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
 function invRows(){
   const cols = invCols(), q = norm((UI.invFilter || "").trim());
   let rows = invoices().slice().sort((a, b) => (a.ordre || 0) - (b.ordre || 0) || (a.createdAt || 0) - (b.createdAt || 0));
-  if (q) rows = rows.filter(r => norm(cols.map(c => (r.cells || {})[c.id] || "").join(" ")).includes(q));
+  if (q) rows = rows.filter(r => norm(cols.map(c => c.type === "link" ? rowLinks(r, c.id).map(l => (l.t || "") + " " + linkLabel(l.u)).join(" ") : (r.cells || {})[c.id] || "").join(" ")).includes(q));
   const s = UI.invSort, col = s && cols.find(c => c.id === s.col);
   if (col) rows.sort((a, b) => {
     const va = (a.cells || {})[col.id] || "", vb = (b.cells || {})[col.id] || "";
@@ -2756,6 +2916,7 @@ function cellHtml(row, col){
   }
   if (col.type === "date") return '<input type="date"' + attr + ' value="' + esc(v) + '">';
   if (col.type === "amount") return '<input type="text" inputmode="decimal" class="amount"' + attr + ' value="' + esc(v) + '" placeholder="0,00">';
+  if (col.type === "link") return linkCellHtml(row, col);
   return '<input type="text"' + attr + ' value="' + esc(v) + '" size="' + Math.max(10, Math.min(34, String(v).length + 1)) + '" autocomplete="off">';
 }
 function renderFactures(){
@@ -2767,7 +2928,7 @@ function renderFactures(){
   const body = rows.map(r => '<tr data-drop="row" data-id="' + r.id + '"><td class="narrow"><span class="handle" draggable="true" data-drag="row" data-id="' + r.id + '" title="Glisser pour réordonner">' + grip + '</span></td>' + cols.map(c => '<td>' + cellHtml(r, c) + '</td>').join("") +
     '<td class="narrow"><button class="icon-btn" data-action="inv-del" data-id="' + r.id + '" aria-label="Supprimer la ligne" title="Supprimer la ligne">' + ICON.trash + '</button></td></tr>').join("");
   const amountCols = cols.filter(c => c.type === "amount");
-  const foot = rows.length && amountCols.length ? '<tfoot><tr><td></td>' + cols.map((c, i) => '<td' + (c.type === "amount" ? ' style="text-align:right"' : '') + '>' + (c.type === "amount" ? fmtEuro(rows.reduce((t, r) => t + amountOf((r.cells || {})[c.id]), 0)) : i === 0 ? plural(rows.length, "ligne") : "") + '</td>').join("") + '<td></td></tr></tfoot>' : "";
+  const foot = rows.length && amountCols.length ? '<tfoot><tr><td class="narrow"></td>' + cols.map((c, i) => '<td' + (c.type === "amount" ? ' style="text-align:right"' : '') + '>' + (c.type === "amount" ? fmtEuro(rows.reduce((t, r) => t + amountOf((r.cells || {})[c.id]), 0)) : i === 0 ? plural(rows.length, "ligne") : "") + '</td>').join("") + '<td class="narrow"></td></tr></tfoot>' : "";
   const stCol = cols.find(c => c.type === "status"), amt = amountCols[0];
   const recap = "";
   return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Factures</h1><p class="page-sub">Tableau libre : renomme, ajoute, déplace ou supprime les colonnes ; clique un en-tête pour trier.</p></div>' +
@@ -2822,7 +2983,7 @@ function saveColumn(colId){
 }
 function exportInvoicesCSV(){
   const cols = invCols(), q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const lines = [cols.map(c => q(c.label)).join(";")].concat(invRows().map(r => cols.map(c => q((r.cells || {})[c.id])).join(";")));
+  const lines = [cols.map(c => q(c.label)).join(";")].concat(invRows().map(r => cols.map(c => q(c.type === "link" ? rowLinks(r, c.id).map(l => l.u).join(" ") : (r.cells || {})[c.id])).join(";")));
   download("comet-factures-" + todayStr() + ".csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
   toast("Tableau exporté (CSV, lisible dans Excel et Numbers).", "success");
 }
@@ -2834,36 +2995,9 @@ function postRow(p){
     '<div class="ag-time">' + (p.date ? '<b>' + parseYmd(p.date).getDate() + " " + MONTHS_SHORT[parseYmd(p.date).getMonth()] + '</b>' + (p.heure || "") : "—") + '</div><div class="ag-bar"></div>' +
     '<div class="ag-main"><div class="ag-title">' + esc(p.titre || "Publication sans titre") + '</div><div class="ag-sub">' + netBadges(p) + (POST_FORMATS[p.format] && p.format ? ' <span class="tag">' + POST_FORMATS[p.format] + '</span>' : "") + '</div></div></div>';
 }
-function renderSocial(){
-  const a = parseYmd(socAnchor), r = monthRange(socAnchor), map = dayMap(r.start, r.end, "posts"), today = todayStr();
-  let list = posts().filter(p => !UI.socialNet || postNets(p).includes(UI.socialNet));
-  const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || ""));
-  const late = list.filter(postLate).sort(byDate), coming = list.filter(p => p.date && p.date >= today).sort(byDate);
-  const ideas = list.filter(p => !p.date).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)), done = list.filter(postPast).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
-  const sel = (map[socSel] || []).map(o => o.p);
-  const group = (label, items, color) => items.length ? '<div class="group-head"' + (color ? ' style="color:' + color + '"' : "") + '>' + label + ' <span style="font-weight:500">' + items.length + '</span></div>' + items.map(postRow).join("") : "";
-  const qn = notes().filter(k => k.scope === "social").sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (y.createdAt || 0) - (x.createdAt || 0));
-  const pinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>';
-  const left = '<div class="card mini-cal"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><div style="font-weight:700;font-size:16px">' + cap(MONTHS[a.getMonth()]) + " " + a.getFullYear() + '</div>' +
-      '<div style="display:flex;align-items:center;gap:4px"><button class="icon-btn" data-action="soc-nav" data-v="-1" aria-label="Mois précédent">' + ICON.chevL + '</button><button class="btn btn-sm" data-action="soc-nav" data-v="0">Aujourd\'hui</button><button class="icon-btn" data-action="soc-nav" data-v="1" aria-label="Mois suivant">' + ICON.chevR + '</button></div></div>' +
-      '<div data-swipe="soc">' + monthGrid(socAnchor, map, r.start, r.weeks, "soc-select") + '</div>' +
-      '<div style="border-top:0.5px solid var(--border);margin-top:10px;padding-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13.5px">' + esc(cap(fmtDateLong(socSel))) + '</div><button class="link-btn" data-action="new-post" data-date="' + socSel + '" style="padding:0">+ Publication ce jour</button></div>' +
-      (sel.length ? sel.map(postRow).join("") : '<div class="desc" style="padding:8px 0 2px">Rien de prévu ce jour.</div>') + '</div></div>' +
-    (group("En retard", late, "var(--brick)") + group("À venir", coming) + group("Idées sans date", ideas) + group("Passées", done) ||
-      '<div style="margin-top:14px">' + emptyState("Aucune publication", "Planifie un post LinkedIn ou Instagram : date, format, texte, et un rappel la veille et le jour J.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>') + '</div>');
-  const right = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Notes rapides</div>' +
-    '<div class="quick-add"><input type="text" id="qn-input" placeholder="Une idée de post, une accroche, un lien…" autocomplete="off" enterkeyhint="done"><button class="btn btn-primary btn-sm primary" data-action="qn-add">Noter</button></div>' +
-    '<div style="margin-top:8px">' + (qn.length ? qn.map(k => '<div class="qn' + (k.pin ? " pin" : "") + '"><textarea data-qn="' + k.id + '" rows="1">' + esc(k.texte || "") + '</textarea>' +
-      '<button class="icon-btn" data-action="qn-pin" data-id="' + k.id + '" title="' + (k.pin ? "Désépingler" : "Épingler") + '" aria-label="Épingler"' + (k.pin ? ' style="color:var(--brass)"' : "") + '>' + pinIcon + '</button>' +
-      '<button class="icon-btn" data-action="qn-post" data-id="' + k.id + '" title="Transformer en publication" aria-label="Transformer en publication">' + ICON.arrow + '</button>' +
-      '<button class="icon-btn" data-action="qn-del" data-id="' + k.id + '" title="Supprimer" aria-label="Supprimer">' + ICON.trash + '</button></div>').join("") : '<div class="desc" style="padding:6px 0">Note une idée en une ligne ; la flèche la transforme en publication à planifier.</div>') + '</div></div>';
-  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Réseaux sociaux</h1><p class="page-sub">' + (late.length ? late.length + " en retard · " : "") + plural(coming.length, "publication") + " à venir · " + plural(ideas.length, "idée") + '</p></div>' +
-    '<div class="header-actions">' + segHtml("set-social-net", [["", "Tous"], ["linkedin", "LinkedIn"], ["instagram", "Instagram"]], UI.socialNet || "") + '<button class="btn btn-primary primary hide-mobile" data-action="new-post">' + ICON.plus + 'Publication</button></div></div>' +
-    '<div class="social-grid"><div>' + left + '</div><div>' + right + '</div></div>';
-}
 function openPostForm(id, preset){
   const p = id ? byId("posts", id) : null;
-  const d = p || Object.assign({ titre: "", texte: "", reseaux: UI.socialNet ? [UI.socialNet] : ["linkedin"], date: "", heure: "", format: "", rappel: true }, preset || {});
+  const d = p || Object.assign({ titre: "", texte: "", reseaux: UI.socialNet ? [UI.socialNet] : ["instagram"], date: "", heure: "", format: "", rappel: true }, preset || {});
   const netChips = Object.keys(NET).map(n => '<button type="button" class="chip' + ((d.reseaux || []).includes(n) ? " on" : "") + '" style="--c:' + NET[n].c + '" data-action="toggle-chip" data-net="' + n + '">' + NET[n].label + '</button>').join("");
   openModal('<h3>' + (p ? "Modifier la publication" : "Nouvelle publication") + '</h3>' +
     '<div class="field"><input type="text" id="po-titre" class="title-input" placeholder="Sujet de la publication" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
@@ -3004,7 +3138,7 @@ function openTaskForm(id, preset){
 }
 function taskFormHtml(d, isNew){
   const projOpts = [["", "Aucun projet"]].concat(projects().filter(p => p.statut !== "archive" || p.id === d.projetId).map(p => [p.id, p.nom]));
-  return '<h3>' + (isNew ? "Nouvelle tâche" : "Modifier la tâche") + '</h3>' +
+  return '<h3>' + (isNew ? (currentView === "calendrier" ? "Nouvel événement" : "Nouvelle tâche") : "Modifier la tâche") + '</h3>' +
     '<div class="field"><input type="text" id="tf-titre" class="title-input" placeholder="Titre de la tâche" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
     '<div class="field-row"><div class="field"><label for="tf-projet">Projet</label>' + selectHtml('id="tf-projet"', projOpts, projectById(d.projetId) ? d.projetId : "") + '</div>' +
       '<div class="field"><label for="tf-statut">Statut</label>' + selectHtml('id="tf-statut"', Object.entries(STATUTS), d.statut) + '</div></div>' +
@@ -3093,7 +3227,8 @@ function openProjectForm(id){
     '<div class="field"><label for="pf-nom">Nom</label><input type="text" id="pf-nom" value="' + esc(d.nom) + '" placeholder="Nom du projet" autocomplete="off"></div>' +
     '<div class="field"><label for="pf-desc">Description (facultatif)</label><textarea id="pf-desc" placeholder="Objectif, périmètre…">' + esc(d.description || "") + '</textarea></div>' +
     '<div class="field-row"><div class="field"><label for="pf-date">Échéance (facultatif)</label><input type="date" id="pf-date" value="' + esc(d.echeance || "") + '"></div>' +
-      '<div class="field"><label for="pf-statut">Statut</label>' + selectHtml('id="pf-statut"', [["actif", "Actif"], ["archive", "Archivé"]], d.statut || "actif") + '</div></div>' +
+      '<div class="field"><label for="pf-statut">Statut</label>' + selectHtml('id="pf-statut"', [["actif", "Actif"], ["termine", "Terminé"], ["archive", "Archivé"]], d.statut || "actif") + '</div></div>' +
+    '<div class="field"><span class="flabel">Catégorie</span><div class="chips" id="pf-cats">' + catChipsHtml(d.categorie || (!p && UI.projCat && UI.projCat !== "none" ? UI.projCat : "")) + '</div></div>' +
     '<div class="field"><span class="flabel">Couleur</span><div class="swatches" id="pf-colors">' + PALETTE.map(c => '<button type="button" class="swatch' + (c === d.couleur ? " selected" : "") + '" style="background:' + c + '" data-action="pick-swatch" data-color="' + c + '" aria-label="' + c + '"></button>').join("") + '</div></div>' +
     '<div class="modal-actions">' + (p ? '<div class="left"><button class="btn btn-danger danger" data-action="delete-project" data-id="' + p.id + '">Supprimer</button></div>' : "") +
       '<button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="save-project" data-id="' + (p ? p.id : "") + '">Enregistrer</button></div>');
@@ -3105,11 +3240,12 @@ function saveProject(id){
   if (!nom) { toast("Le nom du projet est requis.", "error"); return; }
   const p = Object.assign(id ? projectById(id) : { id: uid("p"), createdAt: Date.now() }, {
     nom: nom, description: document.getElementById("pf-desc").value.trim(), echeance: document.getElementById("pf-date").value,
-    statut: document.getElementById("pf-statut").value, couleur: pickedSwatch("pf-colors")
+    statut: document.getElementById("pf-statut").value, couleur: pickedSwatch("pf-colors"),
+    categorie: (function(){ addCatFromForm(); const c = document.querySelector("#pf-cats .chip.on"); return c ? c.dataset.id : ""; })()
   });
   upsert("projects", p); commit("projects");
   closeModal(); toast(id ? "Projet enregistré." : "Projet créé.", "success");
-  if (!id) { projectOpen = p.id; setView("projets"); } else render();
+  land(p.id); render();
 }
 function deleteProjectConfirm(id){
   const p = projectById(id), n = tasks().filter(t => t.projetId === id).length;
@@ -3230,7 +3366,7 @@ function renderReglages(){
     sCard("Version", 'Actuelle : <b>' + APP_VERSION + '</b> · <span id="app-weight">calcul…</span><br>Dernière recherche : ' + ago(upd.checkedAt) + (upd.checkedAt ? (upd.ok === false ? " (échec, hors ligne ?)" : upd.remote ? " · en ligne : " + esc(upd.remote) : "") : ""),
       '<button class="btn btn-sm" data-action="check-update">Rechercher une mise à jour</button>') +
     sCard("Recherche automatique des mises à jour", "À chaque ouverture, puis toutes les 30 minutes. Une nouvelle version s'installe à l'ouverture ; en cours d'utilisation, un bandeau te la propose sans rien interrompre.", swHtml("autoUpdate", DEVICE.autoUpdate, "Recherche automatique"), true) +
-    '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div></div>' +
+    '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div><button class="btn btn-sm" data-action="whats-new" style="margin-top:10px">Revoir le résumé des nouveautés</button></div>' +
     '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">7</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
 
     '<div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
@@ -3548,6 +3684,7 @@ document.addEventListener("drop", (e) => {
   e.preventDefault();
   const id = dragId, kind = dragKind;
   dragId = null;
+  land(id);
   if (kind === "row") { moveInvoiceRow(id, zone.dataset.id); return; }
   if (kind === "post") {
     const p = byId("posts", id);
@@ -3637,106 +3774,305 @@ function statusTip(row, col, v){
 })();
 
 /* ============ VUE : STATISTIQUES ============ */
-const STAT_PERIODS = [["7", "7 jours"], ["30", "30 jours"], ["90", "3 mois"], ["365", "12 mois"], ["all", "Tout"]];
-function statBuckets(period){
-  /* tranches du graphique : jours (7 et 30 j), semaines (3 mois), mois (12 mois et « tout ») */
-  const today = todayStr(), out = [];
-  if (period === "7" || period === "30") {
-    for (let i = +period - 1; i >= 0; i--) { const d = addDays(today, -i), dt = parseYmd(d); out.push({ from: d, to: d, label: dt.getDate() + (period === "7" ? " " + MONTHS_SHORT[dt.getMonth()] : ""), full: cap(fmtDateLong(d)) }); }
-  } else if (period === "90") {
-    const w = startOfWeek(today);
-    for (let i = 12; i >= 0; i--) { const from = addDays(w, -7 * i), dt = parseYmd(from); out.push({ from: from, to: addDays(from, 6), label: dt.getDate() + "/" + (dt.getMonth() + 1), full: "Semaine du " + fmtDate(from, true).replace(/\.$/, "") }); }
-  } else {
-    const n = new Date();
-    for (let i = 11; i >= 0; i--) { const a = new Date(n.getFullYear(), n.getMonth() - i, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 0); out.push({ from: ymd(a), to: ymd(b), label: MONTHS_SHORT[a.getMonth()].replace(".", ""), full: cap(MONTHS[a.getMonth()]) + " " + a.getFullYear() }); }
-  }
-  return out;
+
+
+/* ============ 0.1.0 — petite animation « atterrissage » après une action (dépôt, coche, ajout) ============ */
+let landIds = [];
+function land(id){ if (id) landIds.push(id); }
+
+/* ============ PROJETS : catégories personnalisées ============ */
+function projCats(){ const d = byId("docs", "projcats"); return d && Array.isArray(d.list) ? d.list : []; }
+function saveProjCats(list){ upsert("docs", { id: "projcats", list: list }); commit("docs"); }
+function projCat(id){ return projCats().find(c => c.id === id) || null; }
+function isProjectDone(p){ if (p.statut === "termine") return true; const st = projectStats(p.id); return st.total > 0 && st.open === 0; }
+function catChipsHtml(selected){
+  return projCats().map(c => '<button type="button" class="chip' + (c.id === selected ? " on" : "") + '" style="--c:' + esc(c.couleur) + '" data-action="pf-cat" data-id="' + c.id + '">' + esc(c.nom) + '</button>').join("") +
+    '<input type="text" class="chip-input" id="pf-cat-new" placeholder="+ nouvelle catégorie" autocomplete="off" enterkeyhint="done" style="width:170px">';
 }
-function barChart(buckets, unit){
-  const W = 640, H = 190, padL = 26, padB = 22, padT = 12, n = buckets.length, max = Math.max(1, ...buckets.map(b => b.n));
-  const top = max <= 4 ? max : Math.ceil(max / 4) * 4, slot = (W - padL) / n, bw = Math.max(3, Math.min(34, slot - 2)), ph = H - padB - padT;
-  const every = n > 16 ? Math.ceil(n / 8) : 1;
-  let g = "";
-  [0, top / 2, top].forEach(v => { if (v !== Math.round(v)) return; const y = padT + ph - v / top * ph; g += '<line x1="' + padL + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text x="' + (padL - 6) + '" y="' + (y + 3.500) + '" text-anchor="end">' + v + '</text>'; });
-  buckets.forEach((b, i) => {
-    const x = padL + i * slot + (slot - bw) / 2, h = b.n / top * ph, y = padT + ph - h;
-    g += '<g data-tip="' + esc(b.full + " : " + plural(b.n, unit, unit.replace("tâche terminée", "tâches terminées"))) + '"><rect class="hit" x="' + (padL + i * slot) + '" y="' + padT + '" width="' + slot + '" height="' + ph + '"/>' +
-      (b.n ? '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(4, bw / 2, h) + '"/>' : '') + '</g>' +
-      (i % every === 0 || i === n - 1 ? '<text x="' + (padL + i * slot + slot / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(b.label) + '</text>' : '');
+function addCatFromForm(){
+  const inp = document.getElementById("pf-cat-new"); if (!inp || !inp.value.trim()) return;
+  const nom = inp.value.trim(), list = projCats().slice();
+  let c = list.find(x => x.nom.toLowerCase() === nom.toLowerCase());
+  if (!c) { c = { id: uid("k"), nom: nom, couleur: PALETTE[(list.length + 3) % PALETTE.length] }; list.push(c); saveProjCats(list); }
+  document.getElementById("pf-cats").innerHTML = catChipsHtml(c.id);
+}
+function openCatsModal(){
+  const row = c => '<div class="opt-row" data-id="' + esc(c.id) + '"><input type="text" class="opt-label" value="' + esc(c.nom) + '" placeholder="Nom de la catégorie"><input type="color" class="opt-color" value="' + esc(/^#[0-9a-f]{6}$/i.test(c.couleur) ? c.couleur : "#8E8E93") + '" aria-label="Couleur"><button type="button" class="icon-btn" data-action="opt-del" aria-label="Supprimer">' + ICON.trash + '</button></div>';
+  window.__catRow = row;
+  const list = projCats();
+  openModal('<h3>Catégories de projets</h3><p class="lead">Range tes projets par catégorie (client, perso, interne…). Elles servent de filtre en haut de la page Projets.</p>' +
+    '<div id="cat-rows">' + (list.length ? list : [{ id: "", nom: "", couleur: PALETTE[3] }]).map(row).join("") + '</div><button type="button" class="link-btn" data-action="cat-add-row">+ Ajouter une catégorie</button>' +
+    '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="cats-save">Enregistrer</button></div>');
+}
+function saveCatsFromModal(){
+  const list = Array.from(document.querySelectorAll("#cat-rows .opt-row")).map(r => ({ id: r.dataset.id || uid("k"), nom: r.querySelector(".opt-label").value.trim(), couleur: r.querySelector(".opt-color").value })).filter(c => c.nom);
+  const keep = new Set(list.map(c => c.id));
+  projects().filter(p => p.categorie && !keep.has(p.categorie)).forEach(p => { p.categorie = ""; upsert("projects", p); });
+  if (UI.projCat && !keep.has(UI.projCat)) { UI.projCat = ""; saveUI(); }
+  saveProjCats(list); commit("projects"); closeModal(); toast("Catégories enregistrées.", "success"); render();
+}
+
+/* ============ PROJETS : canevas libre (dépôt n'importe où, avec magnétisme) ============ */
+const PC_W = 280, PC_GAP = 18, PC_H = 150;
+function canvasWidth(){
+  const v = document.getElementById("view"), cs = getComputedStyle(v);
+  return Math.max(PC_W, v.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+}
+/* place les projets qui n'ont pas encore de position dans les cases libres d'une grille, sans toucher aux autres */
+function layoutProjects(list, W){
+  const cols = Math.max(1, Math.floor((W + PC_GAP) / (PC_W + PC_GAP))), pos = {}, taken = [];
+  list.forEach(p => { if (typeof p.x === "number" && typeof p.y === "number") { pos[p.id] = { x: Math.max(0, Math.min(W - PC_W, p.x)), y: Math.max(0, p.y) }; taken.push(pos[p.id]); } });
+  let slot = 0;
+  list.forEach(p => {
+    if (pos[p.id]) return;
+    for (;; slot++) {
+      const x = (slot % cols) * (PC_W + PC_GAP), y = Math.floor(slot / cols) * (PC_H + PC_GAP + 14);
+      if (!taken.some(t => Math.abs(t.x - x) < PC_W && Math.abs(t.y - y) < PC_H)) { pos[p.id] = { x: x, y: y, auto: true }; taken.push(pos[p.id]); slot++; break; }
+    }
   });
-  return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tâches terminées par période">' + g + '</svg></div>';
+  return pos;
+}
+function projectCardHtml(x, style){
+  const st = projectStats(x.id), n = x.echeance ? diffDays(x.echeance, todayStr()) : null, nn = notes().filter(k => k.scope === x.id).length, cat = projCat(x.categorie);
+  const next = sortTasks(tasks().filter(t => t.projetId === x.id && isOpen(t)), "smart")[0];
+  return '<div class="card proj-card folder' + (style ? " pc" : "") + '" style="--c:' + esc(x.couleur) + (style || "") + '" data-action="open-project" data-id="' + x.id + '">' +
+    '<div class="proj-name"><span>' + esc(x.nom) + '</span>' + (x.statut === "termine" ? '<span class="pill" style="background:var(--green-soft);color:var(--green)">Terminé</span>' : st.late ? '<span class="pill" style="background:var(--brick-soft);color:var(--brick)">' + st.late + ' en retard</span>' : '') + '</div>' +
+    '<div class="proj-desc">' + (next ? "Prochaine : " + esc(next.titre) : esc(x.description || "Aucune tâche ouverte")) + '</div><div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
+    '<div class="proj-foot"><span>' + (cat ? '<span class="tag" style="--c:' + esc(cat.couleur) + ';margin-right:6px">' + esc(cat.nom) + '</span>' : "") + st.done + '/' + st.total + ' tâches · ' + plural(nn, "note") + '</span><span' + (n !== null && n < 0 && st.open ? ' style="color:var(--brick);font-weight:600"' : '') + '>' + (x.echeance ? esc(relDate(x.echeance)) : "") + '</span></div></div>';
+}
+function renderProjets(){
+  const p = projectById(projectOpen);
+  if (p) return renderProjectDetail(p);
+  projectOpen = null;
+  const cats = projCats();
+  if (UI.projCat && UI.projCat !== "none" && !projCat(UI.projCat)) UI.projCat = "";
+  const all = projects(), inCat = x => !UI.projCat || (UI.projCat === "none" ? !projCat(x.categorie) : x.categorie === UI.projCat);
+  const act = all.filter(x => x.statut !== "archive" && inCat(x)), arch = all.filter(x => x.statut === "archive" && inCat(x));
+  const filter = cats.length ? '<div class="legend">' + [["", "Toutes", "var(--brass)"]].concat(cats.map(c => [c.id, c.nom, c.couleur]), [["none", "Sans catégorie", "var(--muted)"]]).map(c => '<button class="chip' + ((UI.projCat || "") === c[0] ? " on" : "") + '" style="--c:' + esc(c[2]) + '" data-action="set-proj-cat" data-v="' + esc(c[0]) + '">' + esc(c[1]) + '</button>').join("") + '</div>' : "";
+  let body;
+  if (!act.length) body = all.some(x => x.statut !== "archive") ? emptyState("Aucun projet dans cette catégorie", "Change de filtre ci-dessus, ou range un projet dans cette catégorie depuis sa fiche.", "") :
+    emptyState("Aucun projet", "Un projet est un dossier : ses tâches, un aperçu visuel de l'avancement et un tableau blanc pour noter les idées.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>');
+  else if (isMobileViewport()) {
+    body = '<div class="proj-grid">' + act.slice().sort((a, b) => (a.y || 0) - (b.y || 0) || (a.x || 0) - (b.x || 0)).map(x => projectCardHtml(x)).join("") + '</div>';
+  } else {
+    const W = canvasWidth(), pos = layoutProjects(all.filter(x => x.statut !== "archive"), W);
+    const bottom = Math.max(0, ...act.map(x => pos[x.id].y)) + PC_H + 40;
+    body = '<div class="desc" style="margin:0 0 10px">Glisse un dossier pour le poser où tu veux : il s\'aligne tout seul sur ses voisins.</div>' +
+      '<div class="proj-canvas" id="proj-canvas" style="height:' + Math.max(bottom + 220, 460) + 'px"><i class="guide gv" id="guide-v"></i><i class="guide gh" id="guide-h"></i>' +
+      act.map(x => projectCardHtml(x, ";left:" + pos[x.id].x + "px;top:" + pos[x.id].y + "px;width:" + PC_W + "px")).join("") + '</div>';
+  }
+  return '<div class="row-between"><h1 class="page-title">Projets</h1><div class="header-actions"><button class="btn" data-action="manage-cats">Catégories</button><button class="btn btn-primary primary" data-action="new-project">' + ICON.plus + 'Nouveau projet</button></div></div>' + filter + body +
+    (arch.length ? '<div class="section-title">Archivés <span class="count">' + arch.length + '</span></div><div class="proj-grid" style="opacity:.7">' + arch.map(x => projectCardHtml(x)).join("") + '</div>' : '');
+}
+(function projectDrag(){
+  let d = null, swallow = false;
+  const SNAP = 12;
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest && e.target.closest(".pc");
+    if (!el || e.button > 0 || !document.getElementById("proj-canvas")) return;
+    const cv = document.getElementById("proj-canvas");
+    d = { el: el, cv: cv, id: el.dataset.id, sx: e.clientX, sy: e.clientY, x: parseFloat(el.style.left), y: parseFloat(el.style.top), moved: false, pid: e.pointerId,
+      others: Array.from(cv.querySelectorAll(".pc")).filter(o => o !== el).map(o => ({ x: parseFloat(o.style.left), y: parseFloat(o.style.top), w: o.offsetWidth, h: o.offsetHeight })) };
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!d || e.pointerId !== d.pid) return;
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    if (!d.moved) { if (Math.hypot(dx, dy) < 6) return; d.moved = true; d.el.classList.add("moving"); try { d.el.setPointerCapture(d.pid); } catch(err){} }
+    e.preventDefault();
+    const w = d.el.offsetWidth, h = d.el.offsetHeight, maxX = d.cv.clientWidth - w;
+    let x = Math.max(0, Math.min(maxX, d.x + dx)), y = Math.max(0, d.y + dy), gx = null, gy = null, bx = SNAP, by = SNAP;
+    /* magnétisme : bords et espacements des voisins ; sinon position entièrement libre */
+    const tryX = (cand, guide) => { const dist = Math.abs(x - cand); if (cand >= 0 && cand <= maxX && dist < bx) { bx = dist; d.nx = cand; gx = guide; } };
+    const tryY = (cand, guide) => { const dist = Math.abs(y - cand); if (cand >= 0 && dist < by) { by = dist; d.ny = cand; gy = guide; } };
+    d.nx = null; d.ny = null;
+    tryX(0, 0);
+    d.others.forEach(o => { tryX(o.x, o.x); tryX(o.x + o.w + PC_GAP, o.x + o.w + PC_GAP / 2); tryX(o.x - w - PC_GAP, o.x - PC_GAP / 2); tryX(o.x + o.w - w, o.x + o.w);
+      tryY(o.y, o.y); tryY(o.y + o.h + PC_GAP + 14, o.y + o.h + PC_GAP / 2 + 7); tryY(o.y - h - PC_GAP - 14, o.y - PC_GAP / 2 - 7); tryY(o.y + o.h - h, o.y + o.h); });
+    tryY(0, 0);
+    if (d.nx !== null) x = d.nx; if (d.ny !== null) y = d.ny;
+    d.cx = Math.round(x); d.cy = Math.round(y);
+    d.el.style.left = d.cx + "px"; d.el.style.top = d.cy + "px";
+    const gv = document.getElementById("guide-v"), gh = document.getElementById("guide-h");
+    gv.style.display = gx === null ? "none" : "block"; if (gx !== null) gv.style.left = gx + "px";
+    gh.style.display = gy === null ? "none" : "block"; if (gy !== null) gh.style.top = gy + "px";
+    if (d.cy + h + 160 > d.cv.clientHeight) d.cv.style.height = (d.cy + h + 320) + "px";   // le canevas s'allonge quand on descend
+  }, { passive: false });
+  const end = (e) => {
+    if (!d || (e && e.pointerId !== d.pid)) return;
+    const cur = d; d = null;
+    if (!cur.moved) return;
+    swallow = true; setTimeout(() => { swallow = false; }, 350);
+    /* au premier déplacement, tous les dossiers encore « rangés automatiquement » gardent la place où on les voit */
+    Array.from(cur.cv.querySelectorAll(".pc")).forEach(o => {
+      const p = projectById(o.dataset.id); if (!p) return;
+      const x = Math.round(parseFloat(o.style.left)), y = Math.round(parseFloat(o.style.top));
+      if (p.x !== x || p.y !== y) { p.x = x; p.y = y; upsert("projects", p); }
+    });
+    commit("projects"); land(cur.id); render();
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", (e) => { if (swallow && e.target.closest && e.target.closest(".pc")) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+})();
+
+/* ============ FACTURES : colonne de liens (documents SharePoint, etc.) ============ */
+const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex:none"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>';
+function safeUrl(u){ u = String(u || "").trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ""; }
+function linkLabel(u){
+  try {
+    const url = new URL(u), q = url.searchParams.get("file") || url.searchParams.get("id") || "";
+    const last = decodeURIComponent((q || url.pathname).split("/").filter(Boolean).pop() || "");
+    if (last && /\.[a-z0-9]{2,5}$/i.test(last)) return last;
+    return /sharepoint\.com$/i.test(url.hostname) ? "SharePoint" + (last ? " · " + last.slice(0, 28) : "") : url.hostname.replace(/^www\./, "");
+  } catch(e){ return "Lien"; }
+}
+function rowLinks(row, colId){ return ((row.links || {})[colId] || []).filter(l => safeUrl(l.u)); }
+function linkCellHtml(row, col){
+  const ls = rowLinks(row, col.id);
+  return '<div class="lk">' + ls.map(l => '<a class="tag lk-a" style="--c:var(--blue)" href="' + esc(safeUrl(l.u)) + '" target="_blank" rel="noopener noreferrer" data-tip="' + esc(l.u) + '">' + DOC_ICON + '<span>' + esc(l.t || linkLabel(l.u)) + '</span></a>').join("") +
+    '<button class="icon-btn" data-action="inv-links" data-id="' + row.id + '" data-col="' + col.id + '" aria-label="' + (ls.length ? "Modifier les liens" : "Ajouter un lien") + '" title="' + (ls.length ? "Modifier les liens" : "Ajouter un lien") + '">' + (ls.length ? ICON.edit : ICON.plus) + '</button></div>';
+}
+function openLinksModal(rowId, colId){
+  const r = byId("invoices", rowId), col = invCols().find(c => c.id === colId); if (!r || !col) return;
+  const row = l => '<div class="opt-row"><input type="text" class="lk-t" value="' + esc(l.t || "") + '" placeholder="Nom (facultatif)" style="flex:0 0 34%"><input type="url" class="lk-u" value="' + esc(l.u || "") + '" placeholder="https://…sharepoint.com/…" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0"><button type="button" class="icon-btn" data-action="opt-del" aria-label="Retirer">' + ICON.trash + '</button></div>';
+  window.__lkRow = row;
+  const ls = rowLinks(r, colId);
+  openModal('<h3>' + esc(col.label) + '</h3><p class="lead">Colle le lien de partage du document (SharePoint, OneDrive, Drive…). Le fichier reste hébergé là-bas : Comet ne garde que le lien.</p>' +
+    '<div id="lk-rows">' + (ls.length ? ls : [{ t: "", u: "" }]).map(row).join("") + '</div><button type="button" class="link-btn" data-action="lk-add-row">+ Ajouter un lien</button>' +
+    '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="lk-save" data-id="' + rowId + '" data-col="' + colId + '">Enregistrer</button></div>', "wide");
+  if (!ls.length && !isMobileViewport()) setTimeout(() => { const i = document.querySelector("#lk-rows .lk-u"); if (i) i.focus(); }, 60);
+}
+function saveLinksFromModal(rowId, colId){
+  const r = byId("invoices", rowId); if (!r) return;
+  const raw = Array.from(document.querySelectorAll("#lk-rows .opt-row")).map(x => ({ t: x.querySelector(".lk-t").value.trim(), u: x.querySelector(".lk-u").value.trim() })).filter(l => l.u);
+  if (raw.some(l => !safeUrl(l.u))) { toast("Un lien doit commencer par https:// (ou http://) et ne contenir aucun espace.", "error"); return; }
+  r.links = Object.assign({}, r.links); r.links[colId] = raw;
+  upsert("invoices", r); commit("invoices"); closeModal(); land(rowId); render();
+}
+
+/* ============ STATISTIQUES : trois indicateurs ============ */
+function renderStats(){
+  const po = posts(), today = todayStr(), pr = projects(), finis = pr.filter(isProjectDone);
+  const byFormat = Object.keys(POST_FORMATS).filter(k => k).map(k => [POST_FORMATS[k], po.filter(p => p.format === k).length]);
+  const sans = po.filter(p => !p.format || !POST_FORMATS[p.format]).length;
+  if (sans) byFormat.push(["Non précisé", sans]);
+  byFormat.sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...byFormat.map(x => x[1]));
+  const big = (label, val, sub, cls) => '<div class="card stat-big"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div><div class="desc" style="margin-top:8px">' + sub + '</div></div>';
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Statistiques</h1><p class="page-sub">L\'essentiel en trois chiffres.</p></div></div>' +
+    '<div class="stat3">' +
+      big("Publications", po.length, po.length ? plural(po.filter(p => p.date && p.date < today).length, "passée") + " · " + po.filter(p => p.date && p.date >= today).length + " à venir · " + plural(po.filter(p => !p.date).length, "idée") : "aucune publication pour l'instant") +
+      '<div class="card"><div class="stat-h">Répartition par type de post <span>' + plural(po.length, "publication") + '</span></div>' +
+        (po.length ? byFormat.map(x => hbar(x[0], x[1], max, null, x[0] + " : " + x[1] + " (" + Math.round(x[1] / po.length * 100) + " %)")).join("") : '<div class="desc">Le type se choisit dans la fiche d\'une publication (champ « Format »).</div>') + '</div>' +
+      big("Projets finalisés", finis.length, "sur " + plural(pr.length, "projet") + (finis.length ? " : " + finis.slice(0, 4).map(p => esc(p.nom)).join(", ") + (finis.length > 4 ? "…" : "") : ""), finis.length ? "pos" : "") +
+    '</div>' +
+    '<p class="desc" style="margin-top:14px">Un projet compte comme finalisé quand son statut est « Terminé », ou quand toutes ses tâches sont terminées.</p>';
 }
 function hbar(label, value, max, dot, tip){
   return '<div class="hb"' + (tip ? ' data-tip="' + esc(tip) + '"' : "") + '><div class="l">' + (dot ? '<i class="pdot" style="--c:' + esc(dot) + '"></i>' : "") + '<span style="overflow:hidden;text-overflow:ellipsis">' + esc(label) + '</span></div><div class="b">' + (value ? '<i style="width:' + (max ? value / max * 100 : 0) + '%"></i>' : '') + '</div><div class="v">' + value + '</div></div>';
 }
-function renderStats(){
-  const period = STAT_PERIODS.some(p => p[0] === UI.statPeriod) ? UI.statPeriod : "30", today = todayStr(), all = tasks();
-  const startDay = period === "all" ? "0000-00-00" : addDays(today, -(+period - 1)), startTs = period === "all" ? 0 : parseYmd(startDay).getTime();
-  const done = all.filter(t => t.statut === "done" && (t.doneAt || 0) >= startTs), created = all.filter(t => (t.createdAt || 0) >= startTs);
-  const open = all.filter(isOpen), late = open.filter(isLate), doneDay = t => ymd(new Date(t.doneAt));
-  const dated = done.filter(t => t.echeance && t.doneAt), onTime = dated.filter(t => doneDay(t) <= t.echeance).length;
-  const withLead = done.filter(t => t.doneAt && t.createdAt && t.doneAt >= t.createdAt), lead = withLead.length ? withLead.reduce((a, t) => a + (t.doneAt - t.createdAt), 0) / withLead.length / 86400000 : null;
-  const days = new Set(all.filter(t => t.statut === "done" && t.doneAt).map(doneDay));
-  let streak = 0; for (let d = days.has(today) ? today : addDays(today, -1); days.has(d); d = addDays(d, -1)) streak++;
-  const tile = (label, val, sub, cls) => '<div class="card"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div><div class="desc" style="margin-top:6px">' + sub + '</div></div>';
-  const perLabel = period === "all" ? "depuis le début" : "sur " + STAT_PERIODS.find(p => p[0] === period)[1];
-  const buckets = statBuckets(period); buckets.forEach(b => { b.n = all.filter(t => t.statut === "done" && t.doneAt && doneDay(t) >= b.from && doneDay(t) <= b.to).length; });
 
-  /* par projet */
-  const rows = projects().map(p => { const l = all.filter(t => t.projetId === p.id), d = l.filter(t => t.statut === "done"); return { p: p, nom: p.nom, c: p.couleur, total: l.length, done: d.length, per: d.filter(t => (t.doneAt || 0) >= startTs).length, open: l.length - d.length, late: l.filter(isLate).length }; });
-  const lone = all.filter(t => !projectById(t.projetId));
-  if (lone.length) rows.push({ p: null, nom: "Sans projet", c: "var(--muted)", total: lone.length, done: lone.filter(t => t.statut === "done").length, per: lone.filter(t => t.statut === "done" && (t.doneAt || 0) >= startTs).length, open: lone.filter(isOpen).length, late: lone.filter(isLate).length });
-  rows.sort((a, b) => b.per - a.per || b.done - a.done);
-  const projTable = rows.length ? '<div style="overflow-x:auto"><table class="mini" style="min-width:420px"><thead><tr><th>Projet</th><th class="num">Terminées</th><th class="num">Ouvertes</th><th class="num">En retard</th><th style="width:30%">Avancement</th></tr></thead><tbody>' + rows.map(r => {
-    const pct = r.total ? Math.round(r.done / r.total * 100) : 0;
-    return '<tr' + (r.p ? ' data-action="open-project" data-id="' + r.p.id + '"' : "") + '><td><span style="display:flex;align-items:center;gap:8px"><i class="pdot" style="--c:' + esc(r.c) + '"></i>' + esc(r.nom) + (r.p && r.p.statut === "archive" ? ' <span class="desc" style="margin:0">(archivé)</span>' : "") + '</span></td><td class="num"><b>' + r.per + '</b></td><td class="num">' + r.open + '</td><td class="num"' + (r.late ? ' style="color:var(--brick);font-weight:600"' : "") + '>' + r.late + '</td>' +
-      '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress" style="flex:1;--c:' + esc(r.c) + '"><i style="width:' + pct + '%"></i></div><span class="desc" style="margin:0;width:34px;text-align:right">' + pct + '%</span></div></td></tr>';
-  }).join("") + '</tbody></table></div>' : '<div class="desc">Aucun projet pour l\'instant.</div>';
-
-  /* importance et tags des tâches terminées sur la période */
-  const impMax = Math.max(1, ...[1, 2, 3, 4].map(i => done.filter(t => t.importance === i).length));
-  const impBars = [4, 3, 2, 1].map(i => hbar(IMPORTANCE[i], done.filter(t => t.importance === i).length, impMax, IMP_COLOR[i])).join("");
-  const tagRows = tags().map(g => [g, done.filter(t => (t.tags || []).includes(g.id)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const tagBars = tagRows.length ? tagRows.map(x => hbar("#" + x[0].nom, x[1], tagRows[0][1], x[0].couleur)).join("") : '<div class="desc">Aucune tâche terminée avec un tag sur la période.</div>';
-
-  /* factures */
-  const cols = invCols(), inv = invoices(), stCol = cols.find(c => c.type === "status"), amt = cols.find(c => c.type === "amount"), sum = l => l.reduce((t, r) => t + amountOf((r.cells || {})[amt.id]), 0);
-  let invHtml = '<div class="desc">Aucune facture pour l\'instant.</div>';
-  if (inv.length) {
-    const groups = stCol ? (stCol.options || []).map(o => [o.label, o.c, inv.filter(r => (r.cells || {})[stCol.id] === o.label)]).filter(g => g[2].length) : [];
-    const none = stCol ? inv.filter(r => !(stCol.options || []).some(o => o.label === (r.cells || {})[stCol.id])) : [];
-    if (none.length && stCol) groups.push(["Sans statut", "var(--muted)", none]);
-    invHtml = '<table class="mini"><thead><tr><th>' + (stCol ? esc(stCol.label) : "Factures") + '</th><th class="num">Nombre</th>' + (amt ? '<th class="num">' + esc(amt.label) + '</th>' : "") + '</tr></thead><tbody>' +
-      groups.map(g => '<tr><td><span class="tag" style="--c:' + esc(g[1]) + '">' + esc(g[0]) + '</span></td><td class="num">' + g[2].length + '</td>' + (amt ? '<td class="num">' + fmtEuro(sum(g[2])) + '</td>' : "") + '</tr>').join("") +
-      '<tr><td><b>Total</b></td><td class="num"><b>' + inv.length + '</b></td>' + (amt ? '<td class="num"><b>' + fmtEuro(sum(inv)) + '</b></td>' : "") + '</tr></tbody></table>';
-  }
-  /* publications */
-  const po = posts(), poPer = po.filter(p => p.date && p.date >= startDay && p.date <= today), poNext = po.filter(p => p.date && p.date > today), netMax = Math.max(1, ...Object.keys(NET).map(n => poPer.filter(p => postNets(p).includes(n)).length));
-  const poHtml = '<div class="task-meta" style="margin:0 0 10px;font-size:13px"><span class="m"><b style="color:var(--ink)">' + poPer.length + '</b> publiée' + (poPer.length > 1 ? "s" : "") + " " + perLabel + '</span><span class="m"><b style="color:var(--ink)">' + poNext.length + '</b> à venir</span><span class="m"><b style="color:var(--ink)">' + po.filter(p => !p.date).length + '</b> idée' + (po.filter(p => !p.date).length > 1 ? "s" : "") + '</span></div>' +
-    Object.keys(NET).map(n => hbar(NET[n].label, poPer.filter(p => postNets(p).includes(n)).length, netMax, NET[n].c)).join("");
-
-  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Statistiques</h1><p class="page-sub">' + plural(all.length, "tâche") + " au total · " + plural(projects().length, "projet") + " · " + plural(notes().length, "note") + '</p></div>' +
-    '<div class="header-actions">' + segHtml("set-stat-period", STAT_PERIODS, period) + '</div></div>' +
-    '<div class="stat-grid">' +
-      tile("Tâches terminées", done.length, perLabel, done.length ? "pos" : "") +
-      tile("Tâches créées", created.length, perLabel) +
-      tile("Terminées à temps", dated.length ? Math.round(onTime / dated.length * 100) + " %" : "—", dated.length ? onTime + " sur " + dated.length + " avec échéance" : "aucune échéance sur la période") +
-      tile("Délai moyen", lead === null ? "—" : (lead < 1 ? "< 1 j" : (Math.round(lead * 10) / 10).toLocaleString("fr-FR") + " j"), "de la création à la fin") +
-      tile("En retard", late.length, "sur " + plural(open.length, "tâche ouverte", "tâches ouvertes"), late.length ? "neg" : "") +
-      tile("Série en cours", streak + " j", streak ? "d'affilée avec une tâche terminée" : "aucune tâche terminée hier ni aujourd'hui") +
-    '</div>' +
-    '<div class="stat-cols"><div>' +
-      '<div class="card"><div class="stat-h">Tâches terminées <span>' + (period === "7" || period === "30" ? "par jour" : period === "90" ? "par semaine" : "par mois, 12 derniers mois") + '</span></div>' + barChart(buckets, "tâche terminée") +
-        '<details style="margin-top:8px"><summary class="desc" style="cursor:pointer;margin:0">Voir les chiffres</summary><table class="mini" style="margin-top:6px"><tbody>' + buckets.filter(b => b.n).map(b => '<tr><td>' + esc(b.full) + '</td><td class="num">' + b.n + '</td></tr>').join("") + '</tbody></table></details></div>' +
-      '<div class="card"><div class="stat-h">Par projet <span>terminées ' + perLabel + '</span></div>' + projTable + '</div>' +
-    '</div><div>' +
-      '<div class="card"><div class="stat-h">Terminées par importance <span>' + perLabel + '</span></div>' + impBars + '</div>' +
-      '<div class="card"><div class="stat-h">Terminées par tag <span>' + perLabel + '</span></div>' + tagBars + '</div>' +
-      '<div class="card"><div class="stat-h">Factures <span>toutes</span></div>' + invHtml + '</div>' +
-      '<div class="card"><div class="stat-h">Publications</div>' + poHtml + '</div>' +
-    '</div></div>';
+/* ============ RÉSEAUX : calendrier éditorial, regroupement, accès Outlook ============ */
+function renderSocial(){
+  const a = parseYmd(socAnchor), r = monthRange(socAnchor), map = dayMap(r.start, r.end, "posts"), today = todayStr();
+  const list = posts().filter(p => !UI.socialNet || postNets(p).includes(UI.socialNet));
+  const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || ""));
+  const coming = list.filter(p => p.date && p.date >= today).sort(byDate);
+  const ideas = list.filter(p => !p.date).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)), done = list.filter(postPast).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
+  const sel = map[socSel] || [], mode = UI.socialGroup === "reseau" ? "reseau" : "mois";
+  const group = (label, items, color) => items.length ? '<div class="group-head"' + (color ? ' style="color:' + color + '"' : "") + '>' + label + ' <span style="font-weight:500">' + items.length + '</span></div>' + items.map(postRow).join("") : "";
+  let comingHtml = "";
+  if (mode === "mois") Array.from(new Set(coming.map(p => p.date.slice(0, 7)))).forEach(m => { const d = parseYmd(m + "-01"); comingHtml += group(cap(MONTHS[d.getMonth()]) + " " + d.getFullYear(), coming.filter(p => p.date.slice(0, 7) === m)); });
+  else { Object.keys(NET).forEach(n => { comingHtml += group('<span class="netb" style="--c:' + NET[n].c + '">' + NET[n].short + '</span> ' + NET[n].label, coming.filter(p => postNets(p).includes(n))); }); comingHtml += group("Sans réseau", coming.filter(p => !postNets(p).length)); }
+  const qn = notes().filter(k => k.scope === "social").sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (y.createdAt || 0) - (x.createdAt || 0));
+  const pinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>';
+  const hasCal = calendars().length > 0;
+  const outlook = '<div class="legend" style="margin:0 0 10px">' +
+    (hasCal ? '<button class="chip' + (UI.socialExt ? " on" : "") + '" style="--c:#0A84FF" data-action="toggle-social-ext" title="Affiche les événements de tes calendriers externes dans ce calendrier">' + ICON.cal.replace("<svg", '<svg style="width:13px;height:13px"') + 'Agenda Outlook</button>' : '<button class="chip" data-action="manage-calendars">' + ICON.plus.replace("<svg", '<svg style="width:12px;height:12px"') + 'Relier mon agenda Outlook</button>') +
+    '<a class="chip" href="https://outlook.office.com/calendar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Ouvrir Outlook ↗</a>' + (hasCal ? '<button class="chip" data-action="manage-calendars">Gérer…</button>' : "") + '</div>';
+  const cal = '<div class="card mini-cal soc-cal"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><div style="font-weight:700;font-size:16px">' + cap(MONTHS[a.getMonth()]) + " " + a.getFullYear() + '</div>' +
+      '<div style="display:flex;align-items:center;gap:4px"><button class="icon-btn" data-action="soc-nav" data-v="-1" aria-label="Mois précédent">' + ICON.chevL + '</button><button class="btn btn-sm" data-action="soc-nav" data-v="0">Aujourd\'hui</button><button class="icon-btn" data-action="soc-nav" data-v="1" aria-label="Mois suivant">' + ICON.chevR + '</button></div></div>' + outlook +
+      '<div data-swipe="soc">' + monthGrid(socAnchor, map, r.start, r.weeks, "soc-select") + '</div>' +
+      '<div style="border-top:0.5px solid var(--border);margin-top:10px;padding-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13.5px">' + esc(cap(fmtDateLong(socSel))) + '</div><button class="link-btn" data-action="new-post" data-date="' + socSel + '" style="padding:0">+ Publication ce jour</button></div>' +
+      (sel.length ? sel.map(o => o.kind === "post" ? postRow(o.p) : agendaRow(o)).join("") : '<div class="desc" style="padding:8px 0 2px">Rien de prévu ce jour.</div>') + '</div></div>';
+  const listHtml = (coming.length || ideas.length || done.length) ?
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px"><div class="section-title" style="margin:0">À venir <span class="count">' + coming.length + '</span></div>' + segHtml("set-social-group", [["mois", "Par mois"], ["reseau", "Par réseau"]], mode) + '</div>' +
+      (comingHtml || '<div class="desc" style="padding:6px 8px">Aucune publication planifiée.</div>') + group("Idées sans date", ideas) + group("Passées", done)
+    : emptyState("Aucune publication", "Planifie un post Instagram ou LinkedIn : date, format, texte, et un rappel la veille et le jour J.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>');
+  const notesHtml = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Notes rapides</div>' +
+    '<div class="quick-add"><input type="text" id="qn-input" placeholder="Une idée de post, une accroche, un lien…" autocomplete="off" enterkeyhint="done"><button class="btn btn-primary btn-sm primary" data-action="qn-add">Noter</button></div>' +
+    '<div style="margin-top:8px">' + (qn.length ? qn.map(k => '<div class="qn' + (k.pin ? " pin" : "") + '"><textarea data-qn="' + k.id + '" rows="1">' + esc(k.texte || "") + '</textarea>' +
+      '<button class="icon-btn" data-action="qn-pin" data-id="' + k.id + '" title="' + (k.pin ? "Désépingler" : "Épingler") + '" aria-label="Épingler"' + (k.pin ? ' style="color:var(--brass)"' : "") + '>' + pinIcon + '</button>' +
+      '<button class="icon-btn" data-action="qn-post" data-id="' + k.id + '" title="Transformer en publication" aria-label="Transformer en publication">' + ICON.arrow + '</button>' +
+      '<button class="icon-btn" data-action="qn-del" data-id="' + k.id + '" title="Supprimer" aria-label="Supprimer">' + ICON.trash + '</button></div>').join("") : '<div class="desc" style="padding:6px 0">Note une idée en une ligne ; la flèche la transforme en publication à planifier.</div>') + '</div></div>';
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Réseaux sociaux</h1><p class="page-sub">' + plural(coming.length, "publication") + " à venir · " + plural(ideas.length, "idée") + '</p></div>' +
+    '<div class="header-actions">' + segHtml("set-social-net", [["", "Tous"], ["instagram", "Instagram"], ["linkedin", "LinkedIn"]], UI.socialNet || "") + '<button class="btn btn-primary primary hide-mobile" data-action="new-post">' + ICON.plus + 'Publication</button></div></div>' +
+    '<div class="social-grid soc3"><div class="sg-cal">' + cal + '</div><div class="sg-list">' + listHtml + '</div><div class="sg-notes">' + notesHtml + '</div></div>';
 }
-Object.assign(ACTIONS, { "set-stat-period": el => { UI.statPeriod = el.dataset.v; saveUI(); render(); } });
+
+Object.assign(ACTIONS, {
+  "manage-cats": () => openCatsModal(),
+  "cat-add-row": () => document.getElementById("cat-rows").insertAdjacentHTML("beforeend", window.__catRow({ id: "", nom: "", couleur: PALETTE[document.querySelectorAll("#cat-rows .opt-row").length % PALETTE.length] })),
+  "cats-save": () => saveCatsFromModal(),
+  "pf-cat": el => { const on = el.classList.contains("on"); el.parentNode.querySelectorAll(".chip").forEach(c => c.classList.remove("on")); if (!on) el.classList.add("on"); },
+  "set-proj-cat": el => { UI.projCat = el.dataset.v; saveUI(); render(); },
+  "inv-links": el => openLinksModal(el.dataset.id, el.dataset.col),
+  "lk-add-row": () => document.getElementById("lk-rows").insertAdjacentHTML("beforeend", window.__lkRow({ t: "", u: "" })),
+  "lk-save": el => saveLinksFromModal(el.dataset.id, el.dataset.col),
+  "set-social-group": el => { UI.socialGroup = el.dataset.v; saveUI(); render(); },
+  "toggle-social-ext": () => { UI.socialExt = !UI.socialExt; saveUI(); render(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "pf-cat-new") { e.preventDefault(); e.stopPropagation(); addCatFromForm(); }
+  else if (e.target.classList && e.target.classList.contains("lk-u")) { const b = document.querySelector('[data-action="lk-save"]'); if (b) b.click(); }
+}, true);
+/* le canevas des projets dépend de la largeur de la fenêtre */
+let resizeTimer = null;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (unlocked && currentView === "projets" && !projectOpen && !modalOpen()) softRender(); }, 180); });
+
+/* ============ 0.1.1 — FENÊTRE « QUOI DE NEUF » ============ */
+/* Ouverte une fois après une mise à jour : résume la ou les versions installées depuis la dernière visite. */
+function openWhatsNew(since){
+  let list = CHANGELOG.filter(c => !since || cmpVersion(c.version, since) > 0);
+  if (!list.length) list = [CHANGELOG[CHANGELOG.length - 1]];
+  list = list.slice(-3).reverse();
+  const body = list.map((c, i) =>
+    (list.length > 1 ? '<div class="wn-ver">Version ' + esc(c.version) + '</div>' : "") +
+    (c.points ? '<ul class="wn-list">' + c.points.map(p => '<li><span><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + '</span></li>').join("") + '</ul>'
+              : '<p class="wn-old">' + esc(c.notes) + '</p>')).join("");
+  openModal('<div class="wn-head"><img src="icon-192.png" alt=""><div><h3>Quoi de neuf dans ' + esc(APP_NAME) + '</h3><div class="desc">Version ' + esc(APP_VERSION) + ' installée</div></div></div>' +
+    body + '<div class="modal-actions"><button class="btn btn-primary primary" data-action="close-modal">C\'est parti</button></div>');
+}
+ACTIONS["whats-new"] = () => openWhatsNew(null);
+
+/* ============ 0.1.1 — BOUTONS FLOTTANTS ============ */
+/* --f (0 → posé, 1 → flottant) est recalculé à chaque défilement : le bouton se pose en douceur en arrivant à son point d'ancrage. */
+let fabEl = null, floatRaf = 0;
+const FAB_LABELS = { calendrier: "Événement", social: "Publication", factures: "Ligne" };
+function clamp01(n){ return Math.max(0, Math.min(1, n)); }
+function updateFloat(){
+  floatRaf = 0;
+  const m = document.querySelector(".modal"), a = m && m.querySelector(".modal-actions");
+  if (a) a.style.setProperty("--f", clamp01((m.scrollHeight - m.scrollTop - m.clientHeight) / 48).toFixed(3));
+  if (fabEl && fabEl.isConnected && fabEl.offsetWidth){
+    const v = document.getElementById("view"), off = parseFloat(getComputedStyle(fabEl).bottom) || 0;
+    const natural = v.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(v).paddingBottom) || 0);
+    fabEl.style.setProperty("--f", clamp01((natural - (window.innerHeight - off)) / 60).toFixed(3));
+  }
+}
+function queueFloat(){ if (!floatRaf) floatRaf = requestAnimationFrame(updateFloat); }
+function placeFab(){
+  fabEl = fabEl || document.getElementById("fab");
+  if (!fabEl) return;
+  const lab = fabEl.querySelector("#fab-label");
+  if (lab) lab.textContent = FAB_LABELS[currentView] || "Tâche";
+  fabEl.style.display = currentView === "reglages" || currentView === "stats" ? "none" : "";
+  document.getElementById("view").appendChild(fabEl);      // dernier élément de la page : c'est son point d'ancrage
+  queueFloat();
+}
+document.addEventListener("scroll", queueFloat, true);
+window.addEventListener("resize", queueFloat);
+new MutationObserver(queueFloat).observe(document.getElementById("modal-root"), { childList: true, subtree: true });
 
 /* ============ INITIALISATION ============ */
 loadDB();
