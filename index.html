@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.3.0
+  COMET — v0.4.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -922,44 +922,6 @@
   .st-lab span{font-size:11.5px;color:var(--muted)}
   .st-row input[type="date"]{width:auto;flex:none;padding:6px 8px;font-size:13px}
 
-  /* ============ 0.2.0 — BLOCS RÉORGANISABLES ============ */
-  /* lignes de 4 px : chaque bloc occupe le nombre de lignes correspondant à sa hauteur (calculé par wgRows), ce qui évite les trous sous les blocs courts */
-  .wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:4px;grid-auto-flow:row dense;gap:0 24px;align-items:start}
-  .wg{grid-column:span var(--span,12);grid-row:span var(--rows,60);min-width:0;position:relative;container-type:inline-size}
-  .wg > .section-title:first-child,.wg > .settings-section-title:first-child{margin-top:0}
-  .wg > .card{margin-top:0}
-  .wg .cal-headline{margin:0}
-  @container (max-width:520px){ .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important} }
-  @container (max-width:300px){ .stat-big .metric-value{font-size:40px} .hb{grid-template-columns:minmax(0,42%) minmax(0,1fr) 30px} }
-  .settings-w .card{margin-bottom:12px}
-  .settings-w .settings-section-title{margin:0 4px 9px}
-  @media (max-width:1100px){ .wg{grid-column:span 12} .wg[data-span="3"],.wg[data-span="4"],.wg[data-span="6"]{grid-column:span 6} }
-  @media (max-width:760px){ .wg,.wg[data-span]{grid-column:span 12} }
-  .wg-btn.on{background:var(--acc);color:var(--on-acc)}
-  body.wg-editing .wg{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:18px;outline:1.5px dashed color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:7px}
-  body.wg-editing .wg > *:not(.wg-ctl){pointer-events:none}
-  .wg.dragging{z-index:40;cursor:grabbing;outline-style:solid !important;filter:drop-shadow(0 18px 30px rgba(40,20,10,0.22));opacity:.97}
-  .wg-ctl{position:absolute;top:-13px;right:4px;z-index:6;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:0.5px solid var(--border);box-shadow:0 4px 14px rgba(40,20,10,0.16)}
-  .wg-ctl button{width:28px;height:28px;border-radius:50%;border:none;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-  .wg-ctl button:hover{background:var(--paper-alt)}
-  .wg-ctl .grip{cursor:grab;touch-action:none;color:var(--muted)}
-  .wg-ctl .grip svg{width:15px;height:15px}
-  .wg-sz{font-size:11.5px;font-weight:600;color:var(--ink-soft);padding:0 4px;min-width:44px;text-align:center;white-space:nowrap}
-  #wg-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(var(--card-rgb),.86);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:0.5px solid var(--border);box-shadow:0 10px 30px rgba(40,20,10,0.2);font-size:13px;color:var(--ink-soft);max-width:calc(100vw - 24px)}
-  #wg-bar button{height:34px;padding:0 14px;border-radius:999px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-  #wg-bar button.ok{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-  @media (max-width:760px){ #wg-bar{bottom:calc(96px + env(safe-area-inset-bottom,0px));padding-left:8px} #wg-bar span{display:none} .wg-ctl .sz,.wg-sz{display:none} }
-  @media (max-width:1100px){ .wg-ctl .sz,.wg-sz{display:none} }
-  body.wg-editing #fab{display:none !important}
-  @media (prefers-reduced-motion:no-preference){
-    body.wg-editing .wg:not(.dragging){animation:wgJiggle 1.1s ease-in-out infinite alternate}
-    body.wg-editing .wg:nth-child(even):not(.dragging){animation-delay:-.55s}
-    @keyframes wgJiggle{from{rotate:-0.22deg}to{rotate:0.22deg}}
-    #wg-bar{animation:popIn .4s cubic-bezier(.34,1.3,.64,1) both}
-    #view.view-enter .wg{animation:popIn .42s cubic-bezier(.34,1.3,.64,1) both}
-    #view.view-enter .wg:nth-child(2){animation-delay:.04s}#view.view-enter .wg:nth-child(3){animation-delay:.08s}#view.view-enter .wg:nth-child(4){animation-delay:.12s}#view.view-enter .wg:nth-child(n+5){animation-delay:.16s}
-  }
-
   /* ============ 0.2.0 — STATISTIQUES ============ */
   .stat-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
   .stat-line b{font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1;color:var(--ink)}
@@ -1122,6 +1084,108 @@
   }
   #nav-sync{white-space:nowrap}
   .nav-foot{gap:6px}
+
+  /* ============ 0.4.0 — BLOCS FAÇON WIDGETS : grille fixe ============ */
+  .wgrid{--u:168px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--u);grid-auto-flow:row dense;gap:18px;align-items:stretch;position:relative}
+  .wg{grid-column:span var(--w,2);grid-row:span var(--h,2);min-width:0;min-height:0;position:relative;container-type:inline-size;
+    background:color-mix(in srgb,var(--paper) 55%,var(--card));border:0.5px solid var(--border);border-radius:22px;padding:16px 18px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+  .wg-in{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;margin-right:-8px;padding-right:8px}
+  .wg.auto .wg-in{overflow:visible;flex:none}
+  .wg-in::-webkit-scrollbar{width:6px}
+  .wg-in::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+  .wg:hover .wg-in::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+  /* dans un bloc, les cartes n'ont plus leur propre fond : c'est le bloc qui fait le cadre */
+  .wg .card{background:none;box-shadow:none;border:none;padding:0;margin:0;border-radius:0}
+  .wg .card:hover{transform:none;box-shadow:none}
+  .wg .section-title:first-child,.wg .wg-in > div > .section-title:first-child{margin-top:0}
+  .wg .metrics-grid{gap:8px 18px;height:100%;align-items:center}
+  .wg .metric{cursor:pointer}
+  .wg .stat-big{padding:0;height:100%;justify-content:center}
+  .wg .stat-big .metric-value{font-size:46px}
+  .wg .quick-add{background:var(--card)}
+  .wg .vb{height:150px}
+  @container (max-width:520px){ .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important} }
+  @container (max-width:300px){ .stat-big .metric-value{font-size:38px} .hb{grid-template-columns:minmax(0,42%) minmax(0,1fr) 28px} }
+  @media (max-width:1100px){ .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .wgrid.wgrid-m{grid-auto-rows:auto;gap:12px}
+  .wgrid.wgrid-m .wg{grid-row:auto;padding:14px 14px}
+  .wgrid.wgrid-m .wg-in{overflow:visible;flex:none}
+  .wg-btn.on{background:var(--acc);color:var(--on-acc)}
+  /* mode modification : les blocs frémissent, un « − » les retire, un sélecteur en bas choisit la taille */
+  body.wg-editing .wg{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:visible}
+  body.wg-editing .wg-in{overflow:hidden;pointer-events:none}
+  .wg.dragging{z-index:40;cursor:grabbing;box-shadow:0 22px 44px rgba(40,20,10,0.26);opacity:.97}
+  #wg-slot{display:none;position:absolute;z-index:1;border:2px dashed color-mix(in srgb,var(--acc) 70%,transparent);border-radius:22px;background:color-mix(in srgb,var(--acc) 8%,transparent);box-sizing:border-box;pointer-events:none}
+  .wg-rm{position:absolute;left:-9px;top:-9px;z-index:6;width:26px;height:26px;border-radius:50%;border:none;background:var(--ink);color:var(--card);font:inherit;font-size:19px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px;cursor:pointer;box-shadow:0 2px 8px rgba(40,20,10,0.25)}
+  .wg-rm:hover{background:var(--brick);color:#fff}
+  .wg-sizes{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;display:flex;gap:3px;padding:4px;border-radius:999px;background:var(--card);border:0.5px solid var(--border);box-shadow:0 4px 14px rgba(40,20,10,0.18)}
+  .wg-sizes button{width:36px;height:28px;border-radius:999px;border:none;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  .wg-sizes button svg{width:22px;height:17px}
+  .wg-sizes button:hover{color:var(--ink)}
+  .wg-sizes button.on{background:var(--acc);color:var(--on-acc)}
+  .wg-none{grid-column:1 / -1;grid-row:span 2;text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0}
+  #wg-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;padding:8px;border-radius:999px;background:rgba(var(--card-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:0.5px solid var(--border);box-shadow:0 10px 30px rgba(40,20,10,0.2);font-size:12.5px;color:var(--ink-soft);max-width:calc(100vw - 24px)}
+  #wg-bar button{height:36px;padding:0 16px;border-radius:999px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  #wg-bar button b{font-size:17px;font-weight:600;line-height:1}
+  #wg-bar button.ok{background:var(--acc);border-color:var(--acc);color:var(--on-acc);padding:0 22px}
+  body.wg-editing #fab{display:none !important}
+  .lib-ic{flex:none;color:var(--acc);display:inline-flex}
+  .lib-ic svg{width:26px;height:20px}
+  .lib-row{justify-content:flex-start}
+  .lib-row .lib-t{flex:1}
+  @media (max-width:760px){ #wg-bar{bottom:calc(96px + env(safe-area-inset-bottom,0px))} #wg-bar span{display:none} }
+  @media (pointer:coarse){ .wg-rm{width:32px;height:32px;left:-10px;top:-10px} .wg-sizes button{width:42px;height:34px} }
+  @media (prefers-reduced-motion:no-preference){
+    body.wg-editing .wg:not(.dragging){animation:wgJiggle2 .32s ease-in-out infinite alternate}
+    body.wg-editing .wg:nth-child(even):not(.dragging){animation-delay:-.16s;animation-direction:alternate-reverse}
+    @keyframes wgJiggle2{from{rotate:-0.28deg}to{rotate:0.28deg}}
+    #wg-bar{animation:popIn .4s cubic-bezier(.34,1.3,.64,1) both}
+    .wg-rm,.wg-sizes{animation:popIn .3s cubic-bezier(.34,1.5,.64,1) both}
+  }
+
+  /* ============ 0.4.0 — RÉGLAGES : deux colonnes ============ */
+  .settings-w{max-width:1500px}
+  .settings-w.two{display:flex;gap:30px;align-items:flex-start}
+  .set-col{flex:1;min-width:0}
+  .set-sec{margin-bottom:22px}
+  .set-sec .card{margin-bottom:12px}
+  .set-sec .settings-section-title{margin:0 4px 9px}
+
+  /* ============ 0.4.0 — TÂCHES : PRÉSENTATION ============ */
+  .toolbar #task-search{flex:0 1 230px;min-width:150px;max-width:260px}
+  .kcol-sub{font-size:11px;color:var(--muted);margin:-8px 6px 8px}
+  .kb-wide .kcol{flex:0 0 256px;max-width:none}
+  body[data-kw="s"] .kb-wide .kcol{flex-basis:200px}
+  body[data-kw="l"] .kb-wide .kcol{flex-basis:330px}
+  body.t-dense .kcard{padding:6px 9px;margin-bottom:5px;border-radius:9px}
+  body.t-dense .kcard .task-title{font-size:13px}
+  body.t-dense .kcard .task-meta{font-size:11px;gap:2px 8px}
+  body.t-dense .kcol{padding:8px}
+  body.t-dense #tl .task{padding-top:5px;padding-bottom:5px}
+  body.t-dense #tl .task .task-title{font-size:13.5px}
+  @media (max-width:760px){ .toolbar #task-search{flex:1 1 100%;max-width:none} .kb-wide .kcol,body[data-kw] .kb-wide .kcol{flex-basis:78vw} }
+
+  /* ============ 0.4.0 — PROJETS : glissement au changement de taille ============ */
+  @media (prefers-reduced-motion:no-preference){
+    .proj-canvas.flow .pc{transition:left .7s cubic-bezier(.3,1.2,.38,1),top .7s cubic-bezier(.3,1.2,.38,1),width .5s cubic-bezier(.3,1.1,.4,1),height .5s cubic-bezier(.3,1.1,.4,1),opacity .34s ease,transform .5s cubic-bezier(.34,1.3,.64,1),box-shadow .22s ease}
+  }
+
+  /* ============ 0.4.0 — RÉSEAUX : période ============ */
+  .soc-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .soc-range{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .soc-range .inp{padding:6px 8px;font-size:12.5px;width:auto}
+  /* calendriers : la grille s'étire pour remplir son bloc (pas de vide en bas) */
+  .wg[data-w="grille"] .wg-in,.wgrid[data-wgrid="social"] .wg[data-w="cal"] .wg-in{display:flex;flex-direction:column;flex:1}
+  .wg[data-w="grille"] .wg-in > [data-swipe],.wg[data-w="cal"] .soc-cal > [data-swipe]{flex:1;display:flex;flex-direction:column}
+  .wg[data-w="cal"] .soc-cal{flex:1;display:flex;flex-direction:column}
+  .wg[data-w="grille"] .cal-grid,.wg[data-w="cal"] .cal-grid{flex:1;grid-auto-rows:minmax(min-content,1fr)}
+  .wg[data-w="activite"] .wg-in,.wg[data-w="x-activite"] .wg-in{display:flex;flex-direction:column}
+  .wg[data-w="activite"] .card,.wg[data-w="x-activite"] .card{flex:1;display:flex;flex-direction:column}
+  .wg[data-w="activite"] .hm-scroll,.wg[data-w="x-activite"] .hm-scroll{margin:auto 0}
+  .wgrid.wgrid-m .wg .wg-in{display:block}
+  body.wg-editing .wg{outline:none}
+  body.wg-editing .wg > .wg-rm,body.wg-editing .wg > .wg-sizes{pointer-events:auto}
+  .hm-in{max-width:1080px}
 </style>
 <script>
 (function(){
@@ -1172,7 +1236,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.4.0";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -1188,6 +1252,7 @@ const CHANGELOG = [
   { version: "0.1.3", date: "2026-12-17", notes: "Tableau blanc des projets : outils Trait et Flèche. On clique puis on glisse sur le fond pour tracer ; un trait presque horizontal ou vertical s'aligne tout seul. Un clic sur un trait le sélectionne : on le déplace, on tire ses extrémités, on change sa couleur ou on le supprime. Nouvelle couleur « encre ». Menu de gauche : les icônes ne tournent et ne grossissent plus au survol.", points: [["Tableau blanc.","Nouveaux outils Trait et Flèche : clique, glisse, c'est tracé. Un trait presque droit s'aligne tout seul."],["Modifier un trait.","Clique dessus pour le déplacer, tirer ses extrémités, changer sa couleur ou le supprimer."],["Menu de gauche.","Icônes plus calmes : elles ne bougent plus au survol."]] },
   { version: "0.2.0", date: "2026-12-17", notes: "Blocs réorganisables sur Aujourd'hui, Calendrier, Réseaux, Statistiques et Réglages (bouton « Organiser » : glisser pour déplacer, − et + pour la largeur). Tâches : l'importance disparaît, remplacée par une date de rappel qui déclenche le rappel et la notification ; la création rapide propose Projet, Échéance, Rappel et « Plus de détails ». Tableau blanc : crayon à main levée, gomme, et l'Apple Pencil dessine directement. Projets : en choisissant une catégorie, les dossiers viennent se ranger en haut de l'écran, puis reprennent leur place libre sur « Toutes » ; la couleur d'une catégorie apparaît dès le survol. Factures : un clic sur le statut ouvre son détail et l'historique daté de chaque changement, dates modifiables. Statistiques : rythme de publication, jour de publication, jours les plus productifs, projet le plus long. Réglages réparés sur grand écran. Menu : bouton Verrouiller retiré, Statistiques placé en bas. Fenêtre « Nouvel événement » : libellés adaptés.", points: [["Blocs à ta main.","Bouton « Organiser » en haut des pages : glisse les blocs, change leur largeur avec − et +."],["Tâches.","Plus d'importance : une date de rappel à la place, qui te prévient le jour dit. La création rapide propose Projet, Échéance et Rappel."],["Tableau blanc.","Crayon à main levée et gomme. Avec un Apple Pencil, dessine directement."],["Projets.","Choisis une catégorie : ses dossiers viennent se ranger devant toi."],["Factures.","Clique un statut pour voir son historique daté et corriger une date."],["Statistiques.","Rythme et jour de publication, jours les plus productifs, projet le plus long."]] },
   { version: "0.3.0", date: "2026-12-17", notes: "Création rapide : pastilles compactes, Échéance et Rappel se tapent au clavier (24/12, demain, vendredi…), l'astuce d'écriture est retirée. Les listes déroulantes prennent la largeur de leur texte, partout. Tâches : vues en colonnes par échéance, par projet et par statut, en plus de la liste. Blocs : bibliothèque pour afficher, masquer ou ajouter des blocs (chiffres clés, retards, publications, factures, mini-calendrier, activité, sauvegarde) ; les chiffres clés de l'accueil sont masqués par défaut. Statistiques : calendrier de l'année, une case par jour plus ou moins foncée selon le travail réalisé. Rappel de sauvegarde mensuel. Projets : rangement par catégorie corrigé (les autres dossiers disparaissent vraiment), dossiers à hauteur fixe et trois tailles. Tableau blanc : plusieurs pages renommables, types de crayon et de surligneur, épaisseur, gomme qui n'efface que la partie touchée, notes redimensionnables en largeur et en hauteur, bouton Titre retiré. iPad : le contenu ne passe plus sous la barre d'état. Menu : bouton de synchronisation.", points: [["Tâches.","Trois vues en colonnes : par échéance, par projet, par statut. Dates de la création rapide à taper au clavier."],["Blocs.","Une bibliothèque pour afficher, masquer ou ajouter des blocs sur chaque page."],["Statistiques.","Ton année jour par jour : plus la case est foncée, plus tu as réalisé de choses."],["Tableau blanc.","Plusieurs pages, crayons et surligneurs, épaisseur, gomme précise, notes redimensionnables."],["Projets.","Rangement par catégorie corrigé, dossiers en trois tailles."],["Et aussi.","Rappel de sauvegarde mensuel, bouton de synchronisation dans le menu, haut d'écran corrigé sur iPad."]] },
+  { version: "0.4.0", date: "2026-12-17", notes: "Blocs refaits façon widgets : une grille fixe de quatre colonnes, des tailles prédéfinies par bloc (plus de largeurs libres ni de hauteurs variables), un « − » pour retirer un bloc, un sélecteur de taille en bas du bloc, un cadre en pointillés qui montre où le bloc se posera, et « Ajouter un bloc ». Les Réglages reviennent à une page simple sur deux colonnes. Tâches : recherche plus courte, colonnes de la vue Échéances par jours, semaines ou mois, et fenêtre « Présentation » (largeur des colonnes, ordre, colonnes vides, affichage compact, projet et tags sur les cartes). Projets : changer la taille des dossiers les replace automatiquement, sans chevauchement. Réseaux : choix de la période des publications à venir (semaine, mois, année, personnalisée).", points: [["Blocs façon widgets.","Une grille nette, des tailles fixes par bloc, un « − » pour retirer, « Ajouter un bloc » pour compléter."],["Tâches.","Colonnes par jours, semaines ou mois, et une fenêtre « Présentation » pour régler l'affichage."],["Projets.","Changer la taille des dossiers les replace tout seuls, sans chevauchement."],["Réseaux.","Choisis la période des publications à venir : semaine, mois, année ou dates au choix."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -2689,12 +2754,14 @@ function renderTaches(){
       '<button class="btn btn-primary primary hide-mobile" data-action="new-task">' + ICON.plus + 'Nouvelle tâche</button></div></div>' +
     quickAddHtml("qa-taches", "Ajouter une tâche… ex. « Envoyer le devis vendredi #client @Refonte »") +
     '<div class="toolbar">' +
-      '<input type="search" class="inp grow" id="task-search" placeholder="Rechercher (titre, notes, tag, projet)…" value="' + esc(searchQuery) + '">' +
+      '<input type="search" class="inp grow" id="task-search" placeholder="Rechercher…" title="Recherche dans le titre, les notes, les tags et le projet" value="' + esc(searchQuery) + '">' +
+      (UI.taskView === "echeances" ? segHtml("set-task-period", TASK_PERIODS, taskOpts().period) : "") +
       (kanban ? "" : selectHtml('class="sel" data-ui="fStatus" aria-label="Afficher"', STATUS_FILTERS, UI.fStatus)) +
       selectHtml('class="sel" data-ui="fProject" aria-label="Projet"', projOpts, UI.fProject) +
       selectHtml('class="sel" data-ui="fTag" aria-label="Tag"', tagOpts, UI.fTag) +
       selectHtml('class="sel" data-ui="sort" aria-label="Trier"', [["smart", "Tri intelligent"], ["due", "Par échéance"], ["created", "Plus récentes"], ["alpha", "Alphabétique"]], UI.sort) +
       (kanban ? "" : selectHtml('class="sel" data-ui="group" aria-label="Grouper"', [["none", "Sans groupe"], ["due", "Grouper par échéance"], ["project", "Grouper par projet"], ["status", "Grouper par statut"]], UI.group)) +
+      '<button class="btn btn-sm" data-action="task-display" title="Personnaliser la présentation">Présentation</button>' +
     '</div><div id="tl"></div>';
 }
 function groupTasks(list){
@@ -3139,6 +3206,8 @@ function renderProjectDetail(p){
 let wbColor = "#FFD60A", wbSaveTimer = null, wbScroll = {};
 function afterRender(){
   applyWidgets();
+  settingsColumns();
+  applyTaskOpts();
   fitAll();
   if (landIds.length) {
     const ids = landIds; landIds = [];
@@ -3595,18 +3664,18 @@ function renderReglages(){
   const changelogBody = (changelogExpanded ? CHANGELOG.slice().reverse() : [latest]).map(c => '<div class="changelog-item"><div class="changelog-version">v' + c.version + ' — ' + c.date + '</div><p class="changelog-notes">' + esc(c.notes) + '</p></div>').join("");
   const tagChips = tags().map(g => '<button type="button" class="chip" data-action="edit-tag" data-id="' + g.id + '"><i class="pdot" style="--c:' + esc(g.couleur) + '"></i>' + esc(g.nom) + '</button>').join("");
 
-  return '<div class="row-between"><h1 class="page-title">Réglages</h1></div><div class="wgrid settings-w" data-wgrid="reglages">' +
+  return '<div class="row-between"><h1 class="page-title">Réglages</h1></div><div class="settings-w">' +
 
-    '<section class="wg" data-w="apparence" data-wd="6"><div class="settings-section-title" style="margin-top:0">Apparence</div>' +
+    '<section class="set-sec" data-s="apparence"><div class="settings-section-title" style="margin-top:0">Apparence</div>' +
     sCard("Thème", "Clair, sombre, ou comme le système.", segHtml("set-theme", [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]], themePref)) +
     sCard("Couleur d'accent", "Boutons, sélection et repères (propre à cet appareil).", '<div class="swatches">' + accentSw + '</div>') +
     sCard("Verre liquide", "Boutons, sélecteurs et fenêtres en verre translucide. À couper si l'app te semble moins fluide.", swHtml("glass", glassPref(), "Verre liquide"), true) +
 
-    '</section><section class="wg" data-w="taches" data-wd="6"><div class="settings-section-title">Tâches et calendrier</div>' +
+    '</section><section class="set-sec" data-s="taches"><div class="settings-section-title">Tâches et calendrier</div>' +
     sCard("Premier jour de la semaine", "Pour le calendrier et la vue Semaine.", selectHtml('class="sel" data-setting="weekStart" data-type="int"', [[1, "Lundi"], [0, "Dimanche"]], S.weekStart)) +
     '<div class="card"><div class="settings-row"><div><div class="t">Tags</div><div class="desc">Clique un tag pour le renommer, changer sa couleur ou le supprimer.</div></div><div class="ctl"><button class="btn btn-sm" data-action="new-tag">Nouveau tag</button></div></div>' + (tagChips ? '<div class="chips" style="margin-top:12px">' + tagChips + '</div>' : '') + '</div>' +
 
-    '</section><section class="wg" data-w="rappels" data-wd="6"><div class="settings-section-title">Rappels</div>' +
+    '</section><section class="set-sec" data-s="rappels"><div class="settings-section-title">Rappels</div>' +
     sCard("Rappels intelligents", "Sur la page Aujourd'hui : retards, échéances de demain, dates de rappel que tu as fixées, tâches qui stagnent, journées trop chargées, projets en fin de course.", swHtml("smart", DEVICE.smart, "Rappels intelligents"), true) +
     sCard("Notifications du système", notifState, swHtml("notifications", DEVICE.notifications && ("Notification" in window) && Notification.permission === "granted", "Notifications du système"), true) +
     sCard("Pastille sur l'icône", "Nombre de tâches en retard ou à faire aujourd'hui sur l'icône de l'app installée (macOS, Windows, iOS).", swHtml("badge", DEVICE.badge, "Pastille sur l'icône"), true) +
@@ -3615,13 +3684,13 @@ function renderReglages(){
     sCard("Tâche qui stagne", "Signaler une tâche « en cours » sans mouvement depuis…", selectHtml('class="sel" data-setting="staleDays" data-type="int"', [[3, "3 jours"], [7, "7 jours"], [14, "14 jours"], [30, "30 jours"]], S.staleDays)) +
     sCard("Journée chargée", "Alerter quand un jour dépasse…", selectHtml('class="sel" data-setting="maxPerDay" data-type="int"', [[4, "4 tâches"], [6, "6 tâches"], [8, "8 tâches"], [12, "12 tâches"]], S.maxPerDay)) +
 
-    '</section><section class="wg" data-w="securite" data-wd="6"><div class="settings-section-title">Sécurité</div>' +
+    '</section><section class="set-sec" data-s="securite"><div class="settings-section-title">Sécurité</div>' +
     sCard("Mot de passe", "Connecté en tant que " + esc(auth.prenom || "") + ". Demandé à chaque ouverture.", '<button class="btn btn-sm" data-action="change-password">Modifier</button>') +
     sCard("Face ID / Touch ID / Windows Hello", hasBiometricEnabled() ? "Actif : déverrouille l'app sans taper le mot de passe." : "Déverrouille avec la biométrie de cet appareil, en plus du mot de passe.",
       hasBiometricEnabled() ? '<button class="btn btn-sm btn-danger danger" data-action="disable-biometric">Désactiver</button>' : '<button class="btn btn-sm" data-action="enable-biometric">Activer</button>') +
     sCard("Verrouillage automatique", "Reverrouille l'app après une période sans activité (propre à cet appareil).", selectHtml('class="sel" data-device="autoLock" data-type="int"', [[0, "Jamais"], [1, "Après 1 min"], [5, "Après 5 min"], [15, "Après 15 min"], [60, "Après 1 h"]], DEVICE.autoLock)) +
 
-    '</section><section class="wg" data-w="donnees" data-wd="6"><div class="settings-section-title">Données</div>' +
+    '</section><section class="set-sec" data-s="donnees"><div class="settings-section-title">Données</div>' +
     renderSyncCard() +
     sCard("Sauvegarde manuelle", lastExportText(), '<button class="btn btn-sm" data-action="export-json">Exporter</button><button class="btn btn-sm" data-action="import-json">Importer</button>') +
     sCard("Rappel de sauvegarde mensuel", "Une fois par mois, si aucune sauvegarde manuelle n'a été faite depuis 30 jours : message dans l'app, ligne dans les Rappels et notification si elles sont activées.", swHtml("backupReminder", DEVICE.backupReminder !== false, "Rappel de sauvegarde mensuel"), true) +
@@ -3632,14 +3701,14 @@ function renderReglages(){
       DEMO ? '<button class="btn btn-sm btn-primary primary" data-action="demo-exit">Quitter la démo</button>' : '<button class="btn btn-sm btn-primary primary" data-action="demo-enter">Lancer la démo</button>') +
     (hasSampleData() && !DEMO ? sCard("Données d'exemple", "Des projets, tâches et tags de démonstration sont présents.", '<button class="btn btn-sm btn-danger danger" data-action="remove-sample">Les supprimer</button>') : "") +
 
-    '</section><section class="wg" data-w="application" data-wd="6"><div class="settings-section-title">Application</div>' +
+    '</section><section class="set-sec" data-s="application"><div class="settings-section-title">Application</div>' +
     sCard("Version", 'Actuelle : <b>' + APP_VERSION + '</b> · <span id="app-weight">calcul…</span><br>Dernière recherche : ' + ago(upd.checkedAt) + (upd.checkedAt ? (upd.ok === false ? " (échec, hors ligne ?)" : upd.remote ? " · en ligne : " + esc(upd.remote) : "") : ""),
       '<button class="btn btn-sm" data-action="check-update">Rechercher une mise à jour</button>') +
     sCard("Recherche automatique des mises à jour", "À chaque ouverture, puis toutes les 30 minutes. Une nouvelle version s'installe à l'ouverture ; en cours d'utilisation, un bandeau te la propose sans rien interrompre.", swHtml("autoUpdate", DEVICE.autoUpdate, "Recherche automatique"), true) +
     '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div><button class="btn btn-sm" data-action="whats-new" style="margin-top:10px">Revoir le résumé des nouveautés</button></div>' +
     '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">7</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
 
-    '</section><section class="wg" data-w="zone" data-wd="6"><div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
+    '</section><section class="set-sec" data-s="zone"><div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
     sCard('<span style="color:var(--brick)">Réinitialiser cet appareil</span>', "Efface tâches, projets, tags, réglages et mot de passe de cet appareil. Le coffre de synchronisation en ligne n'est pas touché.", '<button class="btn btn-danger btn-sm danger" data-action="reset-data">Réinitialiser</button>') +
   '</section></div>';
 }
@@ -4248,7 +4317,7 @@ function renderSocial(){
   const a = parseYmd(socAnchor), r = monthRange(socAnchor), map = dayMap(r.start, r.end, "posts"), today = todayStr();
   const list = posts().filter(p => !UI.socialNet || postNets(p).includes(UI.socialNet));
   const byDate = (x, y) => ((x.date || "9999") + (x.heure || "")).localeCompare((y.date || "9999") + (y.heure || ""));
-  const coming = list.filter(p => p.date && p.date >= today).sort(byDate);
+  const sp = socialPeriod(), coming = list.filter(p => p.date && p.date >= sp.from && p.date <= sp.to).sort(byDate);
   const ideas = list.filter(p => !p.date).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0)), done = list.filter(postPast).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 6);
   const sel = map[socSel] || [], mode = UI.socialGroup === "reseau" ? "reseau" : "mois";
   const group = (label, items, color) => items.length ? '<div class="group-head"' + (color ? ' style="color:' + color + '"' : "") + '>' + label + ' <span style="font-weight:500">' + items.length + '</span></div>' + items.map(postRow).join("") : "";
@@ -4266,9 +4335,9 @@ function renderSocial(){
       '<div data-swipe="soc">' + monthGrid(socAnchor, map, r.start, r.weeks, "soc-select") + '</div>' +
       '<div style="border-top:0.5px solid var(--border);margin-top:10px;padding-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13.5px">' + esc(cap(fmtDateLong(socSel))) + '</div><button class="link-btn" data-action="new-post" data-date="' + socSel + '" style="padding:0">+ Publication ce jour</button></div>' +
       (sel.length ? sel.map(o => o.kind === "post" ? postRow(o.p) : agendaRow(o)).join("") : '<div class="desc" style="padding:8px 0 2px">Rien de prévu ce jour.</div>') + '</div></div>';
-  const listHtml = (coming.length || ideas.length || done.length) ?
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px"><div class="section-title" style="margin:0">À venir <span class="count">' + coming.length + '</span></div>' + segHtml("set-social-group", [["mois", "Par mois"], ["reseau", "Par réseau"]], mode) + '</div>' +
-      (comingHtml || '<div class="desc" style="padding:6px 8px">Aucune publication planifiée.</div>') + group("Idées sans date", ideas) + group("Passées", done)
+  const listHtml = list.length ?
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px"><div class="section-title" style="margin:0">À venir <span class="count">' + coming.length + '</span></div>' + '<div class="soc-ctl">' + socialPeriodHtml() + segHtml("set-social-group", [["mois", "Par mois"], ["reseau", "Par réseau"]], mode) + '</div></div>' +
+      (comingHtml || '<div class="desc" style="padding:6px 8px">' + (sp.k === "all" ? "Aucune publication planifiée." : "Aucune publication sur cette période.") + '</div>') + group("Idées sans date", ideas) + group("Passées", done)
     : emptyState("Aucune publication", "Planifie un post Instagram ou LinkedIn : date, format, texte, et un rappel la veille et le jour J.", '<button class="btn btn-primary primary" data-action="new-post">Planifier une publication</button>');
   const notesHtml = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Notes rapides</div>' +
     '<div class="quick-add"><input type="text" id="qn-input" placeholder="Une idée de post, une accroche, un lien…" autocomplete="off" enterkeyhint="done"><button class="btn btn-primary btn-sm primary" data-action="qn-add">Noter</button></div>' +
@@ -5072,173 +5141,6 @@ function gwHeat(){
 }
 ACTIONS["heat-year"] = el => { heatYear = (heatYear || new Date().getFullYear()) + (+el.dataset.d); if (heatYear > new Date().getFullYear()) heatYear = new Date().getFullYear(); render(); };
 
-/* ============ 0.3.0 — BLOCS RÉORGANISABLES + BIBLIOTHÈQUE ============ */
-/* Grille à 12 colonnes. Par page et par appareil (UI.layout[page]) : order = ordre, span = largeurs, vis = blocs affichés ou masqués. */
-const WG_STEPS = [3, 4, 6, 8, 12], WG_NAMES = { 3: "Quart", 4: "Tiers", 6: "Moitié", 8: "Deux tiers", 12: "Pleine largeur" };
-const WG_PAGES = { today: "Aujourd'hui", cal: "Calendrier", social: "Réseaux", stats: "Statistiques", reglages: "Réglages" };
-const WG_NATIVE = {
-  today: { chiffres: ["Chiffres clés", "En retard, aujourd'hui, 7 prochains jours, terminées"], focus: ["Ajout rapide et tâches à traiter", "Le champ d'ajout, les retards et les tâches du jour"], rappels: ["Rappels intelligents", "Ce que l'app te signale"], semaine: ["7 prochains jours", "Les tâches de la semaine, jour par jour"], charge: ["Charge des 7 jours", "Nombre de tâches par jour"], sansdate: ["Tâches sans date", "Les cinq plus récentes"], projets: ["Avancement des projets", "Une barre par projet"] },
-  cal: { grille: ["Calendrier du mois", "La grille mensuelle"], jour: ["Détail du jour", "Les éléments du jour sélectionné"] },
-  social: { cal: ["Calendrier éditorial", "Le mois et le jour sélectionné"], notes: ["Notes rapides", "Idées de posts à la volée"], liste: ["Publications à venir", "Par mois ou par réseau"] },
-  stats: { activite: ["Activité de l'année", "Une case par jour, plus ou moins foncée"], posts: ["Publications", "Nombre total"], types: ["Répartition par type", "Posts, carrousels, vidéos…"], finis: ["Projets finalisés", "Nombre de projets terminés"], rythme: ["Rythme de publication", "Moyenne par mois"], jourpost: ["Jour de publication", "Le jour où tu publies le plus"], productif: ["Jours les plus productifs", "Tâches terminées par jour de la semaine"], long: ["Projet le plus long", "Durée de chaque projet"] },
-  reglages: { apparence: ["Apparence", ""], taches: ["Tâches et calendrier", ""], rappels: ["Rappels", ""], securite: ["Sécurité", ""], donnees: ["Données", ""], application: ["Application", ""], zone: ["Zone sensible", ""] }
-};
-const WG_HIDDEN_DEFAULT = { today: ["chiffres"] };
-/* blocs supplémentaires, proposés sur toutes les pages sauf celle qui les a déjà (not) */
-const WG_EXTRA = {
-  "x-chiffres": { t: "Chiffres clés", d: "En retard, aujourd'hui, 7 prochains jours, terminées", span: 12, not: ["today"], html: metricsHtml },
-  "x-retard": { t: "Tâches en retard", d: "La liste des retards, à cocher directement", span: 6, html: () => gwTaskList("En retard", sortTasks(tasks().filter(isLate), "due"), "Rien en retard.") },
-  "x-jour": { t: "Tâches du jour", d: "Ce qui est prévu aujourd'hui", span: 6, not: ["today"], html: () => gwTaskList("Aujourd'hui", sortTasks(tasks().filter(t => isOpen(t) && t.echeance === todayStr()), "due"), "Rien de prévu aujourd'hui.") },
-  "x-charge": { t: "Charge des 7 jours", d: "Nombre de tâches par jour", span: 4, not: ["today"], html: gwLoad },
-  "x-projets": { t: "Avancement des projets", d: "Une barre par projet", span: 4, not: ["today"], html: gwProjects },
-  "x-posts": { t: "Prochaines publications", d: "Les cinq prochains posts planifiés", span: 4, not: ["social"], html: gwPosts },
-  "x-factures": { t: "Factures par statut", d: "Combien de factures dans chaque statut", span: 4, html: gwInvoices },
-  "x-mois": { t: "Mini-calendrier", d: "Le mois en cours, avec les jours occupés", span: 4, not: ["cal"], html: gwMiniCal },
-  "x-activite": { t: "Activité de l'année", d: "Une case par jour, plus ou moins foncée", span: 12, not: ["stats"], html: gwHeat },
-  "x-sauvegarde": { t: "Sauvegarde", d: "Date de la dernière sauvegarde et bouton d'export", span: 4, html: gwBackup }
-};
-let wgEdit = false, wgView = "";
-function wgHtml(id, span, inner){ return inner ? '<section class="wg" data-w="' + id + '" data-wd="' + span + '">' + inner + '</section>' : ""; }
-function wgStore(view, create){ if (!UI.layout) { if (!create) return null; UI.layout = {}; } if (!UI.layout[view] && create) UI.layout[view] = { order: [], span: {} }; return UI.layout[view] || null; }
-function wgItems(grid){ return Array.from(grid.children).filter(el => el.dataset && el.dataset.w); }
-function wgExtrasFor(view){ return view === "reglages" ? [] : Object.keys(WG_EXTRA).filter(k => !(WG_EXTRA[k].not || []).includes(view)); }
-function wgVisible(view, id){
-  const L = wgStore(view);
-  if (L && L.vis && id in L.vis) return !!L.vis[id];
-  return WG_EXTRA[id] ? false : !(WG_HIDDEN_DEFAULT[view] || []).includes(id);
-}
-function wgSetVisible(view, id, on){ const L = wgStore(view, true); L.vis = L.vis || {}; L.vis[id] = !!on; saveUI(); }
-function wgFlip(grid, change){
-  const items = wgItems(grid).filter(el => !el.classList.contains("dragging")), first = items.map(el => el.getBoundingClientRect());
-  change();
-  items.forEach((el, i) => {
-    const last = el.getBoundingClientRect(), dx = first[i].left - last.left, dy = first[i].top - last.top;
-    if (!dx && !dy) return;
-    el.style.transition = "none"; el.style.transform = "translate(" + dx + "px," + dy + "px)";
-    void el.offsetWidth;
-    el.style.transition = "transform .42s cubic-bezier(.3,1.25,.4,1)"; el.style.transform = "";
-    setTimeout(() => { el.style.transition = ""; }, 460);
-  });
-}
-/* hauteur → nombre de lignes de grille (4 px), plus l'espace sous le bloc */
-const WG_GAP = 22;
-let wgRO = null;
-function wgRows(el){ const n = Math.ceil((el.offsetHeight + WG_GAP) / 4); if (el._rows !== n) { el._rows = n; el.style.setProperty("--rows", n); } }
-function wgWatch(items){
-  if (wgRO) wgRO.disconnect();
-  items.forEach(wgRows);
-  if (!window.ResizeObserver) return;
-  wgRO = new ResizeObserver(entries => entries.forEach(en => wgRows(en.target)));
-  items.forEach(el => wgRO.observe(el));
-}
-const WG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="5" rx="1.8"/><rect x="13" y="11" width="7.5" height="9.5" rx="2"/><rect x="3.5" y="13.5" width="7.5" height="7" rx="2"/></svg>';
-function applyWidgets(){
-  if (wgView !== currentView) { wgView = currentView; wgEdit = false; }
-  const grid = document.querySelector("#view [data-wgrid]");
-  if (!grid) wgEdit = false;
-  document.body.classList.toggle("wg-editing", wgEdit);
-  let bar = document.getElementById("wg-bar");
-  if (!wgEdit && bar) bar.remove();
-  if (!grid) return;
-  const view = grid.dataset.wgrid, L = wgStore(view) || { order: [], span: {} };
-  wgItems(grid).forEach(el => { if (!wgVisible(view, el.dataset.w)) el.remove(); });                       // blocs masqués
-  wgExtrasFor(view).forEach(k => { if (wgVisible(view, k) && !grid.querySelector('[data-w="' + k + '"]')) grid.insertAdjacentHTML("beforeend", wgHtml(k, WG_EXTRA[k].span, WG_EXTRA[k].html())); });
-  const items = wgItems(grid);
-  items.forEach(el => { const sp = L.span[el.dataset.w] || +el.dataset.wd || 12; el.style.setProperty("--span", sp); el.dataset.span = sp; });
-  if (L.order.length) { const rank = el => { const i = L.order.indexOf(el.dataset.w); return i < 0 ? 999 : i; }; items.map((el, i) => [el, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).forEach(x => grid.appendChild(x[0])); }
-  let acts = document.querySelector("#view .row-between .header-actions");
-  if (!acts) { const rb = document.querySelector("#view .row-between"); if (rb) { acts = document.createElement("div"); acts.className = "header-actions"; rb.appendChild(acts); } }
-  if (acts && !acts.querySelector(".wg-btn")) acts.insertAdjacentHTML("afterbegin", '<button class="icon-btn wg-btn' + (wgEdit ? " on" : "") + '" data-action="wg-edit" data-glass-skip title="Organiser les blocs de la page" aria-label="Organiser les blocs de la page">' + WG_ICON + '</button>');
-  const old = grid.querySelector(".wg-none"); if (old) old.remove();
-  if (!items.length) grid.insertAdjacentHTML("beforeend", '<div class="wg-none">Tous les blocs de cette page sont masqués.<br><button class="btn btn-sm" data-action="wg-lib" style="margin-top:10px">Ouvrir la bibliothèque de blocs</button></div>');
-  wgWatch(items);
-  fitAll(grid);
-  if (!wgEdit) return;
-  items.forEach(el => el.insertAdjacentHTML("beforeend", '<div class="wg-ctl" data-glass-skip><button type="button" class="grip" title="Glisser pour déplacer" aria-label="Déplacer"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>' +
-    '<button type="button" class="sz" data-action="wg-size" data-d="-1" title="Plus petit" aria-label="Plus petit">−</button><span class="wg-sz"></span><button type="button" class="sz" data-action="wg-size" data-d="1" title="Plus grand" aria-label="Plus grand">+</button>' +
-    '<button type="button" class="hid" data-action="wg-hide" title="Masquer ce bloc (il reste dans la bibliothèque)" aria-label="Masquer ce bloc">×</button></div>'));
-  wgLabels(grid);
-  if (!bar) { bar = document.createElement("div"); bar.id = "wg-bar"; bar.setAttribute("data-glass-skip", ""); document.body.appendChild(bar);
-    bar.innerHTML = '<span>Glisse, redimensionne ou masque les blocs</span><button type="button" data-action="wg-lib">' + WG_ICON + 'Bibliothèque</button><button type="button" class="ok" data-action="wg-edit">Terminé</button>'; }
-}
-function wgLabels(grid){ wgItems(grid).forEach(el => { const s = el.querySelector(".wg-sz"); if (s) s.textContent = WG_NAMES[+el.dataset.span] || ""; }); }
-function wgSave(grid){ const L = wgStore(grid.dataset.wgrid, true); L.order = wgItems(grid).map(el => el.dataset.w); saveUI(); }
-/* bibliothèque : tous les blocs de la page et ceux qu'on peut y ajouter, avec un interrupteur chacun */
-function wgLibHtml(view){
-  const nat = WG_NATIVE[view] || {}, extras = wgExtrasFor(view);
-  const row = (id, t, d) => '<div class="lib-row"><div class="lib-t"><b>' + esc(t) + '</b>' + (d ? '<span>' + esc(d) + '</span>' : "") + '</div><label class="sw"><input type="checkbox" data-wg-vis="' + id + '" aria-label="Afficher ' + esc(t) + '"' + (wgVisible(view, id) ? " checked" : "") + '><span class="sw-track"></span></label></div>';
-  return '<h3>Bibliothèque de blocs <span style="font-weight:500;color:var(--muted)">· ' + esc(WG_PAGES[view] || "") + '</span></h3>' +
-    '<p class="desc" style="margin:-4px 0 12px">Active ou masque un bloc : la page se met à jour tout de suite. Un bloc masqué n\'est pas supprimé, il revient d\'un clic.</p>' +
-    '<div class="lib-h">Blocs de cette page</div>' + Object.keys(nat).map(id => row(id, nat[id][0], nat[id][1])).join("") +
-    (extras.length ? '<div class="lib-h">À ajouter</div>' + extras.map(k => row(k, WG_EXTRA[k].t, WG_EXTRA[k].d)).join("") : "") +
-    '<div class="modal-actions"><div class="left"><button class="btn" data-action="wg-reset">Disposition d\'origine</button></div><button class="btn btn-primary primary" data-action="close-modal">Terminé</button></div>';
-}
-document.addEventListener("change", (e) => {
-  const id = e.target.dataset && e.target.dataset.wgVis; if (!id) return;
-  const grid = document.querySelector("#view [data-wgrid]"); if (!grid) return;
-  wgSetVisible(grid.dataset.wgrid, id, e.target.checked); render();
-});
-Object.assign(ACTIONS, {
-  "wg-edit": () => { wgEdit = !wgEdit; render(); },
-  "wg-lib": () => { const grid = document.querySelector("#view [data-wgrid]"); if (grid) openModal(wgLibHtml(grid.dataset.wgrid)); },
-  "wg-hide": el => {
-    const w = el.closest(".wg"), grid = w && w.parentNode; if (!grid) return;
-    const view = grid.dataset.wgrid, id = w.dataset.w, name = (WG_NATIVE[view] && WG_NATIVE[view][id] ? WG_NATIVE[view][id][0] : WG_EXTRA[id] ? WG_EXTRA[id].t : "Bloc");
-    wgSetVisible(view, id, false); render();
-    toast("« " + name + " » masqué. Tu le retrouves dans la bibliothèque.", "", { label: "Annuler", fn: () => { wgSetVisible(view, id, true); render(); } });
-  },
-  "wg-reset": () => { const grid = document.querySelector("#view [data-wgrid]"); if (grid && UI.layout) { delete UI.layout[grid.dataset.wgrid]; saveUI(); } if (modalOpen()) closeModal(); render(); toast("Disposition d'origine rétablie.", "success"); },
-  "wg-size": el => {
-    const w = el.closest(".wg"), grid = w && w.parentNode; if (!grid) return;
-    const cur = WG_STEPS.indexOf(+w.dataset.span), next = WG_STEPS[Math.max(0, Math.min(WG_STEPS.length - 1, (cur < 0 ? WG_STEPS.length - 1 : cur) + (+el.dataset.d)))];
-    if (next === +w.dataset.span) return;
-    wgFlip(grid, () => { w.dataset.span = next; w.style.setProperty("--span", next); });
-    const L = wgStore(grid.dataset.wgrid, true); L.span[w.dataset.w] = next; wgSave(grid); wgLabels(grid);
-  }
-});
-(function wgDrag(){
-  let d = null, swallow = false;
-  const scroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 2) return p; } return document.scrollingElement || document.documentElement; };
-  const follow = (e) => {
-    d.el.style.transform = "none";
-    const r = d.el.getBoundingClientRect();
-    d.el.style.transform = "translate(" + (e.clientX - d.ox - r.left) + "px," + (e.clientY - d.oy - r.top) + "px) scale(1.02)";
-  };
-  document.addEventListener("pointerdown", (e) => {
-    if (!wgEdit || e.button || !e.target.closest) return;
-    const el = e.target.closest(".wg"); if (!el || e.target.closest(".wg-ctl .sz, .wg-ctl .hid")) return;
-    if (e.pointerType === "touch" && !e.target.closest(".grip")) return;       // au doigt : seule la poignée déplace, le reste fait défiler
-    const r = el.getBoundingClientRect();
-    d = { el: el, grid: el.parentNode, pid: e.pointerId, ox: e.clientX - r.left, oy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false, last: 0, sc: scroller(el) };
-    e.preventDefault();
-  });
-  document.addEventListener("pointermove", (e) => {
-    if (!d || e.pointerId !== d.pid) return;
-    if (!d.moved) { if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return; d.moved = true; d.el.classList.add("dragging"); try { d.el.setPointerCapture(d.pid); } catch(err){} }
-    e.preventDefault();
-    if (e.clientY > window.innerHeight - 70) d.sc.scrollTop += 14; else if (e.clientY < 70) d.sc.scrollTop -= 14;
-    follow(e);
-    if (Date.now() - d.last < 240) return;
-    const over = (document.elementsFromPoint(e.clientX, e.clientY) || []).map(x => x.closest && x.closest(".wg")).find(x => x && x !== d.el && x.parentNode === d.grid);
-    if (!over) return;
-    const items = wgItems(d.grid), before = items.indexOf(d.el) > items.indexOf(over);
-    wgFlip(d.grid, () => { d.grid.insertBefore(d.el, before ? over : over.nextSibling); });
-    d.last = Date.now(); follow(e);
-  }, { passive: false });
-  const end = (e) => {
-    if (!d || (e && e.pointerId !== d.pid)) return;
-    const cur = d; d = null;
-    if (!cur.moved) return;
-    swallow = true; setTimeout(() => { swallow = false; }, 350);
-    cur.el.style.transition = "transform .36s cubic-bezier(.3,1.3,.4,1)"; cur.el.style.transform = "";
-    setTimeout(() => { cur.el.classList.remove("dragging"); cur.el.style.transition = ""; }, 380);
-    wgSave(cur.grid);
-  };
-  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
-  document.addEventListener("click", (e) => { if (swallow && e.target.closest && e.target.closest(".wg")) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wgEdit && !modalOpen()) { wgEdit = false; render(); } });
-})();
-
 /* création rapide : une date tapée mais incomprise bloque l'ajout plutôt que d'être ignorée */
 function submitQuick(input){
   if (!input || !input.value.trim()) { if (input) input.focus(); return; }
@@ -5252,6 +5154,352 @@ function submitQuick(input){
   const again = document.getElementById(id);
   if (again && !isMobileViewport()) again.focus();
 }
+
+/* ============ 0.4.0 — BLOCS FAÇON WIDGETS : grille fixe, tailles prédéfinies ============ */
+/* Une grille de 4 colonnes et des lignes de hauteur fixe (--u). Chaque bloc occupe un nombre entier de cases : largeur × hauteur,
+   choisies parmi les tailles prévues pour lui. Une hauteur 0 veut dire « autant de lignes que le contenu en demande » (calendriers).
+   Par page et par appareil (UI.layout[page]) : order = ordre, size = taille « l,h », vis = blocs affichés ou masqués. */
+const WG_U = 168, WG_GAPPX = 18;
+const WG_SZ = { S: [1, 1], M: [2, 1], B: [4, 1], T: [1, 2], L: [2, 2], H: [2, 3], X: [4, 2], G: [4, 3] };
+const WG_PAGES = { today: "Aujourd'hui", cal: "Calendrier", social: "Réseaux", stats: "Statistiques" };
+const WG_NATIVE = {
+  today: { chiffres: ["Chiffres clés", "En retard, aujourd'hui, 7 prochains jours, terminées", ["B", "M"]], focus: ["Ajout rapide et tâches à traiter", "Le champ d'ajout, les retards et les tâches du jour", ["H", "L", "X", "G"]], rappels: ["Rappels intelligents", "Ce que l'app te signale", ["L", "T", "H", "M"]],
+    semaine: ["7 prochains jours", "Les tâches de la semaine, jour par jour", ["L", "H", "X"]], charge: ["Charge des 7 jours", "Nombre de tâches par jour", ["M", "S"]], sansdate: ["Tâches sans date", "Les cinq plus récentes", ["M", "L", "T"]], projets: ["Avancement des projets", "Une barre par projet", ["M", "L", "T"]] },
+  cal: { grille: ["Calendrier du mois", "La grille mensuelle", [[3, 0], [4, 0], [2, 0]]], jour: ["Détail du jour", "Les éléments du jour sélectionné", [[1, 0], [2, 0]]] },
+  social: { cal: ["Calendrier éditorial", "Le mois et le jour sélectionné", [[3, 0], [2, 0], [4, 0]]], notes: ["Notes rapides", "Idées de posts à la volée", [[1, 3], "T", "L", "H"]], liste: ["Publications à venir", "Par mois ou par réseau", [[4, 0], [2, 0]]] },
+  stats: { activite: ["Activité de l'année", "Une case par jour, plus ou moins foncée", ["X"]], posts: ["Publications", "Nombre total", ["S", "M"]], finis: ["Projets finalisés", "Nombre de projets terminés", ["S", "M"]], types: ["Répartition par type", "Posts, carrousels, vidéos…", ["M", "L", "T"]],
+    rythme: ["Rythme de publication", "Moyenne par mois", ["L", "X"]], jourpost: ["Jour de publication", "Le jour où tu publies le plus", ["L", "X"]], productif: ["Jours les plus productifs", "Tâches terminées par jour de la semaine", ["L", "X"]], long: ["Projet le plus long", "Durée de chaque projet", ["L", "M", "X"]] }
+};
+const WG_HIDDEN_DEFAULT = { today: ["chiffres"] };
+/* blocs supplémentaires, proposés sur toutes les pages sauf celle qui les a déjà (not) */
+const WG_EXTRA = {
+  "x-chiffres": { t: "Chiffres clés", d: "En retard, aujourd'hui, 7 prochains jours, terminées", sz: ["B", "M"], not: ["today"], html: metricsHtml },
+  "x-retard": { t: "Tâches en retard", d: "La liste des retards, à cocher directement", sz: ["L", "T", "H"], html: () => gwTaskList("En retard", sortTasks(tasks().filter(isLate), "due"), "Rien en retard.") },
+  "x-jour": { t: "Tâches du jour", d: "Ce qui est prévu aujourd'hui", sz: ["L", "T", "H"], not: ["today"], html: () => gwTaskList("Aujourd'hui", sortTasks(tasks().filter(t => isOpen(t) && t.echeance === todayStr()), "due"), "Rien de prévu aujourd'hui.") },
+  "x-charge": { t: "Charge des 7 jours", d: "Nombre de tâches par jour", sz: ["M", "S"], not: ["today"], html: gwLoad },
+  "x-projets": { t: "Avancement des projets", d: "Une barre par projet", sz: ["M", "L", "T"], not: ["today"], html: gwProjects },
+  "x-posts": { t: "Prochaines publications", d: "Les cinq prochains posts planifiés", sz: ["L", "T", "M"], not: ["social"], html: gwPosts },
+  "x-factures": { t: "Factures par statut", d: "Combien de factures dans chaque statut", sz: ["M", "L", "T"], html: gwInvoices },
+  "x-mois": { t: "Mini-calendrier", d: "Le mois en cours, avec les jours occupés", sz: ["T", "L"], not: ["cal"], html: gwMiniCal },
+  "x-activite": { t: "Activité de l'année", d: "Une case par jour, plus ou moins foncée", sz: ["X"], not: ["stats"], html: gwHeat },
+  "x-sauvegarde": { t: "Sauvegarde", d: "Date de la dernière sauvegarde et bouton d'export", sz: ["S", "M"], html: gwBackup }
+};
+let wgEdit = false, wgView = "";
+function wgHtml(id, span, inner){ return inner ? '<section class="wg" data-w="' + id + '"><div class="wg-in">' + inner + '</div></section>' : ""; }
+function wgStore(view, create){ if (!UI.layout) { if (!create) return null; UI.layout = {}; } if (!UI.layout[view] && create) UI.layout[view] = { order: [] }; return UI.layout[view] || null; }
+function wgItems(grid){ return Array.from(grid.children).filter(el => el.dataset && el.dataset.w); }
+function wgExtrasFor(view){ return Object.keys(WG_EXTRA).filter(k => !(WG_EXTRA[k].not || []).includes(view)); }
+function wgName(view, id){ return WG_NATIVE[view] && WG_NATIVE[view][id] ? WG_NATIVE[view][id][0] : WG_EXTRA[id] ? WG_EXTRA[id].t : "Bloc"; }
+function wgVisible(view, id){
+  const L = wgStore(view);
+  if (L && L.vis && id in L.vis) return !!L.vis[id];
+  return WG_EXTRA[id] ? false : !(WG_HIDDEN_DEFAULT[view] || []).includes(id);
+}
+function wgSetVisible(view, id, on){ const L = wgStore(view, true); L.vis = L.vis || {}; L.vis[id] = !!on; saveUI(); }
+/* tailles permises d'un bloc ([largeur, hauteur], hauteur 0 = automatique) et taille choisie */
+function wgSizes(view, id){ const raw = WG_NATIVE[view] && WG_NATIVE[view][id] ? WG_NATIVE[view][id][2] : WG_EXTRA[id] ? WG_EXTRA[id].sz : ["L"]; return raw.map(s => typeof s === "string" ? WG_SZ[s] : s); }
+function wgSize(view, id){
+  const all = wgSizes(view, id), L = wgStore(view), saved = L && L.size && L.size[id];
+  return (saved && all.find(s => s.join(",") === saved)) || all[0];
+}
+function wgCols(){ return window.innerWidth <= 760 ? 2 : window.innerWidth <= 1100 ? 2 : 4; }
+function wgMobile(){ return window.innerWidth <= 760; }
+/* applique à un bloc sa place dans la grille ; les blocs à hauteur automatique prennent le nombre de lignes dont leur contenu a besoin */
+function wgPlace(el, view){
+  const sz = wgSize(view, el.dataset.w), cols = wgCols(), mob = wgMobile();
+  const w = mob ? (sz[0] === 1 && sz[1] === 1 ? 1 : 2) : Math.min(sz[0], cols);
+  el.dataset.size = sz.join(","); el.classList.toggle("auto", !sz[1] || mob);
+  el.style.setProperty("--w", w);
+  if (mob) { el.style.removeProperty("--h"); return; }
+  if (sz[1]) { el.style.setProperty("--h", sz[1]); return; }
+  const inner = el.querySelector(".wg-in"), need = (inner ? inner.scrollHeight : 0) + 34;
+  el.style.setProperty("--h", Math.max(1, Math.ceil((need + WG_GAPPX) / (WG_U + WG_GAPPX))));
+}
+let wgRO = null;
+function wgWatch(grid, items){
+  if (wgRO) wgRO.disconnect();
+  if (!window.ResizeObserver) return;
+  wgRO = new ResizeObserver(entries => entries.forEach(en => { const el = en.target.closest(".wg"); if (el && el.classList.contains("auto") && !el.classList.contains("dragging")) wgPlace(el, grid.dataset.wgrid); }));
+  items.forEach(el => { const i = el.querySelector(".wg-in"); if (i) wgRO.observe(i); });
+}
+function wgFlip(grid, change){
+  const items = wgItems(grid).filter(el => !el.classList.contains("dragging")), first = items.map(el => el.getBoundingClientRect());
+  change();
+  items.forEach((el, i) => {
+    const last = el.getBoundingClientRect(), dx = first[i].left - last.left, dy = first[i].top - last.top;
+    if (!dx && !dy) return;
+    el.style.transition = "none"; el.style.transform = "translate(" + dx + "px," + dy + "px)";
+    void el.offsetWidth;
+    el.style.transition = "transform .42s cubic-bezier(.3,1.2,.4,1)"; el.style.transform = "";
+    setTimeout(() => { el.style.transition = ""; }, 460);
+  });
+}
+const WG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="5" rx="1.8"/><rect x="13" y="11" width="7.5" height="9.5" rx="2"/><rect x="3.5" y="13.5" width="7.5" height="7" rx="2"/></svg>';
+/* pictogramme d'une taille : la zone occupée dans une mini-grille 4 × 3 */
+function wgSizeIcon(s){ const h = s[1] || 3; return '<svg viewBox="0 0 22 17" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="16" rx="3" fill="none" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="' + (s[0] * 4.5) + '" height="' + (h * 4.33) + '" rx="1.6" fill="currentColor"' + (s[1] ? "" : ' opacity=".6"') + '/></svg>'; }
+function wgSizeName(s){ return s[0] + " × " + (s[1] || "auto"); }
+function wgCtlHtml(view, id){
+  const all = wgSizes(view, id), cur = wgSize(view, id).join(",");
+  return '<button type="button" class="wg-rm" data-action="wg-hide" data-glass-skip title="Retirer ce bloc (il reste dans la bibliothèque)" aria-label="Retirer ce bloc">−</button>' +
+    (all.length > 1 && !wgMobile() ? '<div class="wg-sizes" data-glass-skip>' + all.map(s => '<button type="button" class="' + (s.join(",") === cur ? "on" : "") + '" data-action="wg-size" data-v="' + s.join(",") + '" title="Taille ' + wgSizeName(s) + '" aria-label="Taille ' + wgSizeName(s) + '">' + wgSizeIcon(s) + '</button>').join("") + '</div>' : "");
+}
+function applyWidgets(){
+  if (wgView !== currentView) { wgView = currentView; wgEdit = false; }
+  const grid = document.querySelector("#view [data-wgrid]");
+  if (!grid) wgEdit = false;
+  document.body.classList.toggle("wg-editing", wgEdit);
+  let bar = document.getElementById("wg-bar");
+  if (!wgEdit && bar) bar.remove();
+  if (!grid) return;
+  const view = grid.dataset.wgrid, L = wgStore(view) || { order: [] };
+  grid.classList.toggle("wgrid-m", wgMobile());
+  wgItems(grid).forEach(el => { if (!wgVisible(view, el.dataset.w)) el.remove(); });                       // blocs retirés
+  wgExtrasFor(view).forEach(k => { if (wgVisible(view, k) && !grid.querySelector('[data-w="' + k + '"]')) grid.insertAdjacentHTML("beforeend", wgHtml(k, 0, WG_EXTRA[k].html())); });
+  const items = wgItems(grid);
+  if (L.order && L.order.length) { const rank = el => { const i = L.order.indexOf(el.dataset.w); return i < 0 ? 999 : i; }; items.map((el, i) => [el, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).forEach(x => grid.appendChild(x[0])); }
+  items.forEach(el => wgPlace(el, view));
+  let acts = document.querySelector("#view .row-between .header-actions");
+  if (!acts) { const rb = document.querySelector("#view .row-between"); if (rb) { acts = document.createElement("div"); acts.className = "header-actions"; rb.appendChild(acts); } }
+  if (acts && !acts.querySelector(".wg-btn")) acts.insertAdjacentHTML("afterbegin", '<button class="icon-btn wg-btn' + (wgEdit ? " on" : "") + '" data-action="wg-edit" data-glass-skip title="Modifier les blocs de la page" aria-label="Modifier les blocs de la page">' + WG_ICON + '</button>');
+  const old = grid.querySelector(".wg-none"); if (old) old.remove();
+  if (!items.length) grid.insertAdjacentHTML("beforeend", '<div class="wg-none">Tous les blocs de cette page sont retirés.<br><button class="btn btn-sm" data-action="wg-lib" style="margin-top:10px">Ajouter des blocs</button></div>');
+  wgWatch(grid, items);
+  if (!wgEdit) return;
+  items.forEach(el => el.insertAdjacentHTML("beforeend", wgCtlHtml(view, el.dataset.w)));
+  if (!grid.querySelector("#wg-slot")) grid.insertAdjacentHTML("beforeend", '<i id="wg-slot"></i>');
+  if (!bar) { bar = document.createElement("div"); bar.id = "wg-bar"; bar.setAttribute("data-glass-skip", ""); document.body.appendChild(bar);
+    bar.innerHTML = '<button type="button" data-action="wg-lib"><b>+</b> Ajouter un bloc</button><span>Maintiens un bloc pour le déplacer · choisis sa taille en bas du bloc</span><button type="button" class="ok" data-action="wg-edit">OK</button>'; }
+}
+function wgSave(grid){ const L = wgStore(grid.dataset.wgrid, true); L.order = wgItems(grid).map(el => el.dataset.w); saveUI(); }
+/* bibliothèque : tous les blocs de la page et ceux qu'on peut y ajouter, avec un interrupteur chacun */
+function wgLibHtml(view){
+  const nat = WG_NATIVE[view] || {}, extras = wgExtrasFor(view);
+  const row = (id, t, d) => '<div class="lib-row"><span class="lib-ic">' + wgSizeIcon(wgSize(view, id)) + '</span><div class="lib-t"><b>' + esc(t) + '</b>' + (d ? '<span>' + esc(d) + '</span>' : "") + '</div><label class="sw"><input type="checkbox" data-wg-vis="' + id + '" aria-label="Afficher ' + esc(t) + '"' + (wgVisible(view, id) ? " checked" : "") + '><span class="sw-track"></span></label></div>';
+  return '<h3>Blocs <span style="font-weight:500;color:var(--muted)">· ' + esc(WG_PAGES[view] || "") + '</span></h3>' +
+    '<p class="desc" style="margin:-4px 0 12px">Active un bloc pour l\'ajouter à la page, désactive-le pour le retirer. Rien n\'est supprimé.</p>' +
+    '<div class="lib-h">Blocs de cette page</div>' + Object.keys(nat).map(id => row(id, nat[id][0], nat[id][1])).join("") +
+    (extras.length ? '<div class="lib-h">À ajouter</div>' + extras.map(k => row(k, WG_EXTRA[k].t, WG_EXTRA[k].d)).join("") : "") +
+    '<div class="modal-actions"><div class="left"><button class="btn" data-action="wg-reset">Disposition d\'origine</button></div><button class="btn btn-primary primary" data-action="close-modal">Terminé</button></div>';
+}
+document.addEventListener("change", (e) => {
+  const id = e.target.dataset && e.target.dataset.wgVis; if (!id) return;
+  const grid = document.querySelector("#view [data-wgrid]"); if (!grid) return;
+  wgSetVisible(grid.dataset.wgrid, id, e.target.checked); render();
+});
+let wgResizeTimer = null;
+window.addEventListener("resize", () => { clearTimeout(wgResizeTimer); wgResizeTimer = setTimeout(() => { const grid = document.querySelector("#view [data-wgrid]"); if (grid && unlocked) { grid.classList.toggle("wgrid-m", wgMobile()); wgItems(grid).forEach(el => wgPlace(el, grid.dataset.wgrid)); } settingsColumns(); }, 160); });
+Object.assign(ACTIONS, {
+  "wg-edit": () => { wgEdit = !wgEdit; render(); },
+  "wg-lib": () => { const grid = document.querySelector("#view [data-wgrid]"); if (grid) openModal(wgLibHtml(grid.dataset.wgrid)); },
+  "wg-hide": el => {
+    const w = el.closest(".wg"), grid = w && w.parentNode; if (!grid) return;
+    const view = grid.dataset.wgrid, id = w.dataset.w;
+    wgSetVisible(view, id, false); render();
+    toast("« " + wgName(view, id) + " » retiré. Tu le retrouves avec « Ajouter un bloc ».", "", { label: "Annuler", fn: () => { wgSetVisible(view, id, true); render(); } });
+  },
+  "wg-reset": () => { const grid = document.querySelector("#view [data-wgrid]"); if (grid && UI.layout) { delete UI.layout[grid.dataset.wgrid]; saveUI(); } if (modalOpen()) closeModal(); render(); toast("Disposition d'origine rétablie.", "success"); },
+  "wg-size": el => {
+    const w = el.closest(".wg"), grid = w && w.parentNode; if (!grid) return;
+    const view = grid.dataset.wgrid, L = wgStore(view, true);
+    L.size = L.size || {}; L.size[w.dataset.w] = el.dataset.v; saveUI();
+    wgFlip(grid, () => wgPlace(w, view));
+    el.parentNode.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === el));
+  }
+});
+(function wgDrag(){
+  let d = null, swallow = false;
+  const scroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 2) return p; } return document.scrollingElement || document.documentElement; };
+  /* le bloc suit le pointeur ; un cadre en pointillés montre la case exacte où il se posera */
+  const follow = (e) => {
+    d.el.style.transform = "none";
+    const r = d.el.getBoundingClientRect(), g = d.grid.getBoundingClientRect(), slot = document.getElementById("wg-slot");
+    if (slot) { slot.style.display = "block"; slot.style.left = (r.left - g.left) + "px"; slot.style.top = (r.top - g.top) + "px"; slot.style.width = r.width + "px"; slot.style.height = r.height + "px"; }
+    d.el.style.transform = "translate(" + (e.clientX - d.ox - r.left) + "px," + (e.clientY - d.oy - r.top) + "px) scale(1.03)";
+  };
+  const lift = () => { if (!d || d.lifted) return; d.lifted = true; d.el.classList.add("dragging"); try { d.el.setPointerCapture(d.pid); } catch(err){} if (d.last) follow(d.last); };
+  document.addEventListener("pointerdown", (e) => {
+    if (!wgEdit || e.button || !e.target.closest) return;
+    const el = e.target.closest(".wg"); if (!el || e.target.closest(".wg-rm, .wg-sizes")) return;
+    const r = el.getBoundingClientRect();
+    d = { el: el, grid: el.parentNode, pid: e.pointerId, ox: e.clientX - r.left, oy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, lifted: false, at: 0, touch: e.pointerType === "touch", last: e, sc: scroller(el) };
+    if (d.touch) d.timer = setTimeout(lift, 260);              // au doigt : appui maintenu pour soulever, sinon la page défile
+    else e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!d || e.pointerId !== d.pid) return;
+    d.last = e;
+    if (!d.lifted) {
+      const far = Math.hypot(e.clientX - d.sx, e.clientY - d.sy);
+      if (d.touch) { if (far > 9) { clearTimeout(d.timer); d = null; } return; }
+      if (far < 5) return;
+      lift();
+    }
+    e.preventDefault();
+    if (e.clientY > window.innerHeight - 70) d.sc.scrollTop += 14; else if (e.clientY < 70) d.sc.scrollTop -= 14;
+    follow(e);
+    if (Date.now() - d.at < 220) return;
+    const over = (document.elementsFromPoint(e.clientX, e.clientY) || []).map(x => x.closest && x.closest(".wg")).find(x => x && x !== d.el && x.parentNode === d.grid);
+    if (!over) return;
+    const items = wgItems(d.grid), before = items.indexOf(d.el) > items.indexOf(over);
+    wgFlip(d.grid, () => { d.grid.insertBefore(d.el, before ? over : over.nextSibling); });
+    d.at = Date.now(); follow(e);
+  }, { passive: false });
+  document.addEventListener("touchmove", (e) => { if (d && d.lifted) e.preventDefault(); }, { passive: false });
+  const end = (e) => {
+    if (!d || (e && e.pointerId !== d.pid)) return;
+    const cur = d; d = null; clearTimeout(cur.timer);
+    if (!cur.lifted) return;
+    swallow = true; setTimeout(() => { swallow = false; }, 350);
+    const slot = document.getElementById("wg-slot"); if (slot) slot.style.display = "none";
+    cur.el.style.transition = "transform .34s cubic-bezier(.3,1.25,.4,1)"; cur.el.style.transform = "";
+    setTimeout(() => { cur.el.classList.remove("dragging"); cur.el.style.transition = ""; }, 360);
+    wgSave(cur.grid);
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", (e) => { if (swallow && e.target.closest && e.target.closest(".wg")) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  document.addEventListener("contextmenu", (e) => { if (wgEdit && e.target.closest && e.target.closest(".wg")) e.preventDefault(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wgEdit && !modalOpen()) { wgEdit = false; render(); } });
+})();
+
+/* ============ 0.4.0 — RÉGLAGES : deux colonnes équilibrées (plus de blocs déplaçables ici) ============ */
+function settingsColumns(){
+  const box = document.querySelector("#view .settings-w"); if (!box) return;
+  const secs = Array.from(box.querySelectorAll(".set-sec")), two = box.clientWidth >= 900;
+  if (!two) { if (box.querySelector(".set-col")) { secs.forEach(s => box.appendChild(s)); box.querySelectorAll(".set-col").forEach(c => c.remove()); } box.classList.remove("two"); return; }
+  if (box.classList.contains("two")) return;
+  const a = document.createElement("div"), b = document.createElement("div"); a.className = b.className = "set-col";
+  const hs = secs.map(s => s.offsetHeight); let ha = 0, hb = 0;
+  box.appendChild(a); box.appendChild(b); box.classList.add("two");
+  secs.forEach((s, i) => { if (ha <= hb) { a.appendChild(s); ha += hs[i]; } else { b.appendChild(s); hb += hs[i]; } });
+}
+
+/* ============ 0.4.0 — TÂCHES : PRÉSENTATION PERSONNALISABLE, COLONNES PAR PÉRIODE ============ */
+const TASK_PERIODS = [["std", "Proches"], ["jour", "Jours"], ["semaine", "Semaines"], ["mois", "Mois"]];
+function taskOpts(){
+  const o = UI.taskOpts || {};
+  return { period: TASK_PERIODS.some(p => p[0] === o.period) ? o.period : "std", dense: !!o.dense, projet: o.projet !== false, tags: o.tags !== false, empty: o.empty !== false, width: ["s", "m", "l"].includes(o.width) ? o.width : "m", order: ["due", "projet", "created"].includes(o.order) ? o.order : "due" };
+}
+function setTaskOpt(k, v){ UI.taskOpts = Object.assign({}, UI.taskOpts, { [k]: v }); saveUI(); applyTaskOpts(); if (currentView === "taches") { if (k === "period") render(); else updateTaskList(); } }
+function applyTaskOpts(){ const o = taskOpts(); document.body.classList.toggle("t-dense", o.dense); document.body.dataset.kw = o.width; }
+function kcardHtml(t, small){
+  const o = taskOpts();
+  return '<div class="kcard imp-' + t.importance + (t.statut === "done" ? " is-done" : "") + '" data-action="open-task" data-id="' + t.id + '" draggable="true" data-drag="task">' +
+    '<div class="task-title">' + esc(t.titre) + '</div>' +
+    '<div class="kcard-foot"><div class="task-meta" style="margin:0">' + taskMeta(t, small ? { noDue: !t.heure, noTags: true, noProject: true } : { noProject: !o.projet, noTags: !o.tags }) + '</div>' +
+    (small || t.statut === "done" ? "" : '<button class="icon-btn" data-action="advance-task" data-id="' + t.id + '" title="Passer à l\'étape suivante" aria-label="Étape suivante">' + ICON.arrow + '</button>') + '</div></div>';
+}
+function boardOrder(list){
+  const o = taskOpts().order;
+  if (o === "created") return sortTasks(list, "created");
+  const byDue = sortTasks(list, "due");
+  if (o !== "projet") return byDue;
+  const name = t => { const p = projectById(t.projetId); return p ? p.nom : "\uffff"; };
+  return byDue.map((t, i) => [t, i]).sort((a, b) => name(a[0]).localeCompare(name(b[0]), "fr") || a[1] - b[1]).map(x => x[0]);
+}
+function kcolHtml(head, items, attrs, empty, cls, sub){
+  return '<div class="kcol ' + (cls || "") + '" ' + (attrs || "") + '><div class="kcol-head">' + head + '<span>' + items.length + '</span></div>' + (sub ? '<div class="kcol-sub">' + sub + '</div>' : "") +
+    (items.map(t => kcardHtml(t)).join("") || '<div class="desc" style="padding:6px">' + (empty || "Rien ici.") + '</div>') + '</div>';
+}
+/* vue Échéances : colonnes « Proches » (aujourd'hui, demain, cette semaine…), par jour, par semaine ou par mois */
+function boardDueHtml(){
+  const o = taskOpts(), list = filteredTasks(true).filter(isOpen), today = todayStr(), cols = [], late = list.filter(isLate);
+  const dm = s => parseYmd(s).getDate() + " " + MONTHS_SHORT[parseYmd(s).getMonth()];
+  const range = (label, from, to, drop, sub) => cols.push([label, list.filter(t => t.echeance >= from && t.echeance <= to), drop, sub]);
+  let last = today;
+  if (o.period === "jour") {
+    for (let i = 0; i < 7; i++) { const d = addDays(today, i); range(i === 0 ? "Aujourd'hui" : i === 1 ? "Demain" : cap(DAYS[parseYmd(d).getDay()]), d, d, d, i > 1 ? dm(d) : ""); last = d; }
+  } else if (o.period === "semaine") {
+    const ws = startOfWeek(today);
+    for (let i = 0; i < 4; i++) { const a = addDays(ws, i * 7), b = addDays(a, 6), from = i === 0 ? today : a; range(i === 0 ? "Cette semaine" : i === 1 ? "Semaine prochaine" : "Dans " + i + " semaines", from, b, from, dm(from) + " – " + dm(b)); last = b; }
+  } else if (o.period === "mois") {
+    for (let i = 0; i < 4; i++) { const a = addMonths(today.slice(0, 8) + "01", i), b = addDays(addMonths(a, 1), -1), from = i === 0 ? today : a; range(cap(MONTHS[parseYmd(a).getMonth()]) + (a.slice(0, 4) !== today.slice(0, 4) ? " " + a.slice(0, 4) : ""), from, b, from, i === 0 ? "ce mois-ci" : ""); last = b; }
+  } else {
+    const tom = addDays(today, 1), w = addDays(today, 7);
+    range("Aujourd'hui", today, today, today, ""); range("Demain", tom, tom, tom, ""); range("Cette semaine", addDays(today, 2), w, "", dm(addDays(today, 2)) + " – " + dm(w)); last = w;
+  }
+  const later = list.filter(t => t.echeance > last), none = list.filter(t => !t.echeance);
+  return '<div class="kanban kb-wide">' +
+    (late.length ? kcolHtml('<span style="color:var(--brick)">En retard</span>', boardOrder(late), "", "", "kc-late") : "") +
+    cols.filter((c, i) => o.empty || c[1].length || i === 0).map(c => kcolHtml("<span>" + esc(c[0]) + "</span>", boardOrder(c[1]), c[2] ? 'data-drop="day" data-date="' + c[2] + '"' : "", c[2] ? "Glisse une tâche ici." : "Rien de prévu.", "", c[3])).join("") +
+    (o.empty || later.length ? kcolHtml("<span>Plus tard</span>", boardOrder(later), "", "Rien de prévu au-delà.", "", "après le " + dm(last)) : "") +
+    (o.empty || none.length ? kcolHtml("<span>Sans date</span>", sortTasks(none, "created"), "", "Toutes tes tâches ont une date.") : "") + '</div>';
+}
+function openTaskDisplay(){
+  const o = taskOpts(), sw = (k, label, desc) => '<div class="lib-row"><div class="lib-t"><b>' + label + '</b><span>' + desc + '</span></div><label class="sw"><input type="checkbox" data-topt="' + k + '" aria-label="' + label + '"' + (o[k] ? " checked" : "") + '><span class="sw-track"></span></label></div>';
+  openModal('<h3>Présentation des tâches</h3><p class="desc" style="margin:-4px 0 6px">Propre à cet appareil. Les changements s\'appliquent tout de suite.</p>' +
+    '<div class="lib-h">Colonnes</div>' +
+    '<div class="lib-row"><div class="lib-t"><b>Largeur des colonnes</b><span>Pour en voir plus ou moins à l\'écran</span></div>' + segHtml("set-topt-width", [["s", "Étroites"], ["m", "Normales"], ["l", "Larges"]], o.width) + '</div>' +
+    '<div class="lib-row"><div class="lib-t"><b>Ordre dans une colonne</b><span>Vues Échéances et Projets</span></div>' + segHtml("set-topt-order", [["due", "Date"], ["projet", "Projet"], ["created", "Récentes"]], o.order) + '</div>' +
+    sw("empty", "Colonnes vides", "Garder les périodes sans tâche (vue Échéances)") +
+    '<div class="lib-h">Cartes</div>' + sw("dense", "Affichage compact", "Cartes et lignes plus serrées, dans toutes les vues") + sw("projet", "Nom du projet", "Sur les cartes des vues en colonnes") + sw("tags", "Tags", "Sur les cartes des vues en colonnes") +
+    '<div class="modal-actions"><button class="btn btn-primary primary" data-action="close-modal">Terminé</button></div>');
+}
+document.addEventListener("change", (e) => { const k = e.target.dataset && e.target.dataset.topt; if (k) setTaskOpt(k, e.target.checked); });
+Object.assign(ACTIONS, {
+  "task-display": () => openTaskDisplay(),
+  "set-task-period": el => setTaskOpt("period", el.dataset.v),
+  "set-topt-width": el => { setTaskOpt("width", el.dataset.v); el.parentNode.querySelectorAll(".segment").forEach(s => s.classList.toggle("selected", s === el)); },
+  "set-topt-order": el => { setTaskOpt("order", el.dataset.v); el.parentNode.querySelectorAll(".segment").forEach(s => s.classList.toggle("selected", s === el)); }
+});
+
+/* ============ 0.4.0 — PROJETS : changer de taille replace les dossiers sans chevauchement ============ */
+/* écarte les dossiers qui se touchent : chacun glisse au plus près, vers la droite ou vers le bas */
+function resolveOverlaps(list, pos, W){
+  const placed = [], stepX = PC_W + PC_GAP, stepY = PC_H + PC_GAP + 14;
+  list.slice().sort((a, b) => pos[a.id].y - pos[b.id].y || pos[a.id].x - pos[b.id].x).forEach(p => {
+    const q = { x: Math.max(0, Math.min(Math.max(0, W - PC_W), pos[p.id].x)), y: Math.max(0, pos[p.id].y) };
+    for (let guard = 0; guard < 400; guard++) {
+      const hit = placed.find(o => Math.abs(o.x - q.x) < stepX - 1 && Math.abs(o.y - q.y) < stepY - 1);
+      if (!hit) break;
+      const rx = hit.x + stepX, ry = hit.y + stepY;
+      if (rx <= W - PC_W && rx - q.x <= ry - q.y) q.x = rx; else q.y = ry;
+    }
+    placed.push(q); pos[p.id] = q;
+  });
+  return pos;
+}
+ACTIONS["set-proj-size"] = el => {
+  const v = el.dataset.v; if (!PC_SIZES[v] || v === projSize()) return;
+  const all = projects().filter(x => x.statut !== "archive"), cv = document.getElementById("proj-canvas");
+  if (!cv) { UI.projSize = v; saveUI(); render(); return; }
+  applyProjSize();
+  const W = canvasWidth(), free = layoutProjects(all, W), oW = PC_W + PC_GAP, oH = PC_H + PC_GAP + 14;
+  const before = {}; cv.querySelectorAll(".pc").forEach(e => { before[e.dataset.id] = [e.style.left, e.style.top, e.style.width, e.style.height]; });
+  UI.projSize = v; saveUI(); applyProjSize();
+  const pos = {}; all.forEach(p => { pos[p.id] = { x: Math.round(free[p.id].x * (PC_W + PC_GAP) / oW), y: Math.round(free[p.id].y * (PC_H + PC_GAP + 14) / oH) }; });
+  resolveOverlaps(all, pos, W);
+  all.forEach(p => { if (p.x !== pos[p.id].x || p.y !== pos[p.id].y) { p.x = pos[p.id].x; p.y = pos[p.id].y; upsert("projects", p); } });
+  commit("projects"); render();
+  /* les dossiers glissent de leur ancienne place (et taille) vers la nouvelle */
+  const cv2 = document.getElementById("proj-canvas"); if (!cv2) return;
+  const els = Array.from(cv2.querySelectorAll(".pc")), after = els.map(e => [e.style.left, e.style.top, e.style.width, e.style.height]);
+  els.forEach(e => { const b = before[e.dataset.id]; if (!b) return; e.style.transition = "none"; e.style.left = b[0]; e.style.top = b[1]; e.style.width = b[2]; e.style.height = b[3]; });
+  void cv2.offsetWidth;
+  cv2.classList.add("flow");
+  els.forEach((e, i) => { e.style.transition = ""; e.style.left = after[i][0]; e.style.top = after[i][1]; e.style.width = after[i][2]; e.style.height = after[i][3]; });
+  clearTimeout(projFlowTimer); projFlowTimer = setTimeout(() => cv2.classList.remove("flow"), 1000);
+};
+
+/* ============ 0.4.0 — RÉSEAUX : PÉRIODE DES PUBLICATIONS À VENIR ============ */
+const SOCIAL_PERIODS = [["all", "Tout ce qui vient"], ["semaine", "Semaine à venir"], ["mois", "Mois à venir"], ["annee", "Année à venir"], ["perso", "Personnalisé"]];
+function socialPeriod(){
+  const t = todayStr(), k = SOCIAL_PERIODS.some(p => p[0] === UI.socialPeriod) ? UI.socialPeriod : "all";
+  if (k === "semaine") return { k: k, from: t, to: addDays(t, 7) };
+  if (k === "mois") return { k: k, from: t, to: addMonths(t, 1) };
+  if (k === "annee") return { k: k, from: t, to: addMonths(t, 12) };
+  if (k === "perso") { let a = UI.socialFrom || t, b = UI.socialTo || addMonths(t, 1); if (a > b) { const x = a; a = b; b = x; } return { k: k, from: a, to: b }; }
+  return { k: k, from: t, to: "9999-12-31" };
+}
+function socialPeriodHtml(){
+  const sp = socialPeriod();
+  return selectHtml('class="sel" data-social-period aria-label="Période affichée"', SOCIAL_PERIODS, sp.k) +
+    (sp.k === "perso" ? '<span class="soc-range">du <input type="date" class="inp" data-social-date="socialFrom" value="' + esc(sp.from) + '" aria-label="Du"> au <input type="date" class="inp" data-social-date="socialTo" value="' + esc(sp.to) + '" aria-label="Au"></span>' : "");
+}
+document.addEventListener("change", (e) => {
+  const t = e.target; if (!t.dataset) return;
+  if ("socialPeriod" in t.dataset) { UI.socialPeriod = t.value; saveUI(); render(); }
+  else if (t.dataset.socialDate) { if (!t.value) return; UI[t.dataset.socialDate] = t.value; saveUI(); render(); }
+});
 
 /* ============ INITIALISATION ============ */
 loadDB();
