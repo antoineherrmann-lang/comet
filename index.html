@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.1.3
+  COMET — v0.2.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -872,6 +872,127 @@
   }
   .board{-webkit-user-select:none;user-select:none}
   .board textarea{-webkit-user-select:text;user-select:text}
+
+  /* ============ 0.2.0 — TÂCHES SANS IMPORTANCE ============ */
+  .imp-1,.imp-2,.imp-3,.imp-4{--ic:var(--acc)}
+
+  /* ============ 0.2.0 — CRÉATION RAPIDE : RACCOURCIS ============ */
+  .qa-opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 2px 0}
+  .qa-opt{position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:0.5px solid var(--border);background:var(--card);color:var(--ink-soft);font-size:12.5px;font-weight:500;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .qa-opt svg{width:13px;height:13px;flex:none}
+  .qa-opt:hover{border-color:var(--muted);color:var(--ink)}
+  .qa-opt.set{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--ink)}
+  .qa-opt select{field-sizing:content;width:auto;min-width:0;height:auto;appearance:none;-webkit-appearance:none;border:none;background:none;color:inherit;font:inherit;padding:0;margin:0;max-width:170px;text-overflow:ellipsis;cursor:pointer;outline:none}
+  .qa-opt input[type="date"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0;margin:0}
+  .qa-x{display:none;position:relative;z-index:1;border:none;background:none;color:inherit;font-size:15px;line-height:1;padding:0 0 1px 2px;cursor:pointer;opacity:.6}
+  .qa-x:hover{opacity:1}
+  .qa-opt.set .qa-x{display:inline-block}
+  .qa-more{border:none;background:none;color:var(--acc);font:inherit;font-size:12.5px;font-weight:600;padding:0 6px;height:30px;cursor:pointer}
+  .qa-more:hover{text-decoration:underline}
+
+  /* ============ 0.2.0 — PROJETS ============ */
+  /* la couleur d'une catégorie (ou d'un tag) apparaît dès le survol */
+  .chip[style*="--c"]:not(.on):not(.off):hover{background:color-mix(in srgb,var(--c) 20%,var(--card));border-color:var(--c);color:var(--ink)}
+  .proj-canvas{transition:height .55s cubic-bezier(.22,1,.36,1)}
+  .pc.out{opacity:0;transform:scale(.84);pointer-events:none}
+  .proj-canvas.sorted .pc{cursor:pointer}
+  .proj-none{position:absolute;left:0;top:18px;font-size:13.5px;color:var(--muted)}
+  @media (prefers-reduced-motion:no-preference){
+    .proj-canvas.flow .pc{transition:left .78s cubic-bezier(.3,1.22,.38,1),top .78s cubic-bezier(.3,1.22,.38,1),opacity .34s ease,transform .5s cubic-bezier(.34,1.3,.64,1),box-shadow .22s ease}
+  }
+
+  /* ============ 0.2.0 — TABLEAU BLANC : DESSIN LIBRE ET GOMME ============ */
+  .wb-svg path.vis{stroke-linejoin:round}
+  .wb-svg path.hit,.wb-svg path.halo{fill:none;stroke-linejoin:round}
+  .board.erasing{cursor:cell}
+  .board.erasing .hit{cursor:cell}
+  .board.drawing .hit{cursor:crosshair}
+
+  /* ============ 0.2.0 — FACTURES : STATUT ET HISTORIQUE ============ */
+  .st.stb{appearance:none;-webkit-appearance:none;border:none;font-family:inherit;display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;background:color-mix(in srgb, var(--c,var(--muted)) 16%, transparent);color:color-mix(in srgb, var(--c,var(--muted)) 75%, var(--ink));cursor:pointer;transition:background .15s ease,transform .15s ease}
+  .tbl td .st.stb{margin:6px 10px}
+  button.st.stb:hover{background:color-mix(in srgb, var(--c,var(--muted)) 28%, transparent)}
+  .st-now{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .st-now .st.stb{font-size:13.5px;padding:6px 14px;cursor:default}
+  .st-hist{display:flex;flex-direction:column}
+  .st-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+  .st-row:last-child{border-bottom:none}
+  .st-row .pdot{flex:none}
+  .st-lab{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}
+  .st-lab span{font-size:11.5px;color:var(--muted)}
+  .st-row input[type="date"]{width:auto;flex:none;padding:6px 8px;font-size:13px}
+
+  /* ============ 0.2.0 — BLOCS RÉORGANISABLES ============ */
+  /* lignes de 4 px : chaque bloc occupe le nombre de lignes correspondant à sa hauteur (calculé par wgRows), ce qui évite les trous sous les blocs courts */
+  .wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:4px;grid-auto-flow:row dense;gap:0 24px;align-items:start}
+  .wg{grid-column:span var(--span,12);grid-row:span var(--rows,60);min-width:0;position:relative;container-type:inline-size}
+  .wg > .section-title:first-child,.wg > .settings-section-title:first-child{margin-top:0}
+  .wg > .card{margin-top:0}
+  .wg .cal-headline{margin:0}
+  @container (max-width:520px){ .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important} }
+  @container (max-width:300px){ .stat-big .metric-value{font-size:40px} .hb{grid-template-columns:minmax(0,42%) minmax(0,1fr) 30px} }
+  .settings-w .card{margin-bottom:12px}
+  .settings-w .settings-section-title{margin:0 4px 9px}
+  @media (max-width:1100px){ .wg{grid-column:span 12} .wg[data-span="3"],.wg[data-span="4"],.wg[data-span="6"]{grid-column:span 6} }
+  @media (max-width:760px){ .wg,.wg[data-span]{grid-column:span 12} }
+  .wg-btn.on{background:var(--acc);color:var(--on-acc)}
+  body.wg-editing .wg{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:18px;outline:1.5px dashed color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:7px}
+  body.wg-editing .wg > *:not(.wg-ctl){pointer-events:none}
+  .wg.dragging{z-index:40;cursor:grabbing;outline-style:solid !important;filter:drop-shadow(0 18px 30px rgba(40,20,10,0.22));opacity:.97}
+  .wg-ctl{position:absolute;top:-13px;right:4px;z-index:6;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:0.5px solid var(--border);box-shadow:0 4px 14px rgba(40,20,10,0.16)}
+  .wg-ctl button{width:28px;height:28px;border-radius:50%;border:none;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .wg-ctl button:hover{background:var(--paper-alt)}
+  .wg-ctl .grip{cursor:grab;touch-action:none;color:var(--muted)}
+  .wg-ctl .grip svg{width:15px;height:15px}
+  .wg-sz{font-size:11.5px;font-weight:600;color:var(--ink-soft);padding:0 4px;min-width:44px;text-align:center;white-space:nowrap}
+  #wg-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(var(--card-rgb),.86);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:0.5px solid var(--border);box-shadow:0 10px 30px rgba(40,20,10,0.2);font-size:13px;color:var(--ink-soft);max-width:calc(100vw - 24px)}
+  #wg-bar button{height:34px;padding:0 14px;border-radius:999px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  #wg-bar button.ok{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+  @media (max-width:760px){ #wg-bar{bottom:calc(96px + env(safe-area-inset-bottom,0px));padding-left:8px} #wg-bar span{display:none} .wg-ctl .sz,.wg-sz{display:none} }
+  @media (max-width:1100px){ .wg-ctl .sz,.wg-sz{display:none} }
+  body.wg-editing #fab{display:none !important}
+  @media (prefers-reduced-motion:no-preference){
+    body.wg-editing .wg:not(.dragging){animation:wgJiggle 1.1s ease-in-out infinite alternate}
+    body.wg-editing .wg:nth-child(even):not(.dragging){animation-delay:-.55s}
+    @keyframes wgJiggle{from{rotate:-0.22deg}to{rotate:0.22deg}}
+    #wg-bar{animation:popIn .4s cubic-bezier(.34,1.3,.64,1) both}
+    #view.view-enter .wg{animation:popIn .42s cubic-bezier(.34,1.3,.64,1) both}
+    #view.view-enter .wg:nth-child(2){animation-delay:.04s}#view.view-enter .wg:nth-child(3){animation-delay:.08s}#view.view-enter .wg:nth-child(4){animation-delay:.12s}#view.view-enter .wg:nth-child(n+5){animation-delay:.16s}
+  }
+
+  /* ============ 0.2.0 — STATISTIQUES ============ */
+  .stat-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
+  .stat-line b{font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1;color:var(--ink)}
+  .stat-line.small b{font-size:20px;line-height:1.15}
+  .stat-line span{font-size:12.5px;color:var(--muted);flex:1;min-width:150px}
+  .vb{display:flex;align-items:flex-end;gap:8px;height:132px}
+  .vb-c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .vb-v{font-size:11.5px;font-weight:700;color:var(--ink);height:14px;line-height:14px}
+  .vb-t{flex:1;width:100%;max-width:38px;display:flex;align-items:flex-end;border-bottom:1px solid var(--border)}
+  .vb-t i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--acc) 38%,var(--paper-alt));transition:height .6s cubic-bezier(.25,.46,.45,.94)}
+  .vb-c.best .vb-t i{background:var(--acc)}
+  .vb-c:hover .vb-t i{background:color-mix(in srgb,var(--acc) 70%,var(--paper-alt))}
+  .vb-c.best:hover .vb-t i{background:var(--acc)}
+  .vb-l{font-size:11px;color:var(--muted);white-space:nowrap}
+
+  /* ============ 0.2.0 — iPad, DOIGT ET APPLE PENCIL ============ */
+  @media (pointer:coarse){
+    .wb-tool{height:38px;padding:0 14px}
+    #wb-colors .swatch{width:28px !important;height:28px !important}
+    .wb-bar{height:30px}
+    .wb-bar button{padding:6px 8px}
+    .wb-size{width:28px;height:28px}
+    .chip{min-height:34px}
+    .legend .chip{min-height:32px}
+    .qa-opt,.qa-more{height:36px}
+    .icon-btn{min-width:38px;min-height:38px}
+    .tbl td .st.stb{padding:7px 14px}
+    .wg-ctl button{width:36px;height:36px}
+    .task .chk,.ag-row .chk{position:relative}
+    .task .chk::after,.ag-row .chk::after{content:"";position:absolute;inset:-9px}
+  }
+  .pc,.wb-bar,.wb-tool,.wg-ctl,.handle{-webkit-touch-callout:none}
+  .board{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style>
 <script>
 (function(){
@@ -905,9 +1026,8 @@
     <button class="nav-item" data-view="projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span class="nav-label">Projets</span><span class="nav-count" id="nc-projets"></span></button>
     <button class="nav-item" data-view="factures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14.500 3v4.500H19"/><path d="M9 12h7M9 15.500h7M9 8.500h2.500"/></svg><span class="nav-label">Factures</span></button>
     <button class="nav-item" data-view="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9.500a3.500 3.500 0 0 1 0 5"/><path d="M7.500 14l1 5h2.500l-1-4.500"/></svg><span class="nav-label">Réseaux</span><span class="nav-count" id="nc-social"></span></button>
-    <button class="nav-item only-desktop" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="nav-label">Statistiques</span></button>
     <div class="nav-spacer"></div>
-    <button class="nav-item" id="lock-now" data-action="lock-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><span class="nav-label">Verrouiller</span></button>
+    <button class="nav-item only-desktop" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="nav-label">Statistiques</span></button>
     <button class="nav-item" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span></button>
     <div class="nav-foot"><span id="nav-sync"></span><span id="nav-version"></span></div>
   </nav>
@@ -923,7 +1043,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.1.3";
+const APP_VERSION = "0.2.0";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -937,6 +1057,7 @@ const CHANGELOG = [
   { version: "0.1.1", date: "2026-12-17", notes: "Après une mise à jour, une fenêtre résume les nouveautés. Boutons flottants repensés : plus discrets, ils flottent en douceur puis se posent à leur place quand on arrive en bas de la page ou de la fenêtre. Sur téléphone, le gros bouton rond est remplacé par un petit bouton libellé.", points: [["Quoi de neuf.","Après chaque mise à jour, cette fenêtre résume les nouveautés."],["Boutons flottants.","Plus discrets : ils flottent en douceur, puis se posent à leur place quand tu arrives en bas."],["Sur téléphone.","Le gros bouton rond laisse place à un petit bouton libellé (Tâche, Événement, Publication, Ligne)."]] },
   { version: "0.1.2", date: "2026-12-17", notes: "Boutons de validation : le fond blanc qui les entourait disparaît. Seuls les boutons flottent, près du bord bas de la fenêtre, et se posent à leur place en fin de formulaire. Les fenêtres utilisent toute la hauteur de l'écran, donc flottent moins souvent.", points: [["Boutons de validation.","Plus de bandeau blanc : seuls les boutons flottent, puis se posent à leur place en bas du formulaire."],["Fenêtres.","Elles utilisent toute la hauteur de l'écran : moins de défilement."]] },
   { version: "0.1.3", date: "2026-12-17", notes: "Tableau blanc des projets : outils Trait et Flèche. On clique puis on glisse sur le fond pour tracer ; un trait presque horizontal ou vertical s'aligne tout seul. Un clic sur un trait le sélectionne : on le déplace, on tire ses extrémités, on change sa couleur ou on le supprime. Nouvelle couleur « encre ». Menu de gauche : les icônes ne tournent et ne grossissent plus au survol.", points: [["Tableau blanc.","Nouveaux outils Trait et Flèche : clique, glisse, c'est tracé. Un trait presque droit s'aligne tout seul."],["Modifier un trait.","Clique dessus pour le déplacer, tirer ses extrémités, changer sa couleur ou le supprimer."],["Menu de gauche.","Icônes plus calmes : elles ne bougent plus au survol."]] },
+  { version: "0.2.0", date: "2026-12-17", notes: "Blocs réorganisables sur Aujourd'hui, Calendrier, Réseaux, Statistiques et Réglages (bouton « Organiser » : glisser pour déplacer, − et + pour la largeur). Tâches : l'importance disparaît, remplacée par une date de rappel qui déclenche le rappel et la notification ; la création rapide propose Projet, Échéance, Rappel et « Plus de détails ». Tableau blanc : crayon à main levée, gomme, et l'Apple Pencil dessine directement. Projets : en choisissant une catégorie, les dossiers viennent se ranger en haut de l'écran, puis reprennent leur place libre sur « Toutes » ; la couleur d'une catégorie apparaît dès le survol. Factures : un clic sur le statut ouvre son détail et l'historique daté de chaque changement, dates modifiables. Statistiques : rythme de publication, jour de publication, jours les plus productifs, projet le plus long. Réglages réparés sur grand écran. Menu : bouton Verrouiller retiré, Statistiques placé en bas. Fenêtre « Nouvel événement » : libellés adaptés.", points: [["Blocs à ta main.","Bouton « Organiser » en haut des pages : glisse les blocs, change leur largeur avec − et +."],["Tâches.","Plus d'importance : une date de rappel à la place, qui te prévient le jour dit. La création rapide propose Projet, Échéance et Rappel."],["Tableau blanc.","Crayon à main levée et gomme. Avec un Apple Pencil, dessine directement."],["Projets.","Choisis une catégorie : ses dossiers viennent se ranger devant toi."],["Factures.","Clique un statut pour voir son historique daté et corriger une date."],["Statistiques.","Rythme et jour de publication, jours les plus productifs, projet le plus long."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -1618,9 +1739,9 @@ function dueStamp(t){   // moment exact de l'échéance (fin de journée si pas 
   if (t.heure) { const p = t.heure.split(":"); d.setHours(+p[0], +p[1], 0, 0); } else d.setHours(23, 59, 0, 0);
   return d.getTime();
 }
-/* score du « tri intelligent » : retard et proximité de l'échéance d'abord, puis importance, puis ce qui est déjà commencé */
+/* score du « tri intelligent » : retard et proximité de l'échéance d'abord, puis ce qui est déjà commencé */
 function smartScore(t){
-  let s = (t.importance || 2) * 10;
+  let s = 20;
   if (t.echeance) {
     const n = diffDays(t.echeance, todayStr());
     if (n < 0) s += 45 + Math.min(20, -n);
@@ -1756,7 +1877,6 @@ function quickAdd(raw, preset){
   t.titre = cap(p.titre);
   if (p.echeance) t.echeance = p.echeance;
   if (p.heure) t.heure = p.heure;
-  if (p.importance) t.importance = p.importance;
   if (p.projetId) t.projetId = p.projetId;
   if (p.recurrence) t.recurrence = p.recurrence;
   const tagIds = p.tagNames.map(n => ensureTag(n)).filter(Boolean).map(g => g.id);
@@ -1767,7 +1887,7 @@ function quickAdd(raw, preset){
 }
 
 /* ============ RAPPELS INTELLIGENTS ============
-   Aucun réglage à faire tâche par tâche : l'app déduit quoi signaler de l'échéance, de l'importance et de l'activité. */
+   Aucun réglage à faire tâche par tâche : l'app déduit quoi signaler de l'échéance, de la date de rappel et de l'activité. */
 const LEAD_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7 };   // combien de jours avant l'échéance on commence à prévenir, selon l'importance
 function getDismissed(){
   const d = loadJSON(K.dismissed, {}), today = todayStr();
@@ -1792,28 +1912,24 @@ function computeInsights(){
 
   watch.filter(isLate).forEach(t => {
     const n = -diffDays(t.echeance, today);
-    push({ key: "late:" + t.id, lv: "alert", icon: "alert", rank: 80 + t.importance * 3 + Math.min(8, n), title: t.titre, text: "En retard de " + plural(n, "jour") + " · importance " + IMPORTANCE[t.importance].toLowerCase() + ".", taskId: t.id, snooze: true });
+    push({ key: "late:" + t.id, lv: "alert", icon: "alert", rank: 84 + Math.min(8, n), title: t.titre, text: "En retard de " + plural(n, "jour") + ".", taskId: t.id, snooze: true });
   });
   watch.filter(t => t.echeance === today).forEach(t => {
     if (t.heure) {
       const mins = Math.round((dueStamp(t) - now) / 60000);
-      if (mins <= -1) push({ key: "past:" + t.id, lv: "alert", icon: "clock", rank: 79 + t.importance, title: t.titre, text: "Prévue à " + t.heure.replace(":", " h ") + " : l'heure est passée.", taskId: t.id, snooze: true });
-      else if (mins <= 120) push({ key: "soon:" + t.id, lv: "warn", icon: "clock", rank: 78 + t.importance, title: t.titre, text: mins <= 0 ? "C'est maintenant (" + t.heure.replace(":", " h ") + ")." : "Dans " + (mins >= 60 ? Math.floor(mins / 60) + " h " + pad2(mins % 60) : mins + " min") + " (" + t.heure.replace(":", " h ") + ").", taskId: t.id });
-    } else if (t.importance >= 3) {
-      push({ key: "today:" + t.id, lv: "warn", icon: "flame", rank: 70 + t.importance, title: t.titre, text: "À boucler aujourd'hui · importance " + IMPORTANCE[t.importance].toLowerCase() + ".", taskId: t.id, snooze: true });
+      if (mins <= -1) push({ key: "past:" + t.id, lv: "alert", icon: "clock", rank: 82, title: t.titre, text: "Prévue à " + t.heure.replace(":", " h ") + " : l'heure est passée.", taskId: t.id, snooze: true });
+      else if (mins <= 120) push({ key: "soon:" + t.id, lv: "warn", icon: "clock", rank: 81, title: t.titre, text: mins <= 0 ? "C'est maintenant (" + t.heure.replace(":", " h ") + ")." : "Dans " + (mins >= 60 ? Math.floor(mins / 60) + " h " + pad2(mins % 60) : mins + " min") + " (" + t.heure.replace(":", " h ") + ").", taskId: t.id });
     }
   });
   watch.filter(t => t.echeance > today).forEach(t => {
-    const n = diffDays(t.echeance, today), lead = LEAD_DAYS[t.importance] || 0;
+    const n = diffDays(t.echeance, today), lead = 1;   // on prévient la veille
     if (n > lead) return;
     const left = (t.sous || []).filter(s => !s.fait).length;
-    push({ key: "lead:" + t.id, lv: t.importance >= 4 ? "warn" : "info", icon: "cal", rank: 50 + t.importance * 4 - n, title: t.titre,
+    push({ key: "lead:" + t.id, lv: "info", icon: "cal", rank: 58 - n, title: t.titre,
       text: "Échéance " + (n === 1 ? "demain" : "dans " + n + " jours") + (t.statut === "todo" ? " · pas encore commencée" : "") + (left ? " · " + plural(left, "sous-tâche") + " restante" + (left > 1 ? "s" : "") : "") + ".", taskId: t.id });
   });
   open.filter(t => t.statut === "doing" && now - (t.updatedAt || t.createdAt || now) > S.staleDays * 86400000 && !isLate(t)).forEach(t =>
     push({ key: "stale:" + t.id, lv: "info", icon: "clock", rank: 40, title: t.titre, text: "« En cours » sans mouvement depuis " + Math.floor((now - (t.updatedAt || t.createdAt)) / 86400000) + " jours. Toujours d'actualité ?", taskId: t.id }));
-  const undated = open.filter(t => !t.echeance && t.importance >= 3);
-  if (undated.length) push({ key: "undated:" + undated.length, lv: "info", icon: "cal", rank: 36, title: plural(undated.length, "tâche importante", "tâches importantes") + " sans date", text: "« " + undated[0].titre + " »" + (undated.length > 1 ? " et " + (undated.length - 1) + " autre" + (undated.length > 2 ? "s" : "") : "") + (undated.length > 1 ? " : donne-leur" : " : donne-lui") + " une échéance pour être prévenu à temps.", taskId: undated.length === 1 ? undated[0].id : null, go: undated.length > 1 ? "undated" : null });
   for (let i = 0; i < 7; i++) {
     const d = addDays(today, i), n = open.filter(t => t.echeance === d).length;
     if (n > S.maxPerDay) { push({ key: "load:" + d, lv: "warn", icon: "flame", rank: 45 - i, title: cap(relDate(d)) + " : journée chargée", text: n + " tâches prévues (au-delà de ton seuil de " + S.maxPerDay + "). Répartis-en quelques-unes depuis le calendrier.", goDate: d }); break; }
@@ -2237,8 +2353,10 @@ function softRender(){
 document.addEventListener("focusout", () => { if (pendingRender) setTimeout(() => { if (pendingRender) softRender(); }, 50); });
 
 /* ============ BRIQUES D'AFFICHAGE ============ */
+const DUE_B = { late: { l: "En retard", c: "var(--brick)" }, week: { l: "Cette semaine", c: "var(--orange)" }, later: { l: "Plus tard", c: "var(--blue)" }, none: { l: "Sans date", c: "#8E8E93" } };
+function dueBuckets(open){ const t = todayStr(), w = addDays(t, 7); return [["late", open.filter(isLate).length], ["week", open.filter(x => x.echeance >= t && x.echeance <= w).length], ["later", open.filter(x => x.echeance > w).length], ["none", open.filter(x => !x.echeance).length]]; }
 const IMP_COLOR = { 1: "#8E8E93", 2: "var(--blue)", 3: "var(--orange)", 4: "var(--brick)" };
-function taskColor(t){ const p = projectById(t.projetId); return p ? p.couleur : IMP_COLOR[t.importance] || IMP_COLOR[2]; }
+function taskColor(t){ const p = projectById(t.projetId); return p ? p.couleur : "var(--acc)"; }
 function dueMeta(t){
   if (!t.echeance) return "";
   const late = isLate(t), today = t.echeance === todayStr() && isOpen(t);
@@ -2251,14 +2369,14 @@ function taskMeta(t, opts){
   if (p && !opts.noProject) parts.push('<span class="m"><i class="pdot" style="--c:' + esc(p.couleur) + '"></i>' + esc(p.nom) + '</span>');
   if (sous.length) parts.push('<span class="m">' + ICON.subs + sous.filter(s => s.fait).length + "/" + sous.length + '</span>');
   if (t.recurrence) parts.push('<span class="m" title="' + esc(RECURRENCES[t.recurrence]) + '">' + ICON.repeat + '</span>');
-  if (t.rappel === "custom" && t.rappelAt) parts.push('<span class="m" title="Rappel programmé">' + ICON.bell + '</span>');
+  if (t.rappel === "custom" && t.rappelAt) parts.push('<span class="m" title="Rappel programmé le ' + esc(fmtDate(t.rappelAt.slice(0, 10), true)) + " à " + esc(t.rappelAt.slice(11, 16).replace(":", " h ")) + '">' + ICON.bell + esc(fmtDate(t.rappelAt.slice(0, 10))) + '</span>');
   if (!opts.noTags) (t.tags || []).map(tagById).filter(Boolean).forEach(g => parts.push('<span class="tag" style="--c:' + esc(g.couleur) + '">' + esc(g.nom) + '</span>'));
   return parts.filter(Boolean).join("");
 }
 function taskRow(t, opts){
   const done = t.statut === "done", meta = taskMeta(t, opts);
   return '<div class="task' + (done ? " is-done" : "") + '" data-action="open-task" data-id="' + t.id + '" draggable="true" data-drag="task">' +
-    '<button class="chk imp-' + t.importance + '" data-action="toggle-done" data-id="' + t.id + '" aria-label="' + (done ? "Rouvrir" : "Terminer") + '" title="Importance ' + IMPORTANCE[t.importance].toLowerCase() + '">' + (done ? ICON.check : "") + '</button>' +
+    '<button class="chk imp-' + t.importance + '" data-action="toggle-done" data-id="' + t.id + '" aria-label="' + (done ? "Rouvrir" : "Terminer") + '" >' + (done ? ICON.check : "") + '</button>' +
     '<div class="task-body"><div class="task-title">' + esc(t.titre) + '</div>' + (meta ? '<div class="task-meta">' + meta + '</div>' : '') + '</div>' +
     (t.statut === "doing" ? '<span class="pill doing">En cours</span>' : '') +
   '</div>';
@@ -2277,28 +2395,51 @@ function sortTasks(list, mode){
   const due = t => (t.echeance || "9999-99-99") + (t.heure || "99:99");
   const by = {
     smart: (a, b) => smartScore(b) - smartScore(a) || due(a).localeCompare(due(b)),
-    due: (a, b) => due(a).localeCompare(due(b)) || b.importance - a.importance,
-    imp: (a, b) => b.importance - a.importance || due(a).localeCompare(due(b)),
+    due: (a, b) => due(a).localeCompare(due(b)),
+    imp: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
     created: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
     alpha: (a, b) => a.titre.localeCompare(b.titre, "fr"),
     done: (a, b) => (b.doneAt || 0) - (a.doneAt || 0)
   };
   return list.slice().sort(by[mode] || by.smart);
 }
+/* création rapide : le champ, puis trois raccourcis de la fiche complète (projet, échéance, rappel) */
+const QA_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+const QA_HINT = '<span>Tu peux aussi l\'écrire : <span class="kbd">demain 14h</span> <span class="kbd">#tag</span> <span class="kbd">@projet</span></span>';
 function quickAddHtml(id, placeholder, dataAttrs){
+  const m = /data-project="([^"]+)"/.exec(dataAttrs || ""), fixed = m ? m[1] : (currentView === "taches" && UI.fProject && UI.fProject !== "none" ? UI.fProject : "");
+  const projOpts = [["", "Projet"]].concat(projects().filter(p => p.statut !== "archive").map(p => [p.id, p.nom]));
+  const dateOpt = (key, label, icon) => '<span class="qa-opt" data-qa-wrap="' + key + '">' + icon + '<span class="qa-l" data-label="' + label + '">' + label + '</span><input type="date" data-qa="' + key + '" aria-label="' + label + '"><button type="button" class="qa-x" data-action="qa-clear" aria-label="Retirer">×</button></span>';
   return '<div class="quick-add">' + '<input type="text" id="' + id + '" data-quick ' + (dataAttrs || "") + ' placeholder="' + esc(placeholder) + '" autocomplete="off" enterkeyhint="done">' +
     '<button class="btn btn-primary btn-sm primary" data-action="quick-submit" data-input="' + id + '">Ajouter</button></div>' +
-    '<div class="quick-hint" id="' + id + '-hint"><span>Astuce : <span class="kbd">demain 14h</span> <span class="kbd">#tag</span> <span class="kbd">@projet</span> <span class="kbd">!</span> haute <span class="kbd">!!</span> critique</span></div>';
+    '<div class="qa-opts" id="' + id + '-opts">' +
+      (projOpts.length > 1 ? '<span class="qa-opt' + (fixed ? " set" : "") + '" data-qa-wrap="projet">' + QA_FOLDER + selectHtml('data-qa="projet" aria-label="Associer à un projet"', projOpts, fixed) + '</span>' : "") +
+      dateOpt("echeance", "Échéance", ICON.cal) + dateOpt("rappel", "Rappel", ICON.bell) +
+      '<button type="button" class="qa-more" data-action="quick-details" data-input="' + id + '">Plus de détails…</button></div>' +
+    '<div class="quick-hint" id="' + id + '-hint">' + QA_HINT + '</div>';
+}
+function quickOpts(inputId){
+  const box = document.getElementById(inputId + "-opts"), out = {};
+  if (!box) return out;
+  const v = k => { const el = box.querySelector('[data-qa="' + k + '"]'); return el ? el.value : ""; };
+  if (v("projet")) out.projetId = v("projet");
+  if (v("echeance")) out.echeance = v("echeance");
+  if (v("rappel")) { out.rappel = "custom"; out.rappelAt = v("rappel") + "T09:00"; }
+  return out;
+}
+function refreshQaOpt(el){
+  const wrap = el.closest(".qa-opt"); if (!wrap) return;
+  wrap.classList.toggle("set", !!el.value);
+  const l = wrap.querySelector(".qa-l"); if (l) l.textContent = el.value ? cap(relDate(el.value)) : l.dataset.label;
 }
 function updateQuickHint(input){
   const hint = document.getElementById(input.id + "-hint");
   if (!hint) return;
   const raw = input.value;
-  if (!raw.trim()) { hint.innerHTML = '<span>Astuce : <span class="kbd">demain 14h</span> <span class="kbd">#tag</span> <span class="kbd">@projet</span> <span class="kbd">!</span> haute <span class="kbd">!!</span> critique</span>'; return; }
+  if (!raw.trim()) { hint.innerHTML = QA_HINT; return; }
   const p = parseQuick(raw), chips = [];
   if (p.echeance) chips.push('<span class="tag" style="--c:var(--brass)">' + ICON.cal.replace("<svg", '<svg width="11" height="11"') + esc(relDate(p.echeance)) + (p.heure ? " · " + p.heure.replace(":", " h ") : "") + '</span>');
   if (p.recurrence) chips.push('<span class="tag">' + esc(RECURRENCES[p.recurrence]) + '</span>');
-  if (p.importance) chips.push('<span class="tag" style="--c:' + IMP_COLOR[p.importance] + '">Importance ' + IMPORTANCE[p.importance].toLowerCase() + '</span>');
   const proj = projectById(p.projetId);
   if (proj) chips.push('<span class="tag" style="--c:' + esc(proj.couleur) + '">' + esc(proj.nom) + '</span>');
   p.tagNames.forEach(n => chips.push('<span class="tag">#' + esc(n) + '</span>'));
@@ -2318,48 +2459,50 @@ function renderToday(){
     '<button class="btn btn-primary primary hide-mobile" data-action="new-task">' + ICON.plus + 'Nouvelle tâche</button></div></div>';
 
   if (!all.length && !projects().length) {
-    return html + quickAddHtml("qa-today", "Ajouter une tâche… ex. « Appeler Paul demain 14h #client ! »") +
+    return html + quickAddHtml("qa-today", "Ajouter une tâche… ex. « Appeler Paul demain 14h #client »") +
       '<div style="margin-top:1.4rem">' + emptyState("Tout est prêt", "Ajoute ta première tâche ci-dessus, ou charge quelques données d'exemple pour découvrir les vues (tu pourras les retirer d'un clic dans Réglages).",
       '<button class="btn" data-action="load-sample">Charger des données d\'exemple</button>') + '</div>';
   }
   const metric = (label, value, cls, filter) => '<div class="card metric" data-action="go-filter" data-v="' + filter + '"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + value + '</div></div>';
-  html += '<div class="metrics-grid">' + metric("En retard", late.length, late.length ? "neg" : "", "late") + metric("Aujourd'hui", due.length, "", "today") +
+  const wMetrics = '<div class="metrics-grid" style="margin:0">' + metric("En retard", late.length, late.length ? "neg" : "", "late") + metric("Aujourd'hui", due.length, "", "today") +
     metric("7 prochains jours", week.length, "", "week") + metric("Terminées (7 j)", done7.length, done7.length ? "pos" : "", "done") + '</div>';
 
   /* colonne principale */
-  let left = quickAddHtml("qa-today", "Ajouter une tâche… ex. « Appeler Paul demain 14h #client ! »");
+  let left = quickAddHtml("qa-today", "Ajouter une tâche… ex. « Appeler Paul demain 14h #client »");
   const focus = sortTasks(late.concat(due), "smart");
   left += '<div class="section-title">À traiter <span class="count">' + focus.length + '</span></div>' +
     (focus.length ? taskListHtml(focus) : '<div class="desc" style="padding:4px 8px">Rien en retard, rien pour aujourd\'hui. 👌</div>');
+  let wWeek = "", wLoose = "";
   if (week.length) {
-    left += '<div class="section-title">7 prochains jours <span class="count">' + week.length + '</span></div>';
+    wWeek += '<div class="section-title">7 prochains jours <span class="count">' + week.length + '</span></div>';
     const days = Array.from(new Set(week.map(t => t.echeance))).sort();
-    left += days.map(d => '<div class="group-head">' + esc(cap(relDate(d))) + (diffDays(d, today) < 7 && diffDays(d, today) > 1 ? " " + parseYmd(d).getDate() : "") + '</div>' + taskListHtml(sortTasks(week.filter(t => t.echeance === d), "due"), { noDue: !week.some(t => t.echeance === d && t.heure) })).join("");
+    wWeek += days.map(d => '<div class="group-head">' + esc(cap(relDate(d))) + (diffDays(d, today) < 7 && diffDays(d, today) > 1 ? " " + parseYmd(d).getDate() : "") + '</div>' + taskListHtml(sortTasks(week.filter(t => t.echeance === d), "due"), { noDue: !week.some(t => t.echeance === d && t.heure) })).join("");
   }
   const loose = sortTasks(open.filter(t => !t.echeance), "imp").slice(0, 5), looseTotal = open.filter(t => !t.echeance).length;
-  if (loose.length) left += '<div class="section-title">Sans date <span class="count">' + looseTotal + '</span></div>' + taskListHtml(loose) +
+  if (loose.length) wLoose = '<div class="section-title">Sans date <span class="count">' + looseTotal + '</span></div>' + taskListHtml(loose) +
     (looseTotal > loose.length ? '<button class="link-btn" style="margin:6px 8px" data-action="go-filter" data-v="undated">Tout voir</button>' : '');
 
   /* colonne latérale */
   const ins = computeInsights();
   let right = '<div class="card"><div style="font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;margin-bottom:4px"><span style="color:var(--brass);display:inline-flex;width:17px">' + ICON.spark + '</span>Rappels intelligents</div>';
   if (!DEVICE.smart) right += '<div class="desc">Désactivés dans Réglages → Rappels.</div>';
-  else if (!ins.length) right += '<div class="desc">Rien à signaler pour l\'instant. L\'app te préviendra ici selon l\'échéance et l\'importance de tes tâches.</div>';
+  else if (!ins.length) right += '<div class="desc">Rien à signaler pour l\'instant. L\'app te préviendra ici selon l\'échéance et la date de rappel de tes tâches.</div>';
   else {
     right += ins.slice(0, 6).map(insightHtml).join("");
     if (ins.length > 6) right += '<div class="desc" style="padding-top:8px">+ ' + (ins.length - 6) + ' autre' + (ins.length > 7 ? "s" : "") + '</div>';
   }
-  right += '</div></div><div class="dash-side-2">';
+  right += '</div>';
+  let wLoad = "", wProj = "";
   const maxLoad = Math.max(1, ...Array.from({ length: 7 }, (_, i) => open.filter(t => t.echeance === addDays(today, i)).length));
-  right += '<div class="card" style="margin-top:12px"><div style="font-weight:700;font-size:14.5px;margin-bottom:12px">Charge des 7 jours</div><div class="load-strip">' +
+  wLoad = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:12px">Charge des 7 jours</div><div class="load-strip">' +
     Array.from({ length: 7 }, (_, i) => { const d = addDays(today, i), n = open.filter(t => t.echeance === d).length;
       return '<div class="load-bar' + (n > DB.settings.maxPerDay ? " hot" : "") + '" data-action="go-date" data-date="' + d + '" title="' + esc(fmtDateLong(d)) + ' : ' + n + '"><span>' + (n || "") + '</span><i style="height:' + Math.round(n / maxLoad * 100) + '%"></i><span>' + (i === 0 ? "auj." : DAYS_SHORT[parseYmd(d).getDay()].replace(".", "")) + '</span></div>'; }).join("") + '</div></div>';
   const act = projects().filter(p => p.statut !== "archive");
-  if (act.length) right += '<div class="card" style="margin-top:12px"><div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Projets</div>' + act.slice(0, 6).map(p => {
+  if (act.length) wProj = '<div class="card"><div style="font-weight:700;font-size:14.5px;margin-bottom:4px">Projets</div>' + act.slice(0, 6).map(p => {
     const st = projectStats(p.id);
     return '<div class="mini-proj" data-action="open-project" data-id="' + p.id + '"><i class="pdot" style="--c:' + esc(p.couleur) + '"></i><span style="font-size:13px;font-weight:500;width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.nom) + '</span><div class="progress" style="--c:' + esc(p.couleur) + '"><i style="width:' + st.pct + '%"></i></div><span style="font-size:11.5px;color:var(--muted);width:34px;text-align:right">' + st.pct + '%</span></div>';
   }).join("") + '</div>';
-  return html + '<div class="dash-grid"><div>' + left + '</div><div class="dash-side"><div>' + right + '</div></div></div>';
+  return html + '<div class="wgrid" data-wgrid="today">' + wgHtml("chiffres", 12, wMetrics) + wgHtml("focus", 8, left) + wgHtml("rappels", 4, right) + wgHtml("semaine", 8, wWeek) + wgHtml("charge", 4, wLoad) + wgHtml("sansdate", 8, wLoose) + wgHtml("projets", 4, wProj) + '</div>';
 }
 function insightHtml(o){
   let actions = "";
@@ -2390,7 +2533,6 @@ function filteredTasks(ignoreStatus){
   }
   if (UI.fProject) list = list.filter(t => UI.fProject === "none" ? !projectById(t.projetId) : t.projetId === UI.fProject);
   if (UI.fTag) list = list.filter(t => (t.tags || []).includes(UI.fTag));
-  if (UI.fImp) list = list.filter(t => String(t.importance) === String(UI.fImp));
   if (q) list = list.filter(t => {
     const p = projectById(t.projetId);
     return norm([t.titre, t.notes, p ? p.nom : "", (t.tags || []).map(id => (tagById(id) || {}).nom || "").join(" "), (t.sous || []).map(s => s.titre).join(" ")].join(" ")).includes(q);
@@ -2402,19 +2544,20 @@ function renderTaches(){
   if (UI.fTag && !tagById(UI.fTag)) UI.fTag = "";
   const projOpts = [["", "Tous les projets"], ["none", "Sans projet"]].concat(projects().map(p => [p.id, p.nom]));
   const tagOpts = [["", "Tous les tags"]].concat(tags().map(g => [g.id, "#" + g.nom]));
+  if (UI.group === "imp") UI.group = "none";
+  if (UI.sort === "imp") UI.sort = "smart";
   const kanban = UI.taskView === "kanban";
   return '<div class="row-between"><h1 class="page-title">Tâches</h1><div class="header-actions">' +
       segHtml("set-task-view", [["liste", "Liste"], ["kanban", "Kanban"]], UI.taskView) +
       '<button class="btn btn-primary primary hide-mobile" data-action="new-task">' + ICON.plus + 'Nouvelle tâche</button></div></div>' +
-    quickAddHtml("qa-taches", "Ajouter une tâche… ex. « Envoyer le devis vendredi #client @Refonte !! »") +
+    quickAddHtml("qa-taches", "Ajouter une tâche… ex. « Envoyer le devis vendredi #client @Refonte »") +
     '<div class="toolbar">' +
       '<input type="search" class="inp grow" id="task-search" placeholder="Rechercher (titre, notes, tag, projet)…" value="' + esc(searchQuery) + '">' +
       (kanban ? "" : selectHtml('class="sel" data-ui="fStatus" aria-label="Afficher"', STATUS_FILTERS, UI.fStatus)) +
       selectHtml('class="sel" data-ui="fProject" aria-label="Projet"', projOpts, UI.fProject) +
       selectHtml('class="sel" data-ui="fTag" aria-label="Tag"', tagOpts, UI.fTag) +
-      selectHtml('class="sel" data-ui="fImp" aria-label="Importance"', [["", "Toute importance"], ["4", "Critique"], ["3", "Haute"], ["2", "Normale"], ["1", "Basse"]], UI.fImp) +
-      selectHtml('class="sel" data-ui="sort" aria-label="Trier"', [["smart", "Tri intelligent"], ["due", "Par échéance"], ["imp", "Par importance"], ["created", "Plus récentes"], ["alpha", "Alphabétique"]], UI.sort) +
-      (kanban ? "" : selectHtml('class="sel" data-ui="group" aria-label="Grouper"', [["none", "Sans groupe"], ["due", "Grouper par échéance"], ["project", "Grouper par projet"], ["imp", "Grouper par importance"], ["status", "Grouper par statut"]], UI.group)) +
+      selectHtml('class="sel" data-ui="sort" aria-label="Trier"', [["smart", "Tri intelligent"], ["due", "Par échéance"], ["created", "Plus récentes"], ["alpha", "Alphabétique"]], UI.sort) +
+      (kanban ? "" : selectHtml('class="sel" data-ui="group" aria-label="Grouper"', [["none", "Sans groupe"], ["due", "Grouper par échéance"], ["project", "Grouper par projet"], ["status", "Grouper par statut"]], UI.group)) +
     '</div><div id="tl"></div>';
 }
 function groupTasks(list){
@@ -2734,7 +2877,7 @@ function calChip(o){
 /* ligne de journée : heure à gauche, barre de couleur, titre et précision */
 function agendaRow(o){
   let sub = "", time = o.heure ? '<b>' + o.heure + '</b>' + (o.kind === "ext" && o.fin && o.fin !== o.heure ? o.fin : "") : (o.kind === "ext" ? "Journée" : "");
-  if (o.kind === "task") { const p = projectById(o.t.projetId); sub = [o.ghost ? "Occurrence à venir" : "", p ? p.nom : "", "Importance " + IMPORTANCE[o.t.importance].toLowerCase()].filter(Boolean).join(" · "); }
+  if (o.kind === "task") { const p = projectById(o.t.projetId); sub = [o.ghost ? "Occurrence à venir" : "", p ? p.nom : ""].filter(Boolean).join(" · "); }
   else if (o.kind === "post") sub = [postNets(o.p).map(n => NET[n].label).join(" + "), o.p.format && POST_FORMATS[o.p.format] ? POST_FORMATS[o.p.format] : ""].filter(Boolean).join(" · ");
   else sub = [o.cal.nom, o.ev.lieu].filter(Boolean).join(" · ");
   return '<div class="ag-row' + (o.done ? " done" : "") + (o.ghost ? " ghost" : "") + '" style="--c:' + esc(o.color) + '" data-action="' + ITEM_ACTION[o.kind] + '" data-id="' + esc(o.id) + '" data-day="' + (o.day || "") + '">' +
@@ -2780,7 +2923,7 @@ function renderCalendrier(){
   } else if (mode === "mois") {
     title = cap(MONTHS[a.getMonth()]) + " " + a.getFullYear();
     const r = monthRange(calAnchor), map = dayMap(r.start, r.end);
-    body = '<div class="cal-layout"><div data-swipe="cal">' + monthGrid(calAnchor, map, r.start, r.weeks, "cal-select") + '</div>' + dayPanel(map[calSel] || []) + '</div>';
+    body = '<div class="wgrid" data-wgrid="cal">' + wgHtml("grille", 8, '<div data-swipe="cal">' + monthGrid(calAnchor, map, r.start, r.weeks, "cal-select") + '</div>') + wgHtml("jour", 4, dayPanel(map[calSel] || [])) + '</div>';
   } else if (mode === "semaine") {
     const start = startOfWeek(calAnchor), end = addDays(start, 6), map = dayMap(start, end), s = parseYmd(start), e = parseYmd(end);
     title = s.getDate() + (s.getMonth() !== e.getMonth() ? " " + MONTHS_SHORT[s.getMonth()] : "") + " – " + e.getDate() + " " + MONTHS[e.getMonth()] + " " + e.getFullYear();
@@ -2830,14 +2973,14 @@ function renderProjectDetail(p){
   const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done"), pn = notes().filter(k => k.scope === p.id && !isShape(k));
   let body;
   if (tab === "apercu") {
-    const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, byImp = [4, 3, 2, 1].map(i => [i, open.filter(t => t.importance === i).length]), tot = open.length || 1;
+    const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, byImp = dueBuckets(open), tot = open.length || 1;
     const tile = (label, val, cls) => '<div class="card"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div></div>';
     body = '<div class="ov-grid"><div>' +
       '<div class="card" style="display:flex;gap:18px;align-items:center">' + ringSvg(st.pct, p.couleur) + '<div style="min-width:0"><div style="font-weight:700;font-size:15px">' + (st.total ? st.done + " tâche" + (st.done > 1 ? "s" : "") + " terminée" + (st.done > 1 ? "s" : "") + " sur " + st.total : "Aucune tâche pour l'instant") + '</div>' +
         '<div class="desc">' + (p.echeance ? (n < 0 ? '<span style="color:var(--brick);font-weight:600">Échéance dépassée de ' + plural(-n, "jour") + '</span>' : n === 0 ? "Échéance aujourd'hui" : "Échéance dans " + plural(n, "jour") + " (" + esc(fmtDate(p.echeance, true)) + ")") : "Sans échéance") + '</div>' + (p.description ? '<div class="desc" style="margin-top:6px">' + esc(p.description) + '</div>' : '') + '</div></div>' +
       '<div class="metrics-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0">' + tile("Ouvertes", st.open) + tile("En retard", st.late, st.late ? "neg" : "") + tile("Notes", pn.length) + '</div>' +
-      '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:10px">Ce qui reste, par importance</div><div class="bars">' + byImp.map(x => '<i style="width:' + (x[1] / tot * 100) + '%;background:' + IMP_COLOR[x[0]] + '"></i>').join("") + '</div>' +
-        '<div class="task-meta" style="margin-top:9px">' + byImp.map(x => '<span class="m"><i class="pdot" style="--c:' + IMP_COLOR[x[0]] + '"></i>' + IMPORTANCE[x[0]] + " " + x[1] + '</span>').join("") + '</div></div>' +
+      '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:10px">Ce qui reste, par échéance</div><div class="bars">' + byImp.map(x => '<i style="width:' + (x[1] / tot * 100) + '%;background:' + DUE_B[x[0]].c + '"></i>').join("") + '</div>' +
+        '<div class="task-meta" style="margin-top:9px">' + byImp.map(x => '<span class="m"><i class="pdot" style="--c:' + DUE_B[x[0]].c + '"></i>' + DUE_B[x[0]].l + " " + x[1] + '</span>').join("") + '</div></div>' +
       '</div><div>' +
       '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14px">À faire en priorité</div><button class="link-btn" data-action="set-proj-tab" data-v="taches" style="padding:0">Tout voir</button></div>' + (open.length ? taskListHtml(open.slice(0, 5), { noProject: true }) : '<div class="desc" style="padding:8px 0">Aucune tâche ouverte.</div>') + '</div>' +
       '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;font-size:14px">Dernières idées</div><button class="link-btn" data-action="set-proj-tab" data-v="tableau" style="padding:0">Ouvrir le tableau blanc</button></div>' +
@@ -2849,11 +2992,13 @@ function renderProjectDetail(p){
       (done.length ? '<div class="section-title">Terminées <span class="count">' + done.length + '</span></div>' + taskListHtml(done.slice(0, 20), { noProject: true }) : '');
   } else {
     body = '<div class="wb-tools"><button class="btn btn-sm btn-primary primary" data-action="wb-add" data-kind="note">' + ICON.plus + 'Note</button><button class="btn btn-sm" data-action="wb-add" data-kind="titre">Titre</button><span class="wb-sep"></span>' +
+      '<button type="button" class="wb-tool' + (wbTool === "dessin" ? " selected" : "") + '" data-action="wb-tool" data-tool="dessin" data-glass-skip title="Dessiner à main levée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c3-7 5 3 8-4s4 2 8-5"/></svg>Crayon</button>' +
       '<button type="button" class="wb-tool' + (wbTool === "trait" ? " selected" : "") + '" data-action="wb-tool" data-tool="trait" data-glass-skip title="Tracer un trait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/></svg>Trait</button>' +
-      '<button type="button" class="wb-tool' + (wbTool === "fleche" ? " selected" : "") + '" data-action="wb-tool" data-tool="fleche" data-glass-skip title="Tracer une flèche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10 5h9v9"/></svg>Flèche</button><span class="wb-sep"></span>' +
+      '<button type="button" class="wb-tool' + (wbTool === "fleche" ? " selected" : "") + '" data-action="wb-tool" data-tool="fleche" data-glass-skip title="Tracer une flèche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10 5h9v9"/></svg>Flèche</button>' +
+      '<button type="button" class="wb-tool' + (wbTool === "gomme" ? " selected" : "") + '" data-action="wb-tool" data-tool="gomme" data-glass-skip title="Effacer les traits touchés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h11M5.5 15.5l8-9a2 2 0 0 1 2.900-.1l2.700 2.600a2 2 0 0 1 .1 2.800L12 20H8.500l-3.100-2.900a1.200 1.200 0 0 1 .1-1.600z"/></svg>Gomme</button><span class="wb-sep"></span>' +
       '<div class="swatches" id="wb-colors">' + ["#FFD60A", "#FF9F0A", "#FF375F", "#BF5AF2", "#0A84FF", "#30D158", "#AC8E68", "ink"].map(c => '<button type="button" class="swatch' + (c === "ink" ? " ink" : "") + (c === wbColor ? " selected" : "") + '" style="background:' + c + ';width:22px;height:22px" data-action="wb-color" data-color="' + c + '" aria-label="Couleur ' + c + '"></button>').join("") + '</div>' +
-      '<span class="desc" style="margin:0">Double-clic sur le fond pour poser une note · Trait ou Flèche : clique puis glisse sur le fond · clique un trait pour le déplacer, le recolorer ou le supprimer</span></div>' +
-      '<div class="board-wrap" id="board-wrap"><div class="board' + (wbTool ? " drawing" : "") + '" id="board" data-scope="' + p.id + '"><svg class="wb-svg" id="wb-svg" xmlns="http://www.w3.org/2000/svg">' + shapesHtml(p.id) + '</svg>' + pn.map(noteHtml).join("") + '</div></div>';
+      '<span class="desc" style="margin:0">Double-clic sur le fond pour poser une note · Crayon, Trait ou Flèche : glisse sur le fond · avec un Apple Pencil, dessine directement · sans outil, clique un tracé pour le déplacer, le recolorer ou le supprimer</span></div>' +
+      '<div class="board-wrap" id="board-wrap"><div class="board' + (wbTool ? " drawing" : "") + (wbTool === "gomme" ? " erasing" : "") + '" id="board" data-scope="' + p.id + '"><svg class="wb-svg" id="wb-svg" xmlns="http://www.w3.org/2000/svg">' + shapesHtml(p.id) + '</svg>' + pn.map(noteHtml).join("") + '</div></div>';
   }
   return '<button class="link-btn" data-action="close-project" style="margin-bottom:8px;display:inline-flex;align-items:center;gap:4px"><span style="width:13px;display:inline-flex">' + ICON.chevL + '</span>Tous les projets</button>' +
     '<div class="row-between"><div><h1 class="page-title" style="display:flex;align-items:center;gap:10px"><i class="pdot" style="--c:' + esc(p.couleur) + ';width:13px;height:13px"></i>' + esc(p.nom) + '</h1></div>' +
@@ -2869,6 +3014,7 @@ function noteHtml(k){
 }
 function autoGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
 function afterRender(){
+  applyWidgets();
   if (landIds.length) {
     const ids = landIds; landIds = [];
     ids.forEach(id => document.querySelectorAll('#view [data-id="' + String(id).replace(/"/g, "") + '"], #view [data-cell="' + String(id).replace(/"/g, "") + '"]').forEach(el => { if (el.parentElement && el.parentElement.closest('[data-id="' + String(id).replace(/"/g, "") + '"]')) return; const t = el.closest("tr") || el; t.classList.remove("landed"); void t.offsetWidth; t.classList.add("landed"); }));
@@ -2947,7 +3093,7 @@ function cellHtml(row, col){
   const v = (row.cells || {})[col.id] || "", attr = ' data-cell="' + row.id + '" data-col="' + col.id + '" aria-label="' + esc(col.label) + '"';
   if (col.type === "status") {
     const opts = col.options || [], cur = opts.find(o => o.label === v);
-    return '<span data-tip="' + esc(statusTip(row, col, v)) + '"><select class="st"' + attr + ' style="--c:' + esc(cur ? cur.c : "var(--muted)") + '"><option value="">—</option>' + opts.map(o => '<option' + (o.label === v ? " selected" : "") + '>' + esc(o.label) + '</option>').join("") + (v && !cur ? '<option selected>' + esc(v) + '</option>' : "") + '</select></span>';
+    return '<button type="button" class="st stb" data-action="inv-status" data-id="' + row.id + '" data-col="' + col.id + '" style="--c:' + esc(cur ? cur.c : "var(--muted)") + '" title="Voir le détail et l\'historique" aria-label="' + esc(col.label) + " : " + esc(v || "aucun") + '">' + esc(v || "—") + '</button>';
   }
   if (col.type === "date") return '<input type="date"' + attr + ' value="' + esc(v) + '">';
   if (col.type === "amount") return '<input type="text" inputmode="decimal" class="amount"' + attr + ' value="' + esc(v) + '" placeholder="0,00">';
@@ -3173,17 +3319,18 @@ function openTaskForm(id, preset){
 }
 function taskFormHtml(d, isNew){
   const projOpts = [["", "Aucun projet"]].concat(projects().filter(p => p.statut !== "archive" || p.id === d.projetId).map(p => [p.id, p.nom]));
-  return '<h3>' + (isNew ? (currentView === "calendrier" ? "Nouvel événement" : "Nouvelle tâche") : "Modifier la tâche") + '</h3>' +
-    '<div class="field"><input type="text" id="tf-titre" class="title-input" placeholder="Titre de la tâche" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
+  const ev = currentView === "calendrier";
+  return '<h3>' + (isNew ? (ev ? "Nouvel événement" : "Nouvelle tâche") : (ev ? "Modifier l\'événement" : "Modifier la tâche")) + '</h3>' +
+    '<div class="field"><input type="text" id="tf-titre" class="title-input" placeholder="' + (ev ? "Titre de l\'événement" : "Titre de la tâche") + '" value="' + esc(d.titre) + '" autocomplete="off"></div>' +
     '<div class="field-row"><div class="field"><label for="tf-projet">Projet</label>' + selectHtml('id="tf-projet"', projOpts, projectById(d.projetId) ? d.projetId : "") + '</div>' +
       '<div class="field"><label for="tf-statut">Statut</label>' + selectHtml('id="tf-statut"', Object.entries(STATUTS), d.statut) + '</div></div>' +
-    '<div class="field"><span class="flabel">Importance</span><div class="chips" id="tf-imp"></div></div>' +
     '<div class="field-row"><div class="field"><label for="tf-date">Échéance</label><input type="date" id="tf-date" value="' + esc(d.echeance || "") + '"></div>' +
       '<div class="field"><label for="tf-heure">Heure (facultatif)</label><input type="time" id="tf-heure" value="' + esc(d.heure || "") + '"></div></div>' +
     '<div class="chips" style="margin:-4px 0 14px">' + [["today", "Aujourd'hui"], ["tomorrow", "Demain"], ["week", "Dans 1 semaine"], ["none", "Sans date"]].map(o => '<button type="button" class="chip" data-action="tf-date" data-v="' + o[0] + '">' + o[1] + '</button>').join("") + '</div>' +
-    '<div class="field-row stack"><div class="field"><label for="tf-rec">Répéter</label>' + selectHtml('id="tf-rec"', Object.entries(RECURRENCES), d.recurrence || "") + '</div>' +
-      '<div class="field"><label for="tf-rappel">Rappel</label>' + selectHtml('id="tf-rappel"', [["auto", "Intelligent (selon échéance et importance)"], ["custom", "À une date précise…"], ["none", "Aucun rappel"]], d.rappel || "auto") + '</div></div>' +
-    '<div class="field" id="tf-rappel-wrap"><label for="tf-rappel-at">Me le rappeler le</label><input type="datetime-local" id="tf-rappel-at" value="' + esc(d.rappelAt || "") + '"></div>' +
+    '<div class="field-row"><div class="field"><label for="tf-rdate">Date de rappel (facultatif)</label><input type="date" id="tf-rdate" value="' + esc(d.rappel === "custom" && d.rappelAt ? d.rappelAt.slice(0, 10) : "") + '"></div>' +
+      '<div class="field"><label for="tf-rheure">Heure du rappel</label><input type="time" id="tf-rheure" value="' + esc(d.rappel === "custom" && d.rappelAt ? d.rappelAt.slice(11, 16) : "09:00") + '"></div></div>' +
+    '<div class="chips" style="margin:-4px 0 14px">' + [["veille", "La veille de l\'échéance"], ["jour", "Le jour de l\'échéance"], ["demain", "Demain"], ["none", "Pas de rappel"]].map(o => '<button type="button" class="chip" data-action="tf-rappel" data-v="' + o[0] + '">' + o[1] + '</button>').join("") + '</div>' +
+    '<div class="field"><label for="tf-rec">Répéter</label>' + selectHtml('id="tf-rec"', Object.entries(RECURRENCES), d.recurrence || "") + '</div>' +
     '<div class="field"><span class="flabel">Tags</span><div class="chips" id="tf-tags"></div></div>' +
     '<div class="field"><span class="flabel">Sous-tâches</span><div id="tf-subs"></div></div>' +
     '<div class="field"><label for="tf-notes">Notes</label><textarea id="tf-notes" placeholder="Détails, liens, contexte…">' + esc(d.notes || "") + '</textarea></div>' +
@@ -3195,18 +3342,16 @@ function readDraft(){
   const v = id => { const el = document.getElementById(id); return el ? el.value : ""; };
   draft.titre = v("tf-titre").trim(); draft.projetId = v("tf-projet"); draft.statut = v("tf-statut") || "todo";
   draft.echeance = v("tf-date"); draft.heure = draft.echeance ? v("tf-heure") : ""; draft.recurrence = v("tf-rec");
-  draft.rappel = v("tf-rappel") || "auto"; draft.rappelAt = draft.rappel === "custom" ? v("tf-rappel-at") : ""; draft.notes = v("tf-notes");
+  const rd = v("tf-rdate"); draft.rappel = rd ? "custom" : "auto"; draft.rappelAt = rd ? rd + "T" + (v("tf-rheure") || "09:00") : ""; draft.notes = v("tf-notes");
 }
 function renderDraftParts(){
   if (!draft) return;
-  const imp = document.getElementById("tf-imp"), tg = document.getElementById("tf-tags"), sb = document.getElementById("tf-subs"), rw = document.getElementById("tf-rappel-wrap");
-  if (!imp) return;
-  imp.innerHTML = [1, 2, 3, 4].map(i => '<button type="button" class="chip imp-' + i + (draft.importance === i ? " on" : "") + '" style="--c:var(--ic)" data-action="tf-imp" data-v="' + i + '"><i class="pdot" style="--c:var(--ic)"></i>' + IMPORTANCE[i] + '</button>').join("");
+  const tg = document.getElementById("tf-tags"), sb = document.getElementById("tf-subs");
+  if (!tg) return;
   tg.innerHTML = tags().map(g => '<button type="button" class="chip' + (draft.tags.includes(g.id) ? " on" : "") + '" style="--c:' + esc(g.couleur) + '" data-action="tf-tag" data-id="' + g.id + '">' + esc(g.nom) + '</button>').join("") +
     '<input type="text" class="chip-input" id="tf-tag-new" placeholder="+ nouveau tag" autocomplete="off" enterkeyhint="done">';
   sb.innerHTML = draft.sous.map(s => '<div class="sub' + (s.fait ? " is-done" : "") + '"><button type="button" class="chk" data-action="tf-sub-toggle" data-id="' + s.id + '" aria-label="Cocher">' + (s.fait ? ICON.check : "") + '</button><span>' + esc(s.titre) + '</span><button type="button" class="icon-btn" data-action="tf-sub-del" data-id="' + s.id + '" aria-label="Retirer">' + ICON.trash + '</button></div>').join("") +
     '<input type="text" class="chip-input" id="tf-sub-new" style="width:100%;border-radius:9px;margin-top:4px" placeholder="+ ajouter une sous-tâche (Entrée)" autocomplete="off" enterkeyhint="done">';
-  rw.style.display = (document.getElementById("tf-rappel").value === "custom") ? "" : "none";
 }
 function draftAddTag(){
   const inp = document.getElementById("tf-tag-new");
@@ -3232,7 +3377,6 @@ function saveTaskForm(){
   if (tn && tn.value.trim()) { const g = ensureTag(tn.value); if (g && !draft.tags.includes(g.id)) draft.tags.push(g.id); }
   if (sn && sn.value.trim()) draft.sous.push({ id: uid("s"), titre: sn.value.trim(), fait: false });
   if (!draft.titre) { toast("Le titre est requis.", "error"); const i = document.getElementById("tf-titre"); if (i) i.focus(); return; }
-  if (draft.rappel === "custom" && !draft.rappelAt) { toast("Choisis la date du rappel (ou un autre type de rappel).", "error"); return; }
   const isNew = draft._new, t = Object.assign({}, draft), prev = isNew ? null : taskById(t.id);
   delete t._new;
   const wantDone = t.statut === "done" && (!prev || prev.statut !== "done");
@@ -3241,7 +3385,7 @@ function saveTaskForm(){
   upsert("tasks", t);
   commit(["tasks", "tags"]);
   closeModal();
-  if (wantDone) setTaskStatus(t.id, "done"); else { toast(isNew ? "Tâche ajoutée." : "Tâche enregistrée.", "success"); render(); }
+  if (wantDone) setTaskStatus(t.id, "done"); else { toast(currentView === "calendrier" ? (isNew ? "Événement ajouté." : "Événement enregistré.") : (isNew ? "Tâche ajoutée." : "Tâche enregistrée."), "success"); render(); }
 }
 function duplicateDraft(){
   if (!draft) return;
@@ -3360,20 +3504,19 @@ function renderReglages(){
   const changelogBody = (changelogExpanded ? CHANGELOG.slice().reverse() : [latest]).map(c => '<div class="changelog-item"><div class="changelog-version">v' + c.version + ' — ' + c.date + '</div><p class="changelog-notes">' + esc(c.notes) + '</p></div>').join("");
   const tagChips = tags().map(g => '<button type="button" class="chip" data-action="edit-tag" data-id="' + g.id + '"><i class="pdot" style="--c:' + esc(g.couleur) + '"></i>' + esc(g.nom) + '</button>').join("");
 
-  return '<div class="row-between"><h1 class="page-title">Réglages</h1></div><div class="settings-list">' +
+  return '<div class="row-between"><h1 class="page-title">Réglages</h1></div><div class="wgrid settings-w" data-wgrid="reglages">' +
 
-    '<div class="settings-section-title" style="margin-top:0">Apparence</div>' +
+    '<section class="wg" data-w="apparence" data-wd="6"><div class="settings-section-title" style="margin-top:0">Apparence</div>' +
     sCard("Thème", "Clair, sombre, ou comme le système.", segHtml("set-theme", [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]], themePref)) +
     sCard("Couleur d'accent", "Boutons, sélection et repères (propre à cet appareil).", '<div class="swatches">' + accentSw + '</div>') +
     sCard("Verre liquide", "Boutons, sélecteurs et fenêtres en verre translucide. À couper si l'app te semble moins fluide.", swHtml("glass", glassPref(), "Verre liquide"), true) +
 
-    '<div class="settings-section-title">Tâches et calendrier</div>' +
+    '</section><section class="wg" data-w="taches" data-wd="6"><div class="settings-section-title">Tâches et calendrier</div>' +
     sCard("Premier jour de la semaine", "Pour le calendrier et la vue Semaine.", selectHtml('class="sel" data-setting="weekStart" data-type="int"', [[1, "Lundi"], [0, "Dimanche"]], S.weekStart)) +
-    sCard("Importance par défaut", "Celle des nouvelles tâches.", selectHtml('class="sel" data-setting="defaultImportance" data-type="int"', [[1, "Basse"], [2, "Normale"], [3, "Haute"], [4, "Critique"]], S.defaultImportance)) +
     '<div class="card"><div class="settings-row"><div><div class="t">Tags</div><div class="desc">Clique un tag pour le renommer, changer sa couleur ou le supprimer.</div></div><div class="ctl"><button class="btn btn-sm" data-action="new-tag">Nouveau tag</button></div></div>' + (tagChips ? '<div class="chips" style="margin-top:12px">' + tagChips + '</div>' : '') + '</div>' +
 
-    '<div class="settings-section-title">Rappels</div>' +
-    sCard("Rappels intelligents", "Sur la page Aujourd'hui : retards, échéances qui approchent (plus tôt si l'importance est haute), tâches qui stagnent, journées trop chargées, projets en fin de course.", swHtml("smart", DEVICE.smart, "Rappels intelligents"), true) +
+    '</section><section class="wg" data-w="rappels" data-wd="6"><div class="settings-section-title">Rappels</div>' +
+    sCard("Rappels intelligents", "Sur la page Aujourd'hui : retards, échéances de demain, dates de rappel que tu as fixées, tâches qui stagnent, journées trop chargées, projets en fin de course.", swHtml("smart", DEVICE.smart, "Rappels intelligents"), true) +
     sCard("Notifications du système", notifState, swHtml("notifications", DEVICE.notifications && ("Notification" in window) && Notification.permission === "granted", "Notifications du système"), true) +
     sCard("Pastille sur l'icône", "Nombre de tâches en retard ou à faire aujourd'hui sur l'icône de l'app installée (macOS, Windows, iOS).", swHtml("badge", DEVICE.badge, "Pastille sur l'icône"), true) +
     sCard("Prévenir avant une tâche à heure fixe", "Pour les tâches du jour qui ont une heure.", selectHtml('class="sel" data-setting="leadMinutes" data-type="int"', [[0, "À l'heure"], [10, "10 min avant"], [30, "30 min avant"], [60, "1 h avant"], [120, "2 h avant"]], S.leadMinutes)) +
@@ -3381,13 +3524,13 @@ function renderReglages(){
     sCard("Tâche qui stagne", "Signaler une tâche « en cours » sans mouvement depuis…", selectHtml('class="sel" data-setting="staleDays" data-type="int"', [[3, "3 jours"], [7, "7 jours"], [14, "14 jours"], [30, "30 jours"]], S.staleDays)) +
     sCard("Journée chargée", "Alerter quand un jour dépasse…", selectHtml('class="sel" data-setting="maxPerDay" data-type="int"', [[4, "4 tâches"], [6, "6 tâches"], [8, "8 tâches"], [12, "12 tâches"]], S.maxPerDay)) +
 
-    '<div class="settings-section-title">Sécurité</div>' +
+    '</section><section class="wg" data-w="securite" data-wd="6"><div class="settings-section-title">Sécurité</div>' +
     sCard("Mot de passe", "Connecté en tant que " + esc(auth.prenom || "") + ". Demandé à chaque ouverture.", '<button class="btn btn-sm" data-action="change-password">Modifier</button>') +
     sCard("Face ID / Touch ID / Windows Hello", hasBiometricEnabled() ? "Actif : déverrouille l'app sans taper le mot de passe." : "Déverrouille avec la biométrie de cet appareil, en plus du mot de passe.",
       hasBiometricEnabled() ? '<button class="btn btn-sm btn-danger danger" data-action="disable-biometric">Désactiver</button>' : '<button class="btn btn-sm" data-action="enable-biometric">Activer</button>') +
     sCard("Verrouillage automatique", "Reverrouille l'app après une période sans activité (propre à cet appareil).", selectHtml('class="sel" data-device="autoLock" data-type="int"', [[0, "Jamais"], [1, "Après 1 min"], [5, "Après 5 min"], [15, "Après 15 min"], [60, "Après 1 h"]], DEVICE.autoLock)) +
 
-    '<div class="settings-section-title">Données</div>' +
+    '</section><section class="wg" data-w="donnees" data-wd="6"><div class="settings-section-title">Données</div>' +
     renderSyncCard() +
     sCard("Sauvegarde manuelle", lastExportText(), '<button class="btn btn-sm" data-action="export-json">Exporter</button><button class="btn btn-sm" data-action="import-json">Importer</button>') +
     sCard("Calendriers externes (Outlook, Google, iCloud…)", plural(calendars().length, "calendrier") + " affiché" + (calendars().length > 1 ? "s" : "") + " dans la page Calendrier, en lecture seule.", '<button class="btn btn-sm" data-action="manage-calendars">Gérer</button>') +
@@ -3397,16 +3540,16 @@ function renderReglages(){
       DEMO ? '<button class="btn btn-sm btn-primary primary" data-action="demo-exit">Quitter la démo</button>' : '<button class="btn btn-sm btn-primary primary" data-action="demo-enter">Lancer la démo</button>') +
     (hasSampleData() && !DEMO ? sCard("Données d'exemple", "Des projets, tâches et tags de démonstration sont présents.", '<button class="btn btn-sm btn-danger danger" data-action="remove-sample">Les supprimer</button>') : "") +
 
-    '<div class="settings-section-title">Application</div>' +
+    '</section><section class="wg" data-w="application" data-wd="6"><div class="settings-section-title">Application</div>' +
     sCard("Version", 'Actuelle : <b>' + APP_VERSION + '</b> · <span id="app-weight">calcul…</span><br>Dernière recherche : ' + ago(upd.checkedAt) + (upd.checkedAt ? (upd.ok === false ? " (échec, hors ligne ?)" : upd.remote ? " · en ligne : " + esc(upd.remote) : "") : ""),
       '<button class="btn btn-sm" data-action="check-update">Rechercher une mise à jour</button>') +
     sCard("Recherche automatique des mises à jour", "À chaque ouverture, puis toutes les 30 minutes. Une nouvelle version s'installe à l'ouverture ; en cours d'utilisation, un bandeau te la propose sans rien interrompre.", swHtml("autoUpdate", DEVICE.autoUpdate, "Recherche automatique"), true) +
     '<div class="card"><button class="settings-row" data-action="toggle-changelog" style="width:100%;background:none;border:none;padding:0;text-align:left"><div class="t">Nouveautés — v' + latest.version + '</div><span class="desc" style="margin:0">' + (changelogExpanded ? "Réduire" : CHANGELOG.length > 1 ? "Tout l'historique" : "") + '</span></button><div style="margin-top:6px">' + changelogBody + '</div><button class="btn btn-sm" data-action="whats-new" style="margin-top:10px">Revoir le résumé des nouveautés</button></div>' +
     '<div class="card"><div class="t" style="font-weight:500;font-size:14px;margin-bottom:6px">Raccourcis clavier</div><div class="desc" style="line-height:2"><span class="kbd">N</span> nouvelle tâche &nbsp; <span class="kbd">/</span> rechercher &nbsp; <span class="kbd">1</span>–<span class="kbd">7</span> changer de page &nbsp; <span class="kbd">L</span> verrouiller &nbsp; <span class="kbd">Échap</span> fermer &nbsp; <span class="kbd">⌘/Ctrl + Entrée</span> enregistrer</div></div>' +
 
-    '<div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
+    '</section><section class="wg" data-w="zone" data-wd="6"><div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
     sCard('<span style="color:var(--brick)">Réinitialiser cet appareil</span>', "Efface tâches, projets, tags, réglages et mot de passe de cet appareil. Le coffre de synchronisation en ligne n'est pas touché.", '<button class="btn btn-danger btn-sm danger" data-action="reset-data">Réinitialiser</button>') +
-  '</div>';
+  '</section></div>';
 }
 async function refreshAppWeight(){
   let text = "poids indisponible";
@@ -3503,7 +3646,7 @@ function exportICS(){
       lines.push("DTSTART:" + start, "DTEND:" + ymd(e).replace(/-/g, "") + "T" + pad2(e.getHours()) + pad2(e.getMinutes()) + "00");
     } else lines.push("DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + addDays(t.echeance, 1).replace(/-/g, ""));
     lines.push("SUMMARY:" + escIcs(t.titre));
-    const desc = [p ? "Projet : " + p.nom : "", "Importance : " + IMPORTANCE[t.importance], t.notes || ""].filter(Boolean).join("\n");
+    const desc = [p ? "Projet : " + p.nom : "", t.notes || ""].filter(Boolean).join("\n");
     lines.push("DESCRIPTION:" + escIcs(desc), "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
@@ -3552,13 +3695,28 @@ function presetFrom(el){
 }
 function submitQuick(input){
   if (!input || !input.value.trim()) { if (input) input.focus(); return; }
-  const t = quickAdd(input.value, input.dataset.project ? { projetId: input.dataset.project } : null);
+  const preset = Object.assign(input.dataset.project ? { projetId: input.dataset.project } : {}, quickOpts(input.id));
+  const t = quickAdd(input.value, preset);
   if (!t) return;
   const id = input.id;
   toast("Ajouté : " + t.titre + (t.echeance ? " (" + relDate(t.echeance).toLowerCase() + ")" : ""), "success", { label: "Modifier", fn: () => openTaskForm(t.id) });
   render();
   const again = document.getElementById(id);
   if (again && !isMobileViewport()) again.focus();
+}
+/* « Plus de détails… » : ouvre la fiche complète, préremplie avec ce qui est déjà saisi */
+function quickDetails(input){
+  if (!input) return;
+  const p = parseQuick(input.value || ""), preset = Object.assign(input.dataset.project ? { projetId: input.dataset.project } : {}, quickOpts(input.id));
+  if (p.titre) preset.titre = cap(p.titre);
+  if (p.echeance) preset.echeance = p.echeance;
+  if (p.heure) preset.heure = p.heure;
+  if (p.projetId) preset.projetId = p.projetId;
+  if (p.recurrence) preset.recurrence = p.recurrence;
+  const tagIds = p.tagNames.map(n => ensureTag(n)).filter(Boolean).map(g => g.id);
+  if (tagIds.length) { preset.tags = tagIds; commit("tags"); }
+  input.value = "";
+  openTaskForm(null, preset);
 }
 const ACTIONS = {
   "go": el => setView(el.dataset.view),
@@ -3656,11 +3814,6 @@ document.body.addEventListener("change", (e) => {
     if (k === "glass") setGlassEnabled(on);
     else if (k === "notifications") toggleNotifications(on);
     else { DEVICE[k] = on; saveDevice(); if (k === "autoUpdate") { startAutoUpdate(); if (on) checkForUpdate("auto"); } if (k === "badge") updateBadge(); }
-  }
-  else if (t.id === "tf-rappel") {
-    const w = document.getElementById("tf-rappel-wrap"), at = document.getElementById("tf-rappel-at");
-    w.style.display = t.value === "custom" ? "" : "none";
-    if (t.value === "custom" && !at.value) { const d = document.getElementById("tf-date").value || addDays(todayStr(), 1); at.value = d + "T09:00"; }
   }
 });
 document.body.addEventListener("input", (e) => {
@@ -3882,19 +4035,20 @@ function renderProjets(){
   const cats = projCats();
   if (UI.projCat && UI.projCat !== "none" && !projCat(UI.projCat)) UI.projCat = "";
   const all = projects(), inCat = x => !UI.projCat || (UI.projCat === "none" ? !projCat(x.categorie) : x.categorie === UI.projCat);
-  const act = all.filter(x => x.statut !== "archive" && inCat(x)), arch = all.filter(x => x.statut === "archive" && inCat(x));
+  const allAct = all.filter(x => x.statut !== "archive"), act = allAct.filter(inCat), arch = all.filter(x => x.statut === "archive");
   const filter = cats.length ? '<div class="legend">' + [["", "Toutes", "var(--brass)"]].concat(cats.map(c => [c.id, c.nom, c.couleur]), [["none", "Sans catégorie", "var(--muted)"]]).map(c => '<button class="chip' + ((UI.projCat || "") === c[0] ? " on" : "") + '" style="--c:' + esc(c[2]) + '" data-action="set-proj-cat" data-v="' + esc(c[0]) + '">' + esc(c[1]) + '</button>').join("") + '</div>' : "";
   let body;
-  if (!act.length) body = all.some(x => x.statut !== "archive") ? emptyState("Aucun projet dans cette catégorie", "Change de filtre ci-dessus, ou range un projet dans cette catégorie depuis sa fiche.", "") :
-    emptyState("Aucun projet", "Un projet est un dossier : ses tâches, un aperçu visuel de l'avancement et un tableau blanc pour noter les idées.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>');
+  if (!allAct.length) body = emptyState("Aucun projet", "Un projet est un dossier : ses tâches, un aperçu visuel de l'avancement et un tableau blanc pour noter les idées.", '<button class="btn btn-primary primary" data-action="new-project">Créer un projet</button>');
   else if (isMobileViewport()) {
-    body = '<div class="proj-grid">' + act.slice().sort((a, b) => (a.y || 0) - (b.y || 0) || (a.x || 0) - (b.x || 0)).map(x => projectCardHtml(x)).join("") + '</div>';
+    body = act.length ? '<div class="proj-grid">' + act.slice().sort((a, b) => (a.y || 0) - (b.y || 0) || (a.x || 0) - (b.x || 0)).map(x => projectCardHtml(x)).join("") + '</div>'
+      : emptyState("Aucun projet dans cette catégorie", "Change de filtre ci-dessus, ou range un projet dans cette catégorie depuis sa fiche.", "");
   } else {
-    const W = canvasWidth(), pos = layoutProjects(all.filter(x => x.statut !== "archive"), W);
-    const bottom = Math.max(0, ...act.map(x => pos[x.id].y)) + PC_H + 40;
-    body = '<div class="desc" style="margin:0 0 10px">Glisse un dossier pour le poser où tu veux : il s\'aligne tout seul sur ses voisins.</div>' +
-      '<div class="proj-canvas" id="proj-canvas" style="height:' + Math.max(bottom + 220, 460) + 'px"><i class="guide gv" id="guide-v"></i><i class="guide gh" id="guide-h"></i>' +
-      act.map(x => projectCardHtml(x, ";left:" + pos[x.id].x + "px;top:" + pos[x.id].y + "px;width:" + PC_W + "px")).join("") + '</div>';
+    /* tous les dossiers sont dans le canevas : filtrer ne fait que les déplacer (voir applyProjFilter) */
+    const W = canvasWidth(), free = layoutProjects(allAct, W), pos = UI.projCat ? sortedLayout(allAct, free, W, inCat) : free;
+    body = '<div class="desc" id="proj-hint" style="margin:0 0 10px">' + esc(projCanvasHint()) + '</div>' +
+      '<div class="proj-canvas' + (UI.projCat ? " sorted" : "") + '" id="proj-canvas" style="height:' + canvasHeightFor(allAct, pos, inCat) + 'px"><i class="guide gv" id="guide-v"></i><i class="guide gh" id="guide-h"></i>' +
+      '<div class="proj-none" id="proj-none"' + (act.length ? ' style="display:none"' : "") + '>Aucun projet dans cette catégorie.</div>' +
+      allAct.map(x => { const h = projectCardHtml(x, ";left:" + pos[x.id].x + "px;top:" + pos[x.id].y + "px;width:" + PC_W + "px"); return inCat(x) ? h : h.replace('proj-card folder pc"', 'proj-card folder pc out"'); }).join("") + '</div>';
   }
   return '<div class="row-between"><h1 class="page-title">Projets</h1><div class="header-actions"><button class="btn" data-action="manage-cats">Catégories</button><button class="btn btn-primary primary" data-action="new-project">' + ICON.plus + 'Nouveau projet</button></div></div>' + filter + body +
     (arch.length ? '<div class="section-title">Archivés <span class="count">' + arch.length + '</span></div><div class="proj-grid" style="opacity:.7">' + arch.map(x => projectCardHtml(x)).join("") + '</div>' : '');
@@ -3906,6 +4060,7 @@ function renderProjets(){
     const el = e.target.closest && e.target.closest(".pc");
     if (!el || e.button > 0 || !document.getElementById("proj-canvas")) return;
     const cv = document.getElementById("proj-canvas");
+    if (cv.classList.contains("sorted")) return;   // vue rangée : le placement libre se fait dans « Toutes »
     d = { el: el, cv: cv, id: el.dataset.id, sx: e.clientX, sy: e.clientY, x: parseFloat(el.style.left), y: parseFloat(el.style.top), moved: false, pid: e.pointerId,
       others: Array.from(cv.querySelectorAll(".pc")).filter(o => o !== el).map(o => ({ x: parseFloat(o.style.left), y: parseFloat(o.style.top), w: o.offsetWidth, h: o.offsetHeight })) };
   });
@@ -3985,23 +4140,6 @@ function saveLinksFromModal(rowId, colId){
 }
 
 /* ============ STATISTIQUES : trois indicateurs ============ */
-function renderStats(){
-  const po = posts(), today = todayStr(), pr = projects(), finis = pr.filter(isProjectDone);
-  const byFormat = Object.keys(POST_FORMATS).filter(k => k).map(k => [POST_FORMATS[k], po.filter(p => p.format === k).length]);
-  const sans = po.filter(p => !p.format || !POST_FORMATS[p.format]).length;
-  if (sans) byFormat.push(["Non précisé", sans]);
-  byFormat.sort((a, b) => b[1] - a[1]);
-  const max = Math.max(1, ...byFormat.map(x => x[1]));
-  const big = (label, val, sub, cls) => '<div class="card stat-big"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div><div class="desc" style="margin-top:8px">' + sub + '</div></div>';
-  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Statistiques</h1><p class="page-sub">L\'essentiel en trois chiffres.</p></div></div>' +
-    '<div class="stat3">' +
-      big("Publications", po.length, po.length ? plural(po.filter(p => p.date && p.date < today).length, "passée") + " · " + po.filter(p => p.date && p.date >= today).length + " à venir · " + plural(po.filter(p => !p.date).length, "idée") : "aucune publication pour l'instant") +
-      '<div class="card"><div class="stat-h">Répartition par type de post <span>' + plural(po.length, "publication") + '</span></div>' +
-        (po.length ? byFormat.map(x => hbar(x[0], x[1], max, null, x[0] + " : " + x[1] + " (" + Math.round(x[1] / po.length * 100) + " %)")).join("") : '<div class="desc">Le type se choisit dans la fiche d\'une publication (champ « Format »).</div>') + '</div>' +
-      big("Projets finalisés", finis.length, "sur " + plural(pr.length, "projet") + (finis.length ? " : " + finis.slice(0, 4).map(p => esc(p.nom)).join(", ") + (finis.length > 4 ? "…" : "") : ""), finis.length ? "pos" : "") +
-    '</div>' +
-    '<p class="desc" style="margin-top:14px">Un projet compte comme finalisé quand son statut est « Terminé », ou quand toutes ses tâches sont terminées.</p>';
-}
 function hbar(label, value, max, dot, tip){
   return '<div class="hb"' + (tip ? ' data-tip="' + esc(tip) + '"' : "") + '><div class="l">' + (dot ? '<i class="pdot" style="--c:' + esc(dot) + '"></i>' : "") + '<span style="overflow:hidden;text-overflow:ellipsis">' + esc(label) + '</span></div><div class="b">' + (value ? '<i style="width:' + (max ? value / max * 100 : 0) + '%"></i>' : '') + '</div><div class="v">' + value + '</div></div>';
 }
@@ -4041,7 +4179,7 @@ function renderSocial(){
       '<button class="icon-btn" data-action="qn-del" data-id="' + k.id + '" title="Supprimer" aria-label="Supprimer">' + ICON.trash + '</button></div>').join("") : '<div class="desc" style="padding:6px 0">Note une idée en une ligne ; la flèche la transforme en publication à planifier.</div>') + '</div></div>';
   return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Réseaux sociaux</h1><p class="page-sub">' + plural(coming.length, "publication") + " à venir · " + plural(ideas.length, "idée") + '</p></div>' +
     '<div class="header-actions">' + segHtml("set-social-net", [["", "Tous"], ["instagram", "Instagram"], ["linkedin", "LinkedIn"]], UI.socialNet || "") + '<button class="btn btn-primary primary hide-mobile" data-action="new-post">' + ICON.plus + 'Publication</button></div></div>' +
-    '<div class="social-grid soc3"><div class="sg-cal">' + cal + '</div><div class="sg-list">' + listHtml + '</div><div class="sg-notes">' + notesHtml + '</div></div>';
+    '<div class="wgrid" data-wgrid="social">' + wgHtml("cal", 8, cal) + wgHtml("notes", 4, notesHtml) + wgHtml("liste", 12, '<div>' + listHtml + '</div>') + '</div>';
 }
 
 Object.assign(ACTIONS, {
@@ -4110,14 +4248,89 @@ window.addEventListener("resize", queueFloat);
 new MutationObserver(queueFloat).observe(document.getElementById("modal-root"), { childList: true, subtree: true });
 
 /* ============ 0.1.3 — TABLEAU BLANC : TRAITS ET FLÈCHES ============ */
-/* Un trait ou une flèche est une « note » de type trait / fleche : { x, y, x2, y2, couleur }. Même stockage, même synchronisation que les notes. */
+/* ============ 0.2.0 — CRÉATION RAPIDE ET RAPPEL (actions) ============ */
+Object.assign(ACTIONS, {
+  "quick-details": el => quickDetails(document.getElementById(el.dataset.input)),
+  "qa-clear": (el, e) => { const inp = el.parentNode.querySelector("[data-qa]"); if (inp) { inp.value = ""; refreshQaOpt(inp); } },
+  "tf-rappel": el => {
+    const v = el.dataset.v, rd = document.getElementById("tf-rdate"), due = document.getElementById("tf-date").value, today = todayStr();
+    if (v === "none") rd.value = "";
+    else if (v === "demain") rd.value = addDays(today, 1);
+    else if (!due) { toast("Choisis d'abord une échéance.", "error"); return; }
+    else rd.value = v === "veille" ? addDays(due, -1) : due;
+  }
+});
+document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.qa) refreshQaOpt(e.target); });
+/* un clic n'importe où sur la pastille ouvre le sélecteur de date */
+document.addEventListener("click", (e) => {
+  const inp = e.target.matches && e.target.matches('.qa-opt input[type="date"]') ? e.target : null;
+  if (inp && inp.showPicker) { try { inp.showPicker(); } catch(err){} }
+});
+
+/* ============ 0.2.0 — PROJETS : RANGEMENT ANIMÉ QUAND ON FILTRE PAR CATÉGORIE ============ */
+/* « Toutes » : chaque dossier est à sa place libre. Une catégorie : ses dossiers viennent se ranger en haut du canevas, les autres s'effacent. */
+function projInCat(){ const f = UI.projCat; return x => !f || (f === "none" ? !projCat(x.categorie) : x.categorie === f); }
+function sortedLayout(list, free, W, inCat){
+  const cols = Math.max(1, Math.floor((W + PC_GAP) / (PC_W + PC_GAP))), pos = {};
+  list.forEach(p => { pos[p.id] = free[p.id]; });
+  list.filter(inCat).sort((a, b) => free[a.id].y - free[b.id].y || free[a.id].x - free[b.id].x)
+    .forEach((p, i) => { pos[p.id] = { x: (i % cols) * (PC_W + PC_GAP), y: Math.floor(i / cols) * (PC_H + PC_GAP + 14), i: i }; });
+  return pos;
+}
+function canvasHeightFor(list, pos, inCat){ const shown = list.filter(inCat); return Math.max(Math.max(0, ...shown.map(x => pos[x.id].y)) + PC_H + 260, 460); }
+function projCanvasHint(){ return UI.projCat ? "Vue rangée par catégorie. Reviens sur « Toutes » pour retrouver ton placement libre." : "Glisse un dossier pour le poser où tu veux : il s'aligne tout seul sur ses voisins."; }
+let projFlowTimer = null;
+function applyProjFilter(v){
+  UI.projCat = v || ""; saveUI();
+  const cv = document.getElementById("proj-canvas");
+  if (!cv) { render(); return; }
+  document.querySelectorAll('[data-action="set-proj-cat"]').forEach(c => c.classList.toggle("on", (c.dataset.v || "") === UI.projCat));
+  const all = projects().filter(x => x.statut !== "archive"), W = canvasWidth(), free = layoutProjects(all, W), inCat = projInCat();
+  const pos = UI.projCat ? sortedLayout(all, free, W, inCat) : free;
+  cv.classList.add("flow"); cv.classList.toggle("sorted", !!UI.projCat);
+  let n = 0;
+  all.slice().sort((a, b) => pos[a.id].y - pos[b.id].y || pos[a.id].x - pos[b.id].x).forEach(x => {
+    const el = cv.querySelector('.pc[data-id="' + x.id + '"]'); if (!el) return;
+    const ok = inCat(x);
+    el.style.transitionDelay = ok ? Math.min(n++ * 40, 400) + "ms" : "0ms";
+    el.classList.toggle("out", !ok);
+    if (ok) { el.style.left = pos[x.id].x + "px"; el.style.top = pos[x.id].y + "px"; }
+  });
+  cv.style.height = canvasHeightFor(all, pos, inCat) + "px";
+  const hint = document.getElementById("proj-hint"); if (hint) hint.textContent = projCanvasHint();
+  const none = document.getElementById("proj-none"); if (none) none.style.display = n ? "none" : "";
+  const arch = document.getElementById("proj-arch"); if (arch) arch.style.display = "";
+  clearTimeout(projFlowTimer);
+  projFlowTimer = setTimeout(() => { cv.classList.remove("flow"); cv.querySelectorAll(".pc").forEach(el => { el.style.transitionDelay = ""; }); }, 1300);
+}
+ACTIONS["set-proj-cat"] = el => applyProjFilter(el.dataset.v);
+
+/* ============ 0.2.0 — TABLEAU BLANC : TRAITS, FLÈCHES, DESSIN LIBRE (Apple Pencil), GOMME ============ */
+/* Formes stockées comme des « notes » : trait / fleche { x, y, x2, y2 } et dessin { pts: [x0, y0, x1, y1, …] }. */
 let wbTool = null, wbSel = null, wbStroke = "ink";
-function isShape(k){ return k.kind === "trait" || k.kind === "fleche"; }
+function isShape(k){ return k.kind === "trait" || k.kind === "fleche" || k.kind === "dessin"; }
 function wbNoteColor(c){ return c === "ink" ? "#8E8E93" : (c || "#FFD60A"); }
 function shapeStroke(c){ return !c || c === "ink" ? "var(--ink)" : esc(c); }
+function freePath(pts){
+  const n = pts.length >> 1; if (n < 2) return "";
+  let d = "M" + pts[0] + " " + pts[1];
+  for (let i = 1; i < n - 1; i++) d += "Q" + pts[2 * i] + " " + pts[2 * i + 1] + " " + Math.round((pts[2 * i] + pts[2 * i + 2]) * 5) / 10 + " " + Math.round((pts[2 * i + 1] + pts[2 * i + 3]) * 5) / 10;
+  return d + "L" + pts[2 * n - 2] + " " + pts[2 * n - 1];
+}
+function shapeBox(k){
+  if (k.kind !== "dessin") return [Math.min(k.x, k.x2), Math.min(k.y, k.y2), Math.max(k.x, k.x2), Math.max(k.y, k.y2)];
+  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; const p = k.pts || [];
+  for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); }
+  return [a, b, c, d];
+}
 function shapeInner(k){
-  const x1 = k.x || 0, y1 = k.y || 0, x2 = k.x2 || 0, y2 = k.y2 || 0, c = shapeStroke(k.couleur), sel = wbSel === k.id;
-  const a = Math.atan2(y2 - y1, x2 - x1), r = n => Math.round(n * 10) / 10;
+  const c = shapeStroke(k.couleur), sel = wbSel === k.id, r = n => Math.round(n * 10) / 10;
+  const del = (x, y) => '<g class="del" data-action="wb-shape-del" transform="translate(' + r(x) + ',' + r(y) + ')"><title>Supprimer</title><circle r="12"/><path d="M-4 -4L4 4M4 -4L-4 4"/></g>';
+  if (k.kind === "dessin") {
+    const d = freePath(k.pts || []), bx = shapeBox(k);
+    return (sel ? '<path class="halo" d="' + d + '"/>' : "") + '<path class="vis" d="' + d + '" stroke="' + c + '"/><path class="hit" d="' + d + '"/>' + (sel ? del(Math.min(3180, bx[2] + 16), Math.max(16, bx[1] - 16)) : "");
+  }
+  const x1 = k.x || 0, y1 = k.y || 0, x2 = k.x2 || 0, y2 = k.y2 || 0, a = Math.atan2(y2 - y1, x2 - x1);
   let ex = x2, ey = y2, head = "";
   if (k.kind === "fleche") {
     const L = 15, W = 0.44;
@@ -4127,10 +4340,8 @@ function shapeInner(k){
   const ln = (cls, bx, by, extra) => '<line class="' + cls + '" x1="' + r(x1) + '" y1="' + r(y1) + '" x2="' + r(bx) + '" y2="' + r(by) + '"' + (extra || "") + '/>';
   let s = (sel ? ln("halo", x2, y2) : "") + ln("vis", ex, ey, ' stroke="' + c + '"') + head + ln("hit", x2, y2);
   if (sel) {
-    const mx = (x1 + x2) / 2 + 22 * Math.sin(a), my = (y1 + y2) / 2 - 22 * Math.cos(a);
     const h = (n, x, y) => '<circle class="hdl" cx="' + r(x) + '" cy="' + r(y) + '" r="6"/><circle class="hdl-hit" data-hdl="' + n + '" cx="' + r(x) + '" cy="' + r(y) + '" r="15"/>';
-    s += h(1, x1, y1) + h(2, x2, y2) +
-      '<g class="del" data-action="wb-shape-del" transform="translate(' + r(mx) + ',' + r(my) + ')"><title>Supprimer</title><circle r="12"/><path d="M-4 -4L4 4M4 -4L-4 4"/></g>';
+    s += h(1, x1, y1) + h(2, x2, y2) + del((x1 + x2) / 2 + 22 * Math.sin(a), (y1 + y2) / 2 - 22 * Math.cos(a));
   }
   return s;
 }
@@ -4139,64 +4350,97 @@ function shapesHtml(scope){ return notes().filter(k => k.scope === scope && isSh
 function refreshShapes(){ const svg = document.getElementById("wb-svg"); if (svg && projectOpen) svg.innerHTML = shapesHtml(projectOpen); }
 function setWbTool(t){
   wbTool = wbTool === t ? null : t;
+  if (wbTool && wbSel) { wbSel = null; refreshShapes(); }
   document.querySelectorAll(".wb-tool").forEach(b => b.classList.toggle("selected", b.dataset.tool === wbTool));
-  const board = document.getElementById("board"); if (board) board.classList.toggle("drawing", !!wbTool);
+  const board = document.getElementById("board"); if (board) { board.classList.toggle("drawing", !!wbTool); board.classList.toggle("erasing", wbTool === "gomme"); }
 }
 function deleteSelectedShape(){
   const k = wbSel && byId("notes", wbSel); if (!k) return;
-  const label = k.kind === "fleche" ? "Flèche supprimée." : "Trait supprimé.";
+  const label = k.kind === "fleche" ? "Flèche supprimée." : k.kind === "dessin" ? "Dessin supprimé." : "Trait supprimé.";
   tombstone("notes", k.id); commit("notes"); wbSel = null; refreshShapes(); toast(label, "success");
 }
 ACTIONS["wb-tool"] = el => setWbTool(el.dataset.tool);
 ACTIONS["wb-shape-del"] = () => deleteSelectedShape();
 (function shapePointer(){
   let d = null;
+  const r1 = n => Math.round(n * 10) / 10;
   const pt = e => { const r = document.getElementById("board").getBoundingClientRect(); return [Math.max(0, Math.min(3200, e.clientX - r.left)), Math.max(0, Math.min(2200, e.clientY - r.top))]; };
   /* magnétisme : à moins de 5° de l'horizontale ou de la verticale, le trait s'y aligne */
   const snap = (ox, oy, x, y) => { const dx = x - ox, dy = y - oy, len = Math.hypot(dx, dy); if (len < 24) return [x, y]; const t = Math.tan(5 * Math.PI / 180); if (Math.abs(dy) < Math.abs(dx) * t) return [x, oy]; if (Math.abs(dx) < Math.abs(dy) * t) return [ox, y]; return [x, y]; };
   const paint = () => { const g = document.querySelector('#wb-svg g[data-shape="' + d.k.id + '"]'); if (g) g.innerHTML = shapeInner(d.k); };
+  const eraseAt = (e) => {
+    (document.elementsFromPoint(e.clientX, e.clientY) || []).forEach(el => {
+      const g = el.closest && el.closest("g[data-shape]"); if (!g || !g.parentNode) return;
+      tombstone("notes", g.dataset.shape); g.parentNode.removeChild(g); d.erased = true;
+    });
+  };
+  const addPoint = (e) => {
+    const p = pt(e), pts = d.k.pts, n = pts.length;
+    if (Math.hypot(p[0] - pts[n - 2], p[1] - pts[n - 1]) < 2.2) return;
+    pts.push(r1(p[0]), r1(p[1]));
+  };
   document.addEventListener("pointerdown", (e) => {
     const board = document.getElementById("board"); if (!board || !e.target.closest || !board.contains(e.target)) return;
     if (e.button) return;
     if (e.target.closest(".del")) return;
+    const pen = e.pointerType === "pen", onNote = !!e.target.closest(".wb-note");
+    const tool = wbTool || (pen && !onNote ? "dessin" : null);   // le stylet dessine directement, sans choisir d'outil
     const hd = e.target.closest("[data-hdl]"), g = e.target.closest("g[data-shape]");
     if (hd && g) { const k = byId("notes", g.dataset.shape); if (!k) return; d = { mode: "end", which: +hd.dataset.hdl, k: k }; }
-    else if (g) {
+    else if (g && !tool) {
       const k = byId("notes", g.dataset.shape); if (!k) return;
       if (wbSel !== k.id) { wbSel = k.id; refreshShapes(); }
-      const p = pt(e); d = { mode: "move", k: k, sx: p[0], sy: p[1], o: [k.x, k.y, k.x2, k.y2] };
+      const p = pt(e); d = { mode: "move", k: k, sx: p[0], sy: p[1], o: k.kind === "dessin" ? (k.pts || []).slice() : [k.x, k.y, k.x2, k.y2], box: shapeBox(k) };
     }
-    else if (wbTool && !e.target.closest(".wb-note")) {
-      const p = pt(e), k = { id: uid("n"), scope: projectOpen, kind: wbTool, couleur: wbStroke, x: Math.round(p[0]), y: Math.round(p[1]), x2: Math.round(p[0]), y2: Math.round(p[1]), createdAt: Date.now() };
-      wbSel = null; refreshShapes();
+    else if (tool === "gomme" && !onNote) { d = { mode: "erase" }; eraseAt(e); }
+    else if (tool && !onNote) {
+      const p = pt(e), base = { id: uid("n"), scope: projectOpen, kind: tool, couleur: wbStroke, createdAt: Date.now() };
+      const k = tool === "dessin" ? Object.assign(base, { pts: [r1(p[0]), r1(p[1])] }) : Object.assign(base, { x: Math.round(p[0]), y: Math.round(p[1]), x2: Math.round(p[0]), y2: Math.round(p[1]) });
+      if (wbSel) { wbSel = null; refreshShapes(); }
       document.getElementById("wb-svg").insertAdjacentHTML("beforeend", shapeHtml(k));
-      d = { mode: "draw", k: k };
+      d = { mode: tool === "dessin" ? "free" : "draw", k: k };
     }
-    else { if (wbSel && !e.target.closest(".wb-note")) { wbSel = null; refreshShapes(); } return; }
+    else { if (wbSel && !onNote) { wbSel = null; refreshShapes(); } return; }
+    d.pid = e.pointerId;
     e.preventDefault();
     try { board.setPointerCapture(e.pointerId); } catch(err){}
   });
   document.addEventListener("pointermove", (e) => {
-    if (!d || !document.getElementById("board")) return;
-    const p = pt(e), k = d.k;
+    if (!d || e.pointerId !== d.pid || !document.getElementById("board")) return;
+    if (d.mode === "erase") { eraseAt(e); return; }
+    const k = d.k;
+    if (d.mode === "free") { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).concat([e]).forEach(addPoint); paint(); return; }
+    const p = pt(e);
     if (d.mode === "draw" || (d.mode === "end" && d.which === 2)) { const s = snap(k.x, k.y, p[0], p[1]); k.x2 = Math.round(s[0]); k.y2 = Math.round(s[1]); }
     else if (d.mode === "end") { const s = snap(k.x2, k.y2, p[0], p[1]); k.x = Math.round(s[0]); k.y = Math.round(s[1]); }
     else {
-      let dx = p[0] - d.sx, dy = p[1] - d.sy;
-      dx = Math.max(-Math.min(d.o[0], d.o[2]), Math.min(3200 - Math.max(d.o[0], d.o[2]), dx)); dy = Math.max(-Math.min(d.o[1], d.o[3]), Math.min(2200 - Math.max(d.o[1], d.o[3]), dy));
-      k.x = Math.round(d.o[0] + dx); k.y = Math.round(d.o[1] + dy); k.x2 = Math.round(d.o[2] + dx); k.y2 = Math.round(d.o[3] + dy);
+      const dx = Math.max(-d.box[0], Math.min(3200 - d.box[2], p[0] - d.sx)), dy = Math.max(-d.box[1], Math.min(2200 - d.box[3], p[1] - d.sy));
+      if (k.kind === "dessin") k.pts = d.o.map((v, i) => r1(v + (i % 2 ? dy : dx)));
+      else { k.x = Math.round(d.o[0] + dx); k.y = Math.round(d.o[1] + dy); k.x2 = Math.round(d.o[2] + dx); k.y2 = Math.round(d.o[3] + dy); }
     }
     paint();
   });
-  const end = () => {
-    if (!d) return;
-    const k = d.k, len = Math.hypot(k.x2 - k.x, k.y2 - k.y), mode = d.mode; d = null;
-    if (mode === "draw" && len < 12) { refreshShapes(); return; }            // simple clic : rien n'est créé
+  const end = (e) => {
+    if (!d || (e && e.pointerId !== d.pid)) return;
+    const cur = d, k = d.k, mode = d.mode; d = null;
+    if (mode === "erase") { if (cur.erased) commit("notes"); return; }
+    if (mode === "free") {
+      const bx = shapeBox(k);
+      if (k.pts.length < 4 || Math.hypot(bx[2] - bx[0], bx[3] - bx[1]) < 4) { refreshShapes(); return; }
+      upsert("notes", k); commit("notes"); return;                              // pas de sélection : on enchaîne les traits
+    }
+    if (mode === "draw" && Math.hypot(k.x2 - k.x, k.y2 - k.y) < 12) { refreshShapes(); return; }   // simple clic : rien n'est créé
     upsert("notes", k); commit("notes");
     if (mode === "draw") wbSel = k.id;
     refreshShapes();
   };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  /* iPad : sans cela, le stylet ferait défiler le tableau au lieu de dessiner (le doigt, lui, continue de faire défiler) */
+  document.addEventListener("touchstart", (e) => {
+    const board = document.getElementById("board");
+    if (!board || !e.target.closest || !board.contains(e.target) || e.target.closest(".wb-note")) return;
+    for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].touchType === "stylus") { e.preventDefault(); return; }
+  }, { passive: false });
   document.addEventListener("keydown", (e) => {
     if (!document.getElementById("board")) return;
     const t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
@@ -4205,6 +4449,258 @@ ACTIONS["wb-shape-del"] = () => deleteSelectedShape();
     else if (e.key === "Escape") { if (wbSel) { wbSel = null; refreshShapes(); } else if (wbTool) setWbTool(wbTool); }
   });
 })();
+
+/* ============ 0.2.0 — FACTURES : DÉTAIL ET HISTORIQUE DU STATUT ============ */
+/* row.stHist[colonne] = [{ id, s: libellé, d: "AAAA-MM-JJ" }] ; la valeur courante reste dans row.cells. */
+let stDraft = null;
+function statusHist(row, colId){
+  const h = (((row.stHist || {})[colId]) || []).map(x => Object.assign({}, x));
+  if (!h.length) { const v = (row.cells || {})[colId]; if (v) h.push({ id: uid("h"), s: v, d: (row.stAt && row.stAt[colId]) || ymd(new Date(row.createdAt || Date.now())) }); }
+  return h;
+}
+function stSorted(){ return stDraft.hist.map((x, i) => [x, i]).sort((a, b) => (b[0].d || "").localeCompare(a[0].d || "") || b[1] - a[1]).map(x => x[0]); }
+function stColor(s){ const col = invCols().find(c => c.id === stDraft.colId) || {}, o = (col.options || []).find(o => o.label === s); return o ? o.c : "var(--muted)"; }
+function stHeadHtml(){
+  const today = todayStr(), since = stSorted().find(x => x.s === stDraft.cur);
+  return stDraft.cur ? '<div class="st-now"><span class="st stb" style="--c:' + esc(stColor(stDraft.cur)) + '">' + esc(stDraft.cur) + '</span><span class="desc" style="margin:0">' +
+      (since && since.d ? "depuis le " + esc(fmtDate(since.d, true).replace(/\.$/, "")) + " · " + (diffDays(today, since.d) > 0 ? plural(diffDays(today, since.d), "jour") : diffDays(today, since.d) < 0 ? "date à venir" : "aujourd'hui") : "") + '</span></div>'
+    : '<div class="desc" style="margin:0 0 4px">Aucun statut pour l\'instant.</div>';
+}
+/* « 9 jours après « Envoyée » » : écart avec le changement précédent, dans l'ordre des dates */
+function stSubLabels(){
+  const list = stSorted(), out = {};
+  list.forEach((x, i) => { const prev = list[i + 1], dur = prev && x.d && prev.d ? diffDays(x.d, prev.d) : null;
+    out[x.id] = dur !== null ? (dur ? plural(dur, "jour") + " après « " + prev.s + " »" : "le même jour que « " + prev.s + " »") : "premier statut"; });
+  return out;
+}
+function statusBodyHtml(){
+  const col = invCols().find(c => c.id === stDraft.colId) || { options: [] }, opts = col.options || [], list = stSorted(), subs = stSubLabels();
+  return '<div id="st-head">' + stHeadHtml() + '</div>' +
+    '<div class="field" style="margin-top:14px"><span class="flabel">Changer le statut</span><div class="chips">' + opts.map(o => '<button type="button" class="chip' + (o.label === stDraft.cur ? " on" : "") + '" style="--c:' + esc(o.c) + '" data-action="st-set" data-v="' + esc(o.label) + '">' + esc(o.label) + '</button>').join("") +
+      '<button type="button" class="chip' + (!stDraft.cur ? " on" : "") + '" style="--c:var(--muted)" data-action="st-set" data-v="">Aucun</button></div></div>' +
+    '<div class="field"><span class="flabel">Historique <span style="font-weight:500;text-transform:none;letter-spacing:0">· ' + plural(list.length, "changement") + '</span></span>' +
+    (list.length ? '<div class="st-hist">' + list.map(x =>
+        '<div class="st-row"><i class="pdot" style="--c:' + esc(stColor(x.s)) + '"></i><div class="st-lab"><b>' + esc(x.s) + '</b><span data-st-sub="' + esc(x.id) + '">' + esc(subs[x.id]) + '</span></div>' +
+          '<input type="date" data-st-date="' + esc(x.id) + '" value="' + esc(x.d || "") + '" aria-label="Date du passage à ' + esc(x.s) + '">' +
+          '<button type="button" class="icon-btn" data-action="st-del" data-id="' + esc(x.id) + '" title="Retirer cette ligne de l\'historique" aria-label="Retirer">' + ICON.trash + '</button></div>').join("") + '</div><div class="desc" style="margin-top:8px">Une date est fausse ? Corrige-la directement dans la liste.</div>'
+      : '<div class="desc">Chaque changement de statut sera noté ici avec sa date.</div>') + '</div>';
+}
+/* une date corrigée : les écarts et l'en-tête se mettent à jour sans redessiner la liste (on ne perd pas le curseur) */
+document.addEventListener("change", (e) => {
+  if (!stDraft || !e.target.dataset || !e.target.dataset.stDate) return;
+  stReadDates();
+  const subs = stSubLabels(); document.querySelectorAll("[data-st-sub]").forEach(el => { el.textContent = subs[el.dataset.stSub] || ""; });
+  const h = document.getElementById("st-head"); if (h) h.innerHTML = stHeadHtml();
+});
+function stReadDates(){ if (!stDraft) return; document.querySelectorAll("[data-st-date]").forEach(inp => { const x = stDraft.hist.find(h => h.id === inp.dataset.stDate); if (x && inp.value) x.d = inp.value; }); }
+function stRefresh(){ const b = document.getElementById("st-body"); if (b) b.innerHTML = statusBodyHtml(); queueFloat(); }
+function openStatusModal(rowId, colId){
+  const row = byId("invoices", rowId), col = invCols().find(c => c.id === colId); if (!row || !col) return;
+  const first = invCols().find(c => c.type === "text"), sujet = first ? (row.cells || {})[first.id] : "";
+  stDraft = { rowId: rowId, colId: colId, cur: (row.cells || {})[colId] || "", hist: statusHist(row, colId) };
+  openModal('<h3>' + esc(col.label) + (sujet ? ' <span style="font-weight:500;color:var(--muted)">· ' + esc(sujet) + '</span>' : "") + '</h3><div id="st-body">' + statusBodyHtml() + '</div>' +
+    '<div class="modal-actions"><button class="btn" data-action="close-modal">Annuler</button><button class="btn btn-primary primary" data-action="st-save">Enregistrer</button></div>');
+}
+function saveStatusModal(){
+  if (!stDraft) return;
+  stReadDates();
+  const row = byId("invoices", stDraft.rowId); if (!row) { closeModal(); return; }
+  const hist = stDraft.hist.slice().sort((a, b) => (a.d || "").localeCompare(b.d || ""));
+  row.cells = Object.assign({}, row.cells); row.cells[stDraft.colId] = stDraft.cur;
+  row.stHist = Object.assign({}, row.stHist); row.stHist[stDraft.colId] = hist;
+  const last = hist.filter(x => x.s === stDraft.cur).pop();
+  row.stAt = Object.assign({}, row.stAt); row.stAt[stDraft.colId] = last ? last.d : todayStr();
+  upsert("invoices", row); commit("invoices");
+  const id = row.id; stDraft = null; closeModal(); land(id); render();
+}
+Object.assign(ACTIONS, {
+  "inv-status": el => openStatusModal(el.dataset.id, el.dataset.col),
+  "st-set": el => { stReadDates(); const v = el.dataset.v; if (v === stDraft.cur) return; stDraft.cur = v; if (v) stDraft.hist.push({ id: uid("h"), s: v, d: todayStr() }); stRefresh(); },
+  "st-del": el => { stReadDates(); stDraft.hist = stDraft.hist.filter(x => x.id !== el.dataset.id); stRefresh(); },
+  "st-save": () => saveStatusModal()
+});
+
+/* ============ 0.2.0 — BLOCS RÉORGANISABLES (façon widgets) ============ */
+/* Chaque page pose ses blocs dans une grille à 12 colonnes. L'ordre et la largeur choisis sont propres à l'appareil (UI.layout). */
+const WG_STEPS = [3, 4, 6, 8, 12], WG_NAMES = { 3: "Quart", 4: "Tiers", 6: "Moitié", 8: "Deux tiers", 12: "Pleine largeur" };
+let wgEdit = false, wgView = "";
+function wgHtml(id, span, inner){ return inner ? '<section class="wg" data-w="' + id + '" data-wd="' + span + '">' + inner + '</section>' : ""; }
+function wgStore(view, create){ if (!UI.layout) { if (!create) return null; UI.layout = {}; } if (!UI.layout[view] && create) UI.layout[view] = { order: [], span: {} }; return UI.layout[view] || null; }
+function wgItems(grid){ return Array.from(grid.children).filter(el => el.dataset && el.dataset.w); }
+function wgFlip(grid, change){
+  const items = wgItems(grid).filter(el => !el.classList.contains("dragging")), first = items.map(el => el.getBoundingClientRect());
+  change();
+  items.forEach((el, i) => {
+    const last = el.getBoundingClientRect(), dx = first[i].left - last.left, dy = first[i].top - last.top;
+    if (!dx && !dy) return;
+    el.style.transition = "none"; el.style.transform = "translate(" + dx + "px," + dy + "px)";
+    void el.offsetWidth;
+    el.style.transition = "transform .42s cubic-bezier(.3,1.25,.4,1)"; el.style.transform = "";
+    setTimeout(() => { el.style.transition = ""; }, 460);
+  });
+}
+function applyWidgets(){
+  if (wgView !== currentView) { wgView = currentView; wgEdit = false; }
+  const grid = document.querySelector("#view [data-wgrid]");
+  if (!grid) wgEdit = false;
+  document.body.classList.toggle("wg-editing", wgEdit);
+  let bar = document.getElementById("wg-bar");
+  if (!wgEdit && bar) bar.remove();
+  if (!grid) return;
+  const L = wgStore(grid.dataset.wgrid) || { order: [], span: {} }, items = wgItems(grid);
+  items.forEach(el => { const sp = L.span[el.dataset.w] || +el.dataset.wd || 12; el.style.setProperty("--span", sp); el.dataset.span = sp; });
+  if (L.order.length) { const rank = el => { const i = L.order.indexOf(el.dataset.w); return i < 0 ? 999 : i; }; items.map((el, i) => [el, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).forEach(x => grid.appendChild(x[0])); }
+  if (items.length > 1) {
+    let acts = document.querySelector("#view .row-between .header-actions");
+    if (!acts) { const rb = document.querySelector("#view .row-between"); if (rb) { acts = document.createElement("div"); acts.className = "header-actions"; rb.appendChild(acts); } }
+    if (acts && !acts.querySelector(".wg-btn")) acts.insertAdjacentHTML("afterbegin", '<button class="icon-btn wg-btn' + (wgEdit ? " on" : "") + '" data-action="wg-edit" data-glass-skip title="Organiser les blocs de la page" aria-label="Organiser les blocs de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="5" rx="1.8"/><rect x="13" y="11" width="7.5" height="9.5" rx="2"/><rect x="3.5" y="13.5" width="7.5" height="7" rx="2"/></svg></button>');
+  }
+  wgWatch(items);
+  if (!wgEdit) return;
+  items.forEach(el => el.insertAdjacentHTML("beforeend", '<div class="wg-ctl" data-glass-skip><button type="button" class="grip" title="Glisser pour déplacer" aria-label="Déplacer"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>' +
+    '<button type="button" class="sz" data-action="wg-size" data-d="-1" title="Plus petit" aria-label="Plus petit">−</button><span class="wg-sz"></span><button type="button" class="sz" data-action="wg-size" data-d="1" title="Plus grand" aria-label="Plus grand">+</button></div>'));
+  wgLabels(grid);
+  if (!bar) { bar = document.createElement("div"); bar.id = "wg-bar"; bar.setAttribute("data-glass-skip", ""); document.body.appendChild(bar);
+    bar.innerHTML = '<span>Glisse un bloc pour le déplacer · − et + pour sa largeur</span><button type="button" data-action="wg-reset">Réinitialiser</button><button type="button" class="ok" data-action="wg-edit">Terminé</button>'; }
+}
+/* hauteur → nombre de lignes de grille (4 px), plus l'espace sous le bloc */
+const WG_GAP = 22;
+let wgRO = null;
+function wgRows(el){ const n = Math.ceil((el.offsetHeight + WG_GAP) / 4); if (el._rows !== n) { el._rows = n; el.style.setProperty("--rows", n); } }
+function wgWatch(items){
+  if (wgRO) wgRO.disconnect();
+  items.forEach(wgRows);
+  if (!window.ResizeObserver) return;
+  wgRO = new ResizeObserver(entries => entries.forEach(en => wgRows(en.target)));
+  items.forEach(el => wgRO.observe(el));
+}
+function wgLabels(grid){ wgItems(grid).forEach(el => { const s = el.querySelector(".wg-sz"); if (s) s.textContent = WG_NAMES[+el.dataset.span] || ""; }); }
+function wgSave(grid){ const L = wgStore(grid.dataset.wgrid, true); L.order = wgItems(grid).map(el => el.dataset.w); saveUI(); }
+Object.assign(ACTIONS, {
+  "wg-edit": () => { wgEdit = !wgEdit; render(); },
+  "wg-reset": () => { const grid = document.querySelector("#view [data-wgrid]"); if (grid && UI.layout) { delete UI.layout[grid.dataset.wgrid]; saveUI(); } render(); toast("Disposition d'origine rétablie.", "success"); },
+  "wg-size": el => {
+    const w = el.closest(".wg"), grid = w && w.parentNode; if (!grid) return;
+    const cur = WG_STEPS.indexOf(+w.dataset.span), next = WG_STEPS[Math.max(0, Math.min(WG_STEPS.length - 1, (cur < 0 ? WG_STEPS.length - 1 : cur) + (+el.dataset.d)))];
+    if (next === +w.dataset.span) return;
+    wgFlip(grid, () => { w.dataset.span = next; w.style.setProperty("--span", next); });
+    const L = wgStore(grid.dataset.wgrid, true); L.span[w.dataset.w] = next; wgSave(grid); wgLabels(grid);
+  }
+});
+(function wgDrag(){
+  let d = null, swallow = false;
+  const scroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 2) return p; } return document.scrollingElement || document.documentElement; };
+  const follow = (e) => {
+    d.el.style.transform = "none";
+    const r = d.el.getBoundingClientRect();
+    d.el.style.transform = "translate(" + (e.clientX - d.ox - r.left) + "px," + (e.clientY - d.oy - r.top) + "px) scale(1.02)";
+  };
+  document.addEventListener("pointerdown", (e) => {
+    if (!wgEdit || e.button || !e.target.closest) return;
+    const el = e.target.closest(".wg"); if (!el || e.target.closest(".wg-ctl .sz")) return;
+    if (e.pointerType === "touch" && !e.target.closest(".grip")) return;       // au doigt : seule la poignée déplace, le reste fait défiler
+    const r = el.getBoundingClientRect();
+    d = { el: el, grid: el.parentNode, pid: e.pointerId, ox: e.clientX - r.left, oy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false, last: 0, sc: scroller(el) };
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!d || e.pointerId !== d.pid) return;
+    if (!d.moved) { if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return; d.moved = true; d.el.classList.add("dragging"); try { d.el.setPointerCapture(d.pid); } catch(err){} }
+    e.preventDefault();
+    if (e.clientY > window.innerHeight - 70) d.sc.scrollTop += 14; else if (e.clientY < 70) d.sc.scrollTop -= 14;
+    follow(e);
+    if (Date.now() - d.last < 240) return;
+    const over = (document.elementsFromPoint(e.clientX, e.clientY) || []).map(x => x.closest && x.closest(".wg")).find(x => x && x !== d.el && x.parentNode === d.grid);
+    if (!over) return;
+    const items = wgItems(d.grid), before = items.indexOf(d.el) > items.indexOf(over);
+    wgFlip(d.grid, () => { d.grid.insertBefore(d.el, before ? over : over.nextSibling); });
+    d.last = Date.now(); follow(e);
+  }, { passive: false });
+  const end = (e) => {
+    if (!d || (e && e.pointerId !== d.pid)) return;
+    const cur = d; d = null;
+    if (!cur.moved) return;
+    swallow = true; setTimeout(() => { swallow = false; }, 350);
+    cur.el.style.transition = "transform .36s cubic-bezier(.3,1.3,.4,1)"; cur.el.style.transform = "";
+    setTimeout(() => { cur.el.classList.remove("dragging"); cur.el.style.transition = ""; }, 380);
+    wgSave(cur.grid);
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", (e) => { if (swallow && e.target.closest && e.target.closest(".wg")) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wgEdit && !modalOpen()) { wgEdit = false; render(); } });
+})();
+
+/* ============ 0.2.0 — STATISTIQUES ============ */
+const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];   // lundi → dimanche
+function vbars(labels, values, tipFn){
+  const max = Math.max(1, ...values), best = values.indexOf(Math.max(...values));
+  return '<div class="vb">' + values.map((v, i) => '<div class="vb-c' + (v && v === values[best] ? " best" : "") + '" data-tip="' + esc(tipFn(i, v)) + '"><span class="vb-v">' + (v && v === values[best] ? v : "") + '</span><div class="vb-t"><i style="height:' + (v ? Math.max(6, v / max * 100) : 0) + '%"></i></div><span class="vb-l">' + esc(labels[i]) + '</span></div>').join("") + '</div>';
+}
+/* jour(s) en tête : un seul → son nom ; égalité à deux ou trois → les noms ; au-delà → pas de jour dominant */
+function topDays(values, names){
+  const max = Math.max(...values), idx = values.map((v, i) => v === max ? i : -1).filter(i => i >= 0);
+  if (idx.length === 1) return { t: cap(names[idx[0]]), tie: false };
+  if (idx.length <= 3) return { t: cap(idx.map(i => names[i]).join(idx.length === 2 ? " et " : ", ").replace(/, ([^,]*)$/, " et $1")), tie: true };
+  return { t: "Aucun jour dominant", tie: true, none: true };
+}
+function fr1(n){ return (Math.round(n * 10) / 10).toLocaleString("fr-FR"); }
+function projectSpan(p){
+  const ts = tasks().filter(t => t.projetId === p.id), today = Date.now();
+  const start = Math.min(p.createdAt || today, ...ts.map(t => t.createdAt || today)), done = isProjectDone(p);
+  const end = done ? Math.max(p.doneAt || 0, ...ts.map(t => t.doneAt || 0)) || p.updatedAt || today : today;
+  return { p: p, done: done, days: Math.max(1, Math.round((Math.max(end, start) - start) / 86400000)) };
+}
+function renderStats(){
+  const po = posts(), today = todayStr(), pr = projects(), finis = pr.filter(isProjectDone), all = tasks(), doneT = all.filter(t => t.statut === "done" && t.doneAt);
+  const head = (t, sub) => '<div class="stat-h">' + t + (sub ? ' <span>' + sub + '</span>' : "") + '</div>';
+  const big = (label, val, sub, cls) => '<div class="card stat-big"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div><div class="desc" style="margin-top:8px">' + sub + '</div></div>';
+  const empty = txt => '<div class="desc">' + txt + '</div>';
+  /* publications */
+  const byFormat = Object.keys(POST_FORMATS).filter(k => k).map(k => [POST_FORMATS[k], po.filter(p => p.format === k).length]);
+  const sans = po.filter(p => !p.format || !POST_FORMATS[p.format]).length;
+  if (sans) byFormat.push(["Non précisé", sans]);
+  byFormat.sort((a, b) => b[1] - a[1]);
+  const maxF = Math.max(1, ...byFormat.map(x => x[1]));
+  const dated = po.filter(p => p.date), months = Array.from(new Set(dated.map(p => p.date.slice(0, 7)))).sort();
+  let nMonths = 0;
+  if (months.length) { const a = months[0].split("-").map(Number), b = months[months.length - 1].split("-").map(Number); nMonths = (b[0] - a[0]) * 12 + (b[1] - a[1]) + 1; }
+  const last6 = Array.from({ length: 6 }, (_, i) => addMonths(today.slice(0, 8) + "01", i - 5).slice(0, 7));
+  const m6 = last6.map(m => dated.filter(p => p.date.slice(0, 7) === m).length);
+  const wdPost = WD_ORDER.map(w => dated.filter(p => parseYmd(p.date).getDay() === w).length), bestPost = wdPost.indexOf(Math.max(...wdPost));
+  /* tâches */
+  const wdDone = WD_ORDER.map(w => doneT.filter(t => new Date(t.doneAt).getDay() === w).length), bestDone = wdDone.indexOf(Math.max(...wdDone));
+  const since = Date.now() - 56 * 86400000, recent = doneT.filter(t => t.doneAt >= since).length;
+  const lead = doneT.filter(t => t.createdAt && t.doneAt >= t.createdAt).map(t => (t.doneAt - t.createdAt) / 86400000), avgLead = lead.length ? lead.reduce((a, b) => a + b, 0) / lead.length : 0;
+  /* projets */
+  const spans = pr.map(projectSpan).sort((a, b) => b.days - a.days), longest = spans[0], spansDone = spans.filter(x => x.done);
+  const avgDone = spansDone.length ? spansDone.reduce((a, x) => a + x.days, 0) / spansDone.length : 0, maxS = Math.max(1, ...spans.map(x => x.days));
+  const wdL = WD_ORDER.map(w => DAYS_SHORT[w].replace(".", "")), wdFull = WD_ORDER.map(w => DAYS[w]);
+  return '<div class="row-between"><div class="cal-headline"><h1 class="page-title">Statistiques</h1><p class="page-sub">Publications, tâches et projets en chiffres et en moyennes.</p></div></div>' +
+    '<div class="wgrid" data-wgrid="stats">' +
+    wgHtml("posts", 4, big("Publications", po.length, po.length ? plural(po.filter(p => p.date && p.date < today).length, "passée") + " · " + po.filter(p => p.date && p.date >= today).length + " à venir · " + plural(po.filter(p => !p.date).length, "idée") : "aucune publication pour l'instant")) +
+    wgHtml("types", 4, '<div class="card">' + head("Répartition par type de post", plural(po.length, "publication")) +
+      (po.length ? byFormat.map(x => hbar(x[0], x[1], maxF, null, x[0] + " : " + x[1] + " (" + Math.round(x[1] / po.length * 100) + " %)")).join("") : empty("Le type se choisit dans la fiche d'une publication (champ « Format »).")) + '</div>') +
+    wgHtml("finis", 4, big("Projets finalisés", finis.length, "sur " + plural(pr.length, "projet") + (finis.length ? " : " + finis.slice(0, 4).map(p => esc(p.nom)).join(", ") + (finis.length > 4 ? "…" : "") : ""), finis.length ? "pos" : "")) +
+    wgHtml("rythme", 6, '<div class="card">' + head("Rythme de publication", nMonths ? "sur " + plural(nMonths, "mois", "mois") : "") +
+      (dated.length ? '<div class="stat-line"><b>' + fr1(dated.length / nMonths) + '</b><span>' + (dated.length / nMonths >= 2 ? "publications" : "publication") + ' par mois en moyenne</span></div>' +
+        vbars(last6.map(m => MONTHS_SHORT[+m.slice(5) - 1].replace(".", "")), m6, (i, v) => cap(MONTHS[+last6[i].slice(5) - 1]) + " " + last6[i].slice(0, 4) + " : " + plural(v, "publication")) + '<div class="desc" style="margin-top:8px">Les six derniers mois.</div>'
+        : empty("Donne une date à tes publications pour voir ton rythme.")) + '</div>') +
+    wgHtml("jourpost", 6, '<div class="card">' + head("Jour de publication", plural(dated.length, "publication datée", "publications datées")) +
+      (dated.length ? (tp => '<div class="stat-line' + (tp.tie ? " small" : "") + '"><b>' + tp.t + '</b><span>' + (tp.none ? "tes publications sont réparties sur plusieurs jours à égalité" : tp.tie ? "jours où tu publies le plus souvent, à égalité" : "jour où tu publies le plus souvent (" + Math.round(wdPost[bestPost] / dated.length * 100) + " % des publications)") + '</span></div>')(topDays(wdPost, wdFull)) +
+        vbars(wdL, wdPost, (i, v) => cap(wdFull[i]) + " : " + plural(v, "publication")) : empty("Aucune publication datée pour l'instant.")) + '</div>') +
+    wgHtml("productif", 6, '<div class="card">' + head("Jours les plus productifs", plural(doneT.length, "tâche terminée", "tâches terminées")) +
+      (doneT.length ? (tp => '<div class="stat-line' + (tp.tie ? " small" : "") + '"><b>' + tp.t + '</b><span>' + (tp.none ? "aucun jour ne se détache" : tp.tie ? "jours où tu termines le plus de tâches, à égalité" : "jour où tu termines le plus de tâches") + ' · ' + fr1(recent / 8) + ' par semaine en moyenne (8 dernières semaines)</span></div>')(topDays(wdDone, wdFull)) +
+        vbars(wdL, wdDone, (i, v) => cap(wdFull[i]) + " : " + plural(v, "tâche terminée", "tâches terminées")) +
+        '<div class="desc" style="margin-top:8px">Délai moyen entre la création d\'une tâche et sa fin : ' + (avgLead < 1 ? "moins d'un jour" : fr1(avgLead) + " jours") + '.</div>'
+        : empty("Termine quelques tâches pour voir tes jours les plus productifs.")) + '</div>') +
+    wgHtml("long", 6, '<div class="card">' + head("Projet le plus long", plural(pr.length, "projet")) +
+      (longest ? '<div class="stat-line"><b>' + plural(longest.days, "jour") + '</b><span>« ' + esc(longest.p.nom) + ' » · ' + (longest.done ? "finalisé" : "toujours en cours") + '</span></div>' +
+        spans.slice(0, 5).map(x => hbar(x.p.nom, x.days, maxS, x.p.couleur, x.p.nom + " : " + plural(x.days, "jour") + (x.done ? " (finalisé)" : " (en cours)"))).join("") +
+        '<div class="desc" style="margin-top:8px">' + (spansDone.length ? "Durée moyenne d'un projet finalisé : " + fr1(avgDone) + " jours. " : "") + 'La durée court de la création du projet à sa dernière tâche terminée, ou à aujourd\'hui s\'il est en cours.</div>'
+        : empty("Crée un projet pour suivre sa durée.")) + '</div>') +
+    '</div>' +
+    '<p class="desc" style="margin-top:14px">Un projet compte comme finalisé quand son statut est « Terminé », ou quand toutes ses tâches sont terminées.</p>';
+}
 
 /* ============ INITIALISATION ============ */
 loadDB();
