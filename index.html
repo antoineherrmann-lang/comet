@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.5.0
+  COMET — v0.5.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1178,7 +1178,7 @@
   .wg[data-w="grille"] .wg-in,.wgrid[data-wgrid="social"] .wg[data-w="cal"] .wg-in{display:flex;flex-direction:column;flex:1}
   .wg[data-w="grille"] .wg-in > [data-swipe],.wg[data-w="cal"] .soc-cal > [data-swipe]{flex:1;display:flex;flex-direction:column}
   .wg[data-w="cal"] .soc-cal{flex:1;display:flex;flex-direction:column}
-  .wg[data-w="grille"] .cal-grid,.wg[data-w="cal"] .cal-grid{flex:1;grid-auto-rows:minmax(min-content,1fr)}
+  .wg[data-w="grille"] .cal-grid,.wg[data-w="cal"] .cal-grid{flex:1;grid-auto-rows:auto;align-content:stretch}
   .wg[data-w="activite"] .wg-in,.wg[data-w="x-activite"] .wg-in{display:flex;flex-direction:column}
   .wg[data-w="activite"] .card,.wg[data-w="x-activite"] .card{flex:1;display:flex;flex-direction:column}
   .wg[data-w="activite"] .hm-scroll,.wg[data-w="x-activite"] .hm-scroll{margin:auto 0}
@@ -1253,6 +1253,11 @@
   /* ============ 0.5.0 — CALENDRIERS EXTERNES : CATÉGORIES ============ */
   .cal-cats{padding:2px 0 10px;border-bottom:0.5px solid var(--border)}
   .cal-cats > span{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+
+  /* ============ 0.5.1 — BLOCS À HAUTEUR AUTOMATIQUE : mesure du contenu non étiré ============ */
+  .wg.measure .wg-in{display:block!important;flex:none!important;height:auto!important;overflow:visible!important}
+  .wg.measure .wg-in > *,.wg.measure .soc-cal > *,.wg.measure [data-swipe]{flex:none!important;height:auto!important}
+  .wg.measure .cal-grid{flex:none!important;grid-auto-rows:auto!important}
 </style>
 <script>
 (function(){
@@ -1303,7 +1308,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.5.0";
+const APP_VERSION = "0.5.1";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -1321,6 +1326,7 @@ const CHANGELOG = [
   { version: "0.3.0", date: "2026-12-17", notes: "Création rapide : pastilles compactes, Échéance et Rappel se tapent au clavier (24/12, demain, vendredi…), l'astuce d'écriture est retirée. Les listes déroulantes prennent la largeur de leur texte, partout. Tâches : vues en colonnes par échéance, par projet et par statut, en plus de la liste. Blocs : bibliothèque pour afficher, masquer ou ajouter des blocs (chiffres clés, retards, publications, factures, mini-calendrier, activité, sauvegarde) ; les chiffres clés de l'accueil sont masqués par défaut. Statistiques : calendrier de l'année, une case par jour plus ou moins foncée selon le travail réalisé. Rappel de sauvegarde mensuel. Projets : rangement par catégorie corrigé (les autres dossiers disparaissent vraiment), dossiers à hauteur fixe et trois tailles. Tableau blanc : plusieurs pages renommables, types de crayon et de surligneur, épaisseur, gomme qui n'efface que la partie touchée, notes redimensionnables en largeur et en hauteur, bouton Titre retiré. iPad : le contenu ne passe plus sous la barre d'état. Menu : bouton de synchronisation.", points: [["Tâches.","Trois vues en colonnes : par échéance, par projet, par statut. Dates de la création rapide à taper au clavier."],["Blocs.","Une bibliothèque pour afficher, masquer ou ajouter des blocs sur chaque page."],["Statistiques.","Ton année jour par jour : plus la case est foncée, plus tu as réalisé de choses."],["Tableau blanc.","Plusieurs pages, crayons et surligneurs, épaisseur, gomme précise, notes redimensionnables."],["Projets.","Rangement par catégorie corrigé, dossiers en trois tailles."],["Et aussi.","Rappel de sauvegarde mensuel, bouton de synchronisation dans le menu, haut d'écran corrigé sur iPad."]] },
   { version: "0.4.0", date: "2026-12-17", notes: "Blocs refaits façon widgets : une grille fixe de quatre colonnes, des tailles prédéfinies par bloc (plus de largeurs libres ni de hauteurs variables), un « − » pour retirer un bloc, un sélecteur de taille en bas du bloc, un cadre en pointillés qui montre où le bloc se posera, et « Ajouter un bloc ». Les Réglages reviennent à une page simple sur deux colonnes. Tâches : recherche plus courte, colonnes de la vue Échéances par jours, semaines ou mois, et fenêtre « Présentation » (largeur des colonnes, ordre, colonnes vides, affichage compact, projet et tags sur les cartes). Projets : changer la taille des dossiers les replace automatiquement, sans chevauchement. Réseaux : choix de la période des publications à venir (semaine, mois, année, personnalisée).", points: [["Blocs façon widgets.","Une grille nette, des tailles fixes par bloc, un « − » pour retirer, « Ajouter un bloc » pour compléter."],["Tâches.","Colonnes par jours, semaines ou mois, et une fenêtre « Présentation » pour régler l'affichage."],["Projets.","Changer la taille des dossiers les replace tout seuls, sans chevauchement."],["Réseaux.","Choisis la période des publications à venir : semaine, mois, année ou dates au choix."]] },
   { version: "0.5.0", date: "2026-12-17", notes: "Tâches : une seule vue, la liste, qui s'ouvre sur les 7 prochains jours et se lit jour par jour. Nouvelle barre de filtres : Période, Projet, Statut et Importance, chacun à choix multiples avec le nombre de tâches en face de chaque choix ; les filtres Tags, Tri intelligent et Groupe disparaissent, ainsi que les vues Échéances, Projets et Statut. L'importance revient dans la fiche d'une tâche (Basse, Normale, Haute, Critique). Projets : un projet s'ouvre toujours sur l'Aperçu, et l'Aperçu est fait de blocs à déplacer, redimensionner, retirer ou ajouter, comme sur les autres pages. Calendriers externes : si l'agenda transmet ses catégories, on peut choisir lesquelles afficher.", points: [["Tâches : la liste, et rien d'autre.","Elle s'ouvre sur les 7 prochains jours, rangée jour par jour."],["Filtres refaits.","Période, Projet, Statut, Importance : coche plusieurs choix dans la même liste."],["Importance.","De retour dans la fiche d'une tâche, pour filtrer et trier."],["Projets.","Toujours ouverts sur l'Aperçu, dont les blocs se personnalisent comme ailleurs."]] },
+  { version: "0.5.1", date: "2026-12-17", notes: "Correctif : sur Réseaux et Calendrier, une seule journée chargée (plusieurs publications ou événements Outlook) agrandissait toutes les semaines du mois à sa hauteur, et le calendrier débordait de son bloc. Chaque semaine prend maintenant la hauteur dont elle a besoin, et la hauteur du bloc est calculée d'après son contenu réel.", points: [["Calendriers réparés.","Sur Réseaux et Calendrier, une journée chargée n'agrandit plus tout le mois."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -5272,8 +5278,12 @@ function wgPlace(el, view){
   el.style.setProperty("--w", w);
   if (mob) { el.style.removeProperty("--h"); return; }
   if (sz[1]) { el.style.setProperty("--h", sz[1]); return; }
-  const inner = el.querySelector(".wg-in"), need = (inner ? inner.scrollHeight : 0) + 34;
-  el.style.setProperty("--h", Math.max(1, Math.ceil((need + WG_GAPPX) / (WG_U + WG_GAPPX))));
+  const inner = el.querySelector(".wg-in");
+  el.classList.add("measure");
+  const need = (inner ? inner.offsetHeight : 0) + 34;
+  el.classList.remove("measure");
+  const rows = String(Math.max(1, Math.ceil((need - 6 + WG_GAPPX) / (WG_U + WG_GAPPX))));
+  if (el.style.getPropertyValue("--h") !== rows) el.style.setProperty("--h", rows);
 }
 let wgRO = null;
 function wgWatch(grid, items){
