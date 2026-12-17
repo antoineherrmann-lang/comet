@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.4.0
+  COMET — v0.5.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1186,6 +1186,73 @@
   body.wg-editing .wg{outline:none}
   body.wg-editing .wg > .wg-rm,body.wg-editing .wg > .wg-sizes{pointer-events:auto}
   .hm-in{max-width:1080px}
+
+  /* ============ 0.5.0 — TÂCHES : BARRE DE FILTRES ============ */
+  .imp-3{--ic:var(--orange)}.imp-4{--ic:var(--brick)}
+  .imp-tag{flex:none;align-self:center;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+  .tfbar{display:flex;align-items:center;gap:10px;margin:1rem 0 .5rem;flex-wrap:wrap}
+  .tf-search{flex:0 1 200px;min-width:150px;box-sizing:border-box;display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted);transition:background .15s ease,box-shadow .15s ease}
+  .tf-search:focus-within{background:var(--card);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 60%,transparent)}
+  .tf-search svg{width:15px;height:15px;flex:none}
+  .tf-search input{flex:1;min-width:0;border:none;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--ink);padding:0;height:100%;-webkit-appearance:none;appearance:none}
+  .tf-search input::placeholder{color:var(--muted)}
+  .tf-pills{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tf-gap{flex:1}
+  .tf-pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 13px;border-radius:999px;border:0.5px solid var(--border);background:var(--card);color:var(--ink-soft);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+  .tf-pill:hover{border-color:var(--muted);color:var(--ink)}
+  .tf-pill:active{transform:scale(.97)}
+  .tf-pill .tf-v{color:var(--ink);font-weight:650;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+  .tf-pill.on{background:color-mix(in srgb,var(--acc) 13%,var(--card));border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+  .tf-pill.on .tf-k{color:var(--muted);font-weight:500}
+  .tf-pill.on .tf-k::after{content:" :"}
+  .tf-pill.open{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+  .tf-car{width:11px;height:11px;flex:none;opacity:.55;transition:transform .18s ease}
+  .tf-pill.open .tf-car{transform:rotate(180deg)}
+  .tf-si{width:14px;height:14px;flex:none;opacity:.7}
+  .tf-sort{background:none;border-color:transparent;padding-left:9px;height:30px}
+  .tf-sort:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:transparent}
+  .tf-sort .tf-v{font-weight:550;color:var(--ink-soft)}
+  .tf-reset{border:none;background:none;color:var(--acc);font:inherit;font-size:12.5px;font-weight:600;padding:0 6px;height:34px;cursor:pointer}
+  .tf-pop{position:fixed;z-index:400;min-width:228px;max-width:min(320px,calc(100vw - 20px));max-height:min(420px,calc(100vh - 40px));overflow-y:auto;padding:6px;border-radius:15px;background:var(--card);border:0.5px solid var(--border);box-shadow:0 14px 44px rgba(0,0,0,.2),0 2px 8px rgba(0,0,0,.08);animation:tfpop .16s cubic-bezier(.3,1.2,.4,1)}
+  @keyframes tfpop{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+  .tf-pop-h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 9px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tf-pop-h button{border:none;background:none;font:inherit;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--acc);cursor:pointer;padding:0}
+  .tf-pop-h i{font-style:normal;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+  .tf-opt{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:0 9px;border:none;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+  .tf-opt:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .tf-box{flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--muted) 70%,transparent);display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:background .12s ease,border-color .12s ease}
+  .tf-box svg{width:12px;height:12px}
+  .tf-opt.on .tf-box{background:var(--acc);border-color:var(--acc)}
+  .tf-opt.radio .tf-box{border-radius:50%}
+  .tf-opt.on .tf-l{font-weight:600}
+  .tf-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tf-n{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 0 8px;min-height:30px}
+  .tf-hint{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:none;background:color-mix(in srgb,var(--brick) 9%,transparent);color:var(--ink-soft);font:inherit;font-size:12.5px;cursor:pointer}
+  .tf-hint b{color:var(--brick);font-weight:650;margin-left:2px}
+  .tl-count{font-size:12.5px;color:var(--muted)}
+  #tl .group-head span{font-weight:500}
+  #tl .group-head.late{color:var(--brick)}
+  @media (max-width:760px){
+    .tf-search{flex:1 1 100%}
+    .tf-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+    .tf-pills::-webkit-scrollbar{display:none}
+    .tf-pop{min-width:240px}
+  }
+
+  /* ============ 0.5.0 — PROJET : APERÇU EN BLOCS ============ */
+  .pw-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .pw-h b{font-size:14px;font-weight:700}
+  .pw-ring{display:flex;gap:18px;align-items:center;min-height:100%}
+  .pw-t{font-weight:700;font-size:15px}
+  .pw-ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:100%;align-items:center}
+  .pw-m{min-width:0}
+  .wg[data-w="avancement"] .wg-in,.wg[data-w="chiffres"] .wg-in{display:flex;flex-direction:column;justify-content:center}
+  .wgrid.wgrid-m .pw-ms{padding:6px 0}
+
+  /* ============ 0.5.0 — CALENDRIERS EXTERNES : CATÉGORIES ============ */
+  .cal-cats{padding:2px 0 10px;border-bottom:0.5px solid var(--border)}
+  .cal-cats > span{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
 </style>
 <script>
 (function(){
@@ -1236,7 +1303,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.4.0";
+const APP_VERSION = "0.5.0";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -1253,6 +1320,7 @@ const CHANGELOG = [
   { version: "0.2.0", date: "2026-12-17", notes: "Blocs réorganisables sur Aujourd'hui, Calendrier, Réseaux, Statistiques et Réglages (bouton « Organiser » : glisser pour déplacer, − et + pour la largeur). Tâches : l'importance disparaît, remplacée par une date de rappel qui déclenche le rappel et la notification ; la création rapide propose Projet, Échéance, Rappel et « Plus de détails ». Tableau blanc : crayon à main levée, gomme, et l'Apple Pencil dessine directement. Projets : en choisissant une catégorie, les dossiers viennent se ranger en haut de l'écran, puis reprennent leur place libre sur « Toutes » ; la couleur d'une catégorie apparaît dès le survol. Factures : un clic sur le statut ouvre son détail et l'historique daté de chaque changement, dates modifiables. Statistiques : rythme de publication, jour de publication, jours les plus productifs, projet le plus long. Réglages réparés sur grand écran. Menu : bouton Verrouiller retiré, Statistiques placé en bas. Fenêtre « Nouvel événement » : libellés adaptés.", points: [["Blocs à ta main.","Bouton « Organiser » en haut des pages : glisse les blocs, change leur largeur avec − et +."],["Tâches.","Plus d'importance : une date de rappel à la place, qui te prévient le jour dit. La création rapide propose Projet, Échéance et Rappel."],["Tableau blanc.","Crayon à main levée et gomme. Avec un Apple Pencil, dessine directement."],["Projets.","Choisis une catégorie : ses dossiers viennent se ranger devant toi."],["Factures.","Clique un statut pour voir son historique daté et corriger une date."],["Statistiques.","Rythme et jour de publication, jours les plus productifs, projet le plus long."]] },
   { version: "0.3.0", date: "2026-12-17", notes: "Création rapide : pastilles compactes, Échéance et Rappel se tapent au clavier (24/12, demain, vendredi…), l'astuce d'écriture est retirée. Les listes déroulantes prennent la largeur de leur texte, partout. Tâches : vues en colonnes par échéance, par projet et par statut, en plus de la liste. Blocs : bibliothèque pour afficher, masquer ou ajouter des blocs (chiffres clés, retards, publications, factures, mini-calendrier, activité, sauvegarde) ; les chiffres clés de l'accueil sont masqués par défaut. Statistiques : calendrier de l'année, une case par jour plus ou moins foncée selon le travail réalisé. Rappel de sauvegarde mensuel. Projets : rangement par catégorie corrigé (les autres dossiers disparaissent vraiment), dossiers à hauteur fixe et trois tailles. Tableau blanc : plusieurs pages renommables, types de crayon et de surligneur, épaisseur, gomme qui n'efface que la partie touchée, notes redimensionnables en largeur et en hauteur, bouton Titre retiré. iPad : le contenu ne passe plus sous la barre d'état. Menu : bouton de synchronisation.", points: [["Tâches.","Trois vues en colonnes : par échéance, par projet, par statut. Dates de la création rapide à taper au clavier."],["Blocs.","Une bibliothèque pour afficher, masquer ou ajouter des blocs sur chaque page."],["Statistiques.","Ton année jour par jour : plus la case est foncée, plus tu as réalisé de choses."],["Tableau blanc.","Plusieurs pages, crayons et surligneurs, épaisseur, gomme précise, notes redimensionnables."],["Projets.","Rangement par catégorie corrigé, dossiers en trois tailles."],["Et aussi.","Rappel de sauvegarde mensuel, bouton de synchronisation dans le menu, haut d'écran corrigé sur iPad."]] },
   { version: "0.4.0", date: "2026-12-17", notes: "Blocs refaits façon widgets : une grille fixe de quatre colonnes, des tailles prédéfinies par bloc (plus de largeurs libres ni de hauteurs variables), un « − » pour retirer un bloc, un sélecteur de taille en bas du bloc, un cadre en pointillés qui montre où le bloc se posera, et « Ajouter un bloc ». Les Réglages reviennent à une page simple sur deux colonnes. Tâches : recherche plus courte, colonnes de la vue Échéances par jours, semaines ou mois, et fenêtre « Présentation » (largeur des colonnes, ordre, colonnes vides, affichage compact, projet et tags sur les cartes). Projets : changer la taille des dossiers les replace automatiquement, sans chevauchement. Réseaux : choix de la période des publications à venir (semaine, mois, année, personnalisée).", points: [["Blocs façon widgets.","Une grille nette, des tailles fixes par bloc, un « − » pour retirer, « Ajouter un bloc » pour compléter."],["Tâches.","Colonnes par jours, semaines ou mois, et une fenêtre « Présentation » pour régler l'affichage."],["Projets.","Changer la taille des dossiers les replace tout seuls, sans chevauchement."],["Réseaux.","Choisis la période des publications à venir : semaine, mois, année ou dates au choix."]] },
+  { version: "0.5.0", date: "2026-12-17", notes: "Tâches : une seule vue, la liste, qui s'ouvre sur les 7 prochains jours et se lit jour par jour. Nouvelle barre de filtres : Période, Projet, Statut et Importance, chacun à choix multiples avec le nombre de tâches en face de chaque choix ; les filtres Tags, Tri intelligent et Groupe disparaissent, ainsi que les vues Échéances, Projets et Statut. L'importance revient dans la fiche d'une tâche (Basse, Normale, Haute, Critique). Projets : un projet s'ouvre toujours sur l'Aperçu, et l'Aperçu est fait de blocs à déplacer, redimensionner, retirer ou ajouter, comme sur les autres pages. Calendriers externes : si l'agenda transmet ses catégories, on peut choisir lesquelles afficher.", points: [["Tâches : la liste, et rien d'autre.","Elle s'ouvre sur les 7 prochains jours, rangée jour par jour."],["Filtres refaits.","Période, Projet, Statut, Importance : coche plusieurs choix dans la même liste."],["Importance.","De retour dans la fiche d'une tâche, pour filtrer et trier."],["Projets.","Toujours ouverts sur l'Aperçu, dont les blocs se personnalisent comme ailleurs."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -2577,6 +2645,7 @@ function taskRow(t, opts){
   return '<div class="task' + (done ? " is-done" : "") + '" data-action="open-task" data-id="' + t.id + '" draggable="true" data-drag="task">' +
     '<button class="chk imp-' + t.importance + '" data-action="toggle-done" data-id="' + t.id + '" aria-label="' + (done ? "Rouvrir" : "Terminer") + '" >' + (done ? ICON.check : "") + '</button>' +
     '<div class="task-body"><div class="task-title">' + esc(t.titre) + '</div>' + (meta ? '<div class="task-meta">' + meta + '</div>' : '') + '</div>' +
+    (!done && t.importance >= 3 ? '<span class="imp-tag" style="--c:' + IMP_COLOR[t.importance] + '">' + IMPORTANCE[t.importance] + '</span>' : '') +
     (t.statut === "doing" ? '<span class="pill doing">En cours</span>' : '') +
   '</div>';
 }
@@ -2595,7 +2664,7 @@ function sortTasks(list, mode){
   const by = {
     smart: (a, b) => smartScore(b) - smartScore(a) || due(a).localeCompare(due(b)),
     due: (a, b) => due(a).localeCompare(due(b)),
-    imp: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+    imp: (a, b) => (b.importance || 2) - (a.importance || 2) || due(a).localeCompare(due(b)),
     created: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
     alpha: (a, b) => a.titre.localeCompare(b.titre, "fr"),
     done: (a, b) => (b.doneAt || 0) - (a.doneAt || 0)
@@ -2845,6 +2914,7 @@ function parseICS(text){
     if (name === "SUMMARY") cur.titre = icsText(val);
     else if (name === "LOCATION") cur.lieu = icsText(val);
     else if (name === "UID") cur.uid = val;
+    else if (name === "CATEGORIES") cur.cats = (cur.cats || []).concat(val.split(/(?<!\\),/).map(icsText).filter(Boolean));
     else if (name === "STATUS") cur.status = val.toUpperCase();
     else if (name === "DTSTART") cur.s = icsDate(val);
     else if (name === "DTEND") cur.e = icsDate(val);
@@ -2863,6 +2933,7 @@ function parseICS(text){
     if (!e.s || e.status === "CANCELLED") return;
     const ev = { uid: (e.uid || "e") + (e.rid ? "#" + e.rid.date : "") + "@" + idx, titre: e.titre || "(sans titre)", lieu: e.lieu || "", date: e.s.date, time: e.s.time, allDay: e.s.allDay,
       endDate: e.e ? e.e.date : e.s.date, endTime: e.e ? e.e.time : "", rrule: e.rid ? null : (e.rrule || null), ex: e.ex };
+    if (e.cats && e.cats.length) ev.cats = e.cats.filter((c, k, a) => a.indexOf(c) === k);
     if (!ev.rrule && ev.endDate < limit) return;
     if (ev.rrule && ev.rrule.until && ev.rrule.until < limit) return;
     out.push(ev);
@@ -2923,7 +2994,6 @@ function occurrences(ev, start, end){
   } else if (ev.date <= end && addDays(ev.date, span) >= start) put(ev.date);
   return out;
 }
-function calEvents(cal){ return cal.events || (EXT[cal.id] && EXT[cal.id].events) || []; }
 async function refreshCalendar(cal){
   if (!cal.url) return true;
   const url = cal.url.trim().replace(/^webcal:/i, "https:"), proxy = (DB.settings.icsProxy || "").trim();
@@ -2962,10 +3032,10 @@ async function refreshAllCalendars(quiet){
 function openCalendarsModal(){
   const list = calendars();
   const rows = list.map(c => {
-    const st = EXT[c.id] || {}, n = calEvents(c).length;
+    const st = EXT[c.id] || {}, n = (c.events || st.events || []).length;
     return '<div class="settings-row inline" style="padding:9px 0;border-bottom:0.5px solid var(--border)"><div style="min-width:0"><div class="t" style="display:flex;align-items:center;gap:8px"><i class="pdot" style="--c:' + esc(c.couleur) + '"></i>' + esc(c.nom) + '</div>' +
       '<div class="desc">' + (c.url ? (st.error && !st.at ? '<span style="color:var(--brick)">Échec : ' + esc(st.error) + '</span>' : plural(n, "événement") + " · mis à jour " + ago(st.at) + (st.error ? ' · <span style="color:var(--brick)">dernier essai en échec</span>' : "")) : plural(n, "événement") + " · importé d'un fichier") + '</div></div>' +
-      '<div class="ctl"><button class="icon-btn" data-action="cal-delete" data-id="' + c.id + '" aria-label="Retirer" title="Retirer">' + ICON.trash + '</button></div></div>';
+      '<div class="ctl"><button class="icon-btn" data-action="cal-delete" data-id="' + c.id + '" aria-label="Retirer" title="Retirer">' + ICON.trash + '</button></div></div>' + calCatsHtml(c);
   }).join("");
   openModal('<h3 id="cal-manager">Calendriers externes</h3>' +
     '<p class="lead">Affiche un agenda Outlook, Google ou iCloud dans Comet, en lecture seule. Dans Outlook sur le web : Paramètres → Calendrier → Calendriers partagés → Publier un calendrier, puis copie le lien <b>ICS</b>.</p>' +
@@ -3177,19 +3247,7 @@ function renderProjectDetail(p){
   const open = sortTasks(list.filter(isOpen), "smart"), done = sortTasks(list.filter(t => t.statut === "done"), "done"), pn = notes().filter(k => k.scope === p.id && !isShape(k));
   let body;
   if (tab === "apercu") {
-    const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, byImp = dueBuckets(open), tot = open.length || 1;
-    const tile = (label, val, cls) => '<div class="card"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div></div>';
-    body = '<div class="ov-grid"><div>' +
-      '<div class="card" style="display:flex;gap:18px;align-items:center">' + ringSvg(st.pct, p.couleur) + '<div style="min-width:0"><div style="font-weight:700;font-size:15px">' + (st.total ? st.done + " tâche" + (st.done > 1 ? "s" : "") + " terminée" + (st.done > 1 ? "s" : "") + " sur " + st.total : "Aucune tâche pour l'instant") + '</div>' +
-        '<div class="desc">' + (p.echeance ? (n < 0 ? '<span style="color:var(--brick);font-weight:600">Échéance dépassée de ' + plural(-n, "jour") + '</span>' : n === 0 ? "Échéance aujourd'hui" : "Échéance dans " + plural(n, "jour") + " (" + esc(fmtDate(p.echeance, true)) + ")") : "Sans échéance") + '</div>' + (p.description ? '<div class="desc" style="margin-top:6px">' + esc(p.description) + '</div>' : '') + '</div></div>' +
-      '<div class="metrics-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0">' + tile("Ouvertes", st.open) + tile("En retard", st.late, st.late ? "neg" : "") + tile("Notes", pn.length) + '</div>' +
-      '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:10px">Ce qui reste, par échéance</div><div class="bars">' + byImp.map(x => '<i style="width:' + (x[1] / tot * 100) + '%;background:' + DUE_B[x[0]].c + '"></i>').join("") + '</div>' +
-        '<div class="task-meta" style="margin-top:9px">' + byImp.map(x => '<span class="m"><i class="pdot" style="--c:' + DUE_B[x[0]].c + '"></i>' + DUE_B[x[0]].l + " " + x[1] + '</span>').join("") + '</div></div>' +
-      '</div><div>' +
-      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:14px">À faire en priorité</div><button class="link-btn" data-action="set-proj-tab" data-v="taches" style="padding:0">Tout voir</button></div>' + (open.length ? taskListHtml(open.slice(0, 5), { noProject: true }) : '<div class="desc" style="padding:8px 0">Aucune tâche ouverte.</div>') + '</div>' +
-      '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:700;font-size:14px">Dernières idées</div><button class="link-btn" data-action="set-proj-tab" data-v="tableau" style="padding:0">Ouvrir le tableau blanc</button></div>' +
-        (pn.length ? pn.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).slice(0, 4).map(k => '<div class="tag" style="--c:' + esc(wbNoteColor(k.couleur)) + ';display:block;white-space:normal;border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:12.5px">' + esc((k.texte || "Note vide").slice(0, 140)) + '</div>').join("") : '<div class="desc">Le tableau blanc est vide. Note-y idées, liens et pistes.</div>') + '</div>' +
-      '</div></div>';
+    body = projOverviewHtml(p, st, open, pn);
   } else if (tab === "taches") {
     body = quickAddHtml("qa-projet", "Ajouter une tâche à ce projet…", 'data-project="' + p.id + '"') +
       '<div class="section-title">À faire <span class="count">' + open.length + '</span></div>' + (open.length ? taskListHtml(open, { noProject: true }) : '<div class="desc" style="padding:4px 8px">Aucune tâche ouverte.</div>') +
@@ -3490,7 +3548,8 @@ function taskFormHtml(d, isNew){
     '<div class="field-row"><div class="field"><label for="tf-rdate">Date de rappel (facultatif)</label><input type="date" id="tf-rdate" value="' + esc(d.rappel === "custom" && d.rappelAt ? d.rappelAt.slice(0, 10) : "") + '"></div>' +
       '<div class="field"><label for="tf-rheure">Heure du rappel</label><input type="time" id="tf-rheure" value="' + esc(d.rappel === "custom" && d.rappelAt ? d.rappelAt.slice(11, 16) : "09:00") + '"></div></div>' +
     '<div class="chips" style="margin:-4px 0 14px">' + [["veille", "La veille de l\'échéance"], ["jour", "Le jour de l\'échéance"], ["demain", "Demain"], ["none", "Pas de rappel"]].map(o => '<button type="button" class="chip" data-action="tf-rappel" data-v="' + o[0] + '">' + o[1] + '</button>').join("") + '</div>' +
-    '<div class="field"><label for="tf-rec">Répéter</label>' + selectHtml('id="tf-rec"', Object.entries(RECURRENCES), d.recurrence || "") + '</div>' +
+    '<div class="field-row"><div class="field"><label for="tf-rec">Répéter</label>' + selectHtml('id="tf-rec"', Object.entries(RECURRENCES), d.recurrence || "") + '</div>' +
+      '<div class="field"><label for="tf-impsel">Importance</label>' + selectHtml('id="tf-impsel"', [4, 3, 2, 1].map(i => [i, IMPORTANCE[i]]), d.importance || 2) + '</div></div>' +
     '<div class="field"><span class="flabel">Tags</span><div class="chips" id="tf-tags"></div></div>' +
     '<div class="field"><span class="flabel">Sous-tâches</span><div id="tf-subs"></div></div>' +
     '<div class="field"><label for="tf-notes">Notes</label><textarea id="tf-notes" placeholder="Détails, liens, contexte…">' + esc(d.notes || "") + '</textarea></div>' +
@@ -3503,6 +3562,7 @@ function readDraft(){
   draft.titre = v("tf-titre").trim(); draft.projetId = v("tf-projet"); draft.statut = v("tf-statut") || "todo";
   draft.echeance = v("tf-date"); draft.heure = draft.echeance ? v("tf-heure") : ""; draft.recurrence = v("tf-rec");
   const rd = v("tf-rdate"); draft.rappel = rd ? "custom" : "auto"; draft.rappelAt = rd ? rd + "T" + (v("tf-rheure") || "09:00") : ""; draft.notes = v("tf-notes");
+  if (document.getElementById("tf-impsel")) draft.importance = +v("tf-impsel") || 2;
 }
 function renderDraftParts(){
   if (!draft) return;
@@ -5500,6 +5560,230 @@ document.addEventListener("change", (e) => {
   if ("socialPeriod" in t.dataset) { UI.socialPeriod = t.value; saveUI(); render(); }
   else if (t.dataset.socialDate) { if (!t.value) return; UI[t.dataset.socialDate] = t.value; saveUI(); render(); }
 });
+
+/* ============ 0.5.0 — TÂCHES : UNE SEULE LISTE, FILTRES À CHOIX MULTIPLES ============ */
+/* Quatre filtres (Période, Projet, Statut, Importance), chacun à choix multiples ; rien de coché dans un filtre = pas de filtre.
+   Les filtres vivent le temps de la session : à chaque ouverture de l'app, la page revient sur les 7 prochains jours. */
+const TF_DEF = { period: ["week"], proj: [], status: ["todo", "doing"], imp: [] };
+const TF_LABEL = { period: "Période", proj: "Projet", status: "Statut", imp: "Importance" };
+const TF_ALL = { period: "Toutes les dates", proj: "Tous les projets", status: "Tous les statuts", imp: "Toute importance" };
+const TF_PERIODS = [["late", "En retard"], ["today", "Aujourd'hui"], ["week", "7 prochains jours"], ["later", "Plus tard"], ["undated", "Sans date"]];
+const TF_SORTS = [["due", "Échéance"], ["imp", "Importance"], ["created", "Plus récentes"], ["alpha", "Alphabétique"]];
+const TF_CARET = '<svg class="tf-car" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
+const TF_TICK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.6 3.6"/></svg>';
+let TF = null, tfSort = "due", tfOpen = "";
+function tfState(){
+  if (!TF) TF = JSON.parse(JSON.stringify(TF_DEF));
+  TF.proj = TF.proj.filter(id => id === "none" || projectById(id));
+  UI.fProject = TF.proj.length === 1 && TF.proj[0] !== "none" ? TF.proj[0] : "";   // un seul projet filtré : la création rapide le reprend
+  return TF;
+}
+function tfIsDefault(){ const s = tfState(); return Object.keys(TF_DEF).every(k => s[k].slice().sort().join() === TF_DEF[k].slice().sort().join()) && !searchQuery; }
+function tfOptions(k){
+  if (k === "period") return TF_PERIODS.map(o => ({ v: o[0], l: o[1], c: o[0] === "late" ? "var(--brick)" : "" }));
+  if (k === "status") return ["todo", "doing", "done"].map(s => ({ v: s, l: STATUTS[s] }));
+  if (k === "imp") return [4, 3, 2, 1].map(i => ({ v: String(i), l: IMPORTANCE[i], c: IMP_COLOR[i] }));
+  if (k === "proj") return projects().filter(p => p.statut !== "archive" || tfState().proj.includes(p.id)).map(p => ({ v: p.id, l: p.nom, c: p.couleur })).concat([{ v: "none", l: "Sans projet", c: "#8E8E93" }]);
+  return TF_SORTS.map(o => ({ v: o[0], l: o[1] }));
+}
+function tfPeriodTest(v, today){
+  const w = addDays(today, 7);
+  return { late: isLate, today: t => t.echeance === today, week: t => !!t.echeance && t.echeance >= today && t.echeance <= w, later: t => !!t.echeance && t.echeance > w, undated: t => !t.echeance }[v] || (() => false);
+}
+/* les tâches qui passent tous les filtres ; « sauf » permet de compter ce que donnerait chaque choix d'un filtre */
+function tfList(sauf){
+  const s = tfState(), today = todayStr(), q = norm(searchQuery.trim());
+  let list = tasks();
+  if (sauf !== "status" && s.status.length) list = list.filter(t => s.status.includes(t.statut));
+  if (sauf !== "proj" && s.proj.length) list = list.filter(t => s.proj.includes(projectById(t.projetId) ? t.projetId : "none"));
+  if (sauf !== "imp" && s.imp.length) list = list.filter(t => s.imp.includes(String(t.importance || 2)));
+  if (sauf !== "period" && s.period.length) { const tests = s.period.map(v => tfPeriodTest(v, today)); list = list.filter(t => tests.some(f => f(t))); }
+  if (q) list = list.filter(t => {
+    const p = projectById(t.projetId);
+    return norm([t.titre, t.notes, p ? p.nom : "", (t.tags || []).map(id => { const g = tagById(id); return g ? g.nom : ""; }).join(" "), (t.sous || []).map(x => x.titre).join(" ")].join(" ")).includes(q);
+  });
+  return list;
+}
+function filteredTasks(){ return tfList(); }
+function tfCount(k, v){
+  const base = tfList(k), today = todayStr();
+  if (k === "period") return base.filter(tfPeriodTest(v, today)).length;
+  if (k === "status") return base.filter(t => t.statut === v).length;
+  if (k === "imp") return base.filter(t => String(t.importance || 2) === v).length;
+  if (k === "proj") return base.filter(t => (projectById(t.projetId) ? t.projetId : "none") === v).length;
+  return 0;
+}
+function tfPillHtml(k){
+  const s = tfState(), sel = s[k], opts = tfOptions(k), names = opts.filter(o => sel.includes(o.v)).map(o => o.l);
+  const val = !names.length ? "" : k === "status" && sel.length === 2 && !sel.includes("done") ? "Ouvertes" : names.length === 1 ? names[0] : names.length === 2 && (names[0] + names[1]).length < 22 ? names.join(", ") : names.length + " choisis";
+  return '<button type="button" class="tf-pill' + (names.length ? " on" : "") + (tfOpen === k ? " open" : "") + '" data-action="tf-open" data-k="' + k + '" data-glass-skip aria-haspopup="true" aria-expanded="' + (tfOpen === k) + '">' +
+    '<span class="tf-k">' + TF_LABEL[k] + '</span>' + (val ? '<span class="tf-v">' + esc(val) + '</span>' : "") + TF_CARET + '</button>';
+}
+function tfBarHtml(){
+  return '<div class="tfbar" id="tfbar">' +
+    '<label class="tf-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="task-search" placeholder="Rechercher" title="Recherche dans le titre, les notes, les tags et le projet" value="' + esc(searchQuery) + '" autocomplete="off"></label>' +
+    '<div class="tf-pills" id="tf-pills">' + tfPillsHtml() + '</div></div>';
+}
+function tfPillsHtml(){
+  return ["period", "proj", "status", "imp"].map(tfPillHtml).join("") +
+    (tfIsDefault() ? "" : '<button type="button" class="tf-reset" data-action="reset-filters" data-glass-skip>Réinitialiser</button>');
+}
+function tfSortHtml(){
+  const sortName = (TF_SORTS.find(o => o[0] === tfSort) || TF_SORTS[0])[1];
+  return '<button type="button" class="tf-pill tf-sort' + (tfOpen === "sort" ? " open" : "") + '" data-action="tf-open" data-k="sort" data-glass-skip aria-haspopup="true"><svg class="tf-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="tf-v">' + sortName + '</span>' + TF_CARET + '</button>';
+}
+function tfPopHtml(k){
+  const multi = k !== "sort", sel = multi ? tfState()[k] : [tfSort];
+  return (multi ? '<div class="tf-pop-h"><span>' + TF_LABEL[k] + '</span>' + (sel.length ? '<button type="button" data-action="tf-clear" data-k="' + k + '">' + TF_ALL[k] + '</button>' : '<i>' + TF_ALL[k] + '</i>') + '</div>' : '<div class="tf-pop-h"><span>Trier par</span></div>') +
+    tfOptions(k).map(o => { const on = sel.includes(o.v), n = multi ? tfCount(k, o.v) : null;
+      return '<button type="button" class="tf-opt' + (on ? " on" : "") + (multi ? "" : " radio") + '" role="menuitemcheckbox" aria-checked="' + on + '" data-action="tf-pick" data-k="' + k + '" data-v="' + esc(o.v) + '">' +
+        '<span class="tf-box">' + (on ? TF_TICK : "") + '</span>' + (o.c ? '<i class="pdot" style="--c:' + esc(o.c) + '"></i>' : "") + '<span class="tf-l">' + esc(o.l) + '</span>' + (n === null ? "" : '<span class="tf-n">' + n + '</span>') + '</button>'; }).join("");
+}
+function tfPlacePop(){
+  const pop = document.getElementById("tf-pop"), pill = document.querySelector('.tf-pill[data-k="' + tfOpen + '"]');
+  if (!pop || !pill) return;
+  const r = pill.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(10, Math.min(r.left, window.innerWidth - w - 10)) + "px";
+  pop.style.top = (r.bottom + 6 + h > window.innerHeight - 10 && r.top - h - 6 > 10 ? r.top - h - 6 : r.bottom + 6) + "px";
+}
+function tfMarkOpen(){ document.querySelectorAll(".tf-pill").forEach(b => { b.classList.toggle("open", b.dataset.k === tfOpen); b.setAttribute("aria-expanded", b.dataset.k === tfOpen); }); }
+function tfClose(){ const pop = document.getElementById("tf-pop"); if (pop) pop.remove(); tfOpen = ""; tfMarkOpen(); }
+function tfRefresh(){
+  const b = document.getElementById("tf-pills"); if (b) b.innerHTML = tfPillsHtml();
+  const pop = document.getElementById("tf-pop"); if (pop && tfOpen) { pop.innerHTML = tfPopHtml(tfOpen); tfPlacePop(); }
+  updateTaskList(); tfMarkOpen();
+}
+function renderTaches(){
+  tfState();
+  return '<div class="row-between"><h1 class="page-title">Tâches</h1><div class="header-actions">' +
+      '<button class="btn btn-primary primary hide-mobile" data-action="new-task">' + ICON.plus + 'Nouvelle tâche</button></div></div>' +
+    quickAddHtml("qa-taches", "Ajouter une tâche… ex. « Envoyer le devis vendredi #client @Refonte »") +
+    tfBarHtml() + '<div id="tl"></div>';
+}
+/* tri par échéance : la liste se lit jour par jour */
+function tfGroups(list){
+  if (tfSort !== "due") return [{ label: "", items: sortTasks(list, tfSort) }];
+  const today = todayStr(), open = list.filter(isOpen), groups = [], add = (label, items, cls) => { if (items.length) groups.push({ label: label, items: sortTasks(items, "due"), cls: cls || "" }); };
+  add("En retard", open.filter(isLate), "late");
+  for (let i = 0; i <= 7; i++) { const d = addDays(today, i); add(i === 0 ? "Aujourd'hui" : i === 1 ? "Demain" : cap(fmtDateLong(d)), open.filter(t => t.echeance === d)); }
+  add("Plus tard", open.filter(t => t.echeance > addDays(today, 7)));
+  add("Sans date", sortTasks(open.filter(t => !t.echeance), "created"));
+  const done = list.filter(t => !isOpen(t)); if (done.length) groups.push({ label: "Terminées", items: sortTasks(done, "done"), cls: "" });
+  return groups;
+}
+function updateTaskList(){
+  const el = document.getElementById("tl");
+  if (!el) return;
+  const s = tfState(), list = tfList();
+  /* des retards que la période choisie laisse de côté : on le dit, sans les imposer */
+  const hidden = s.period.length && !s.period.includes("late") ? tfList("period").filter(isLate).length : 0;
+  const hint = hidden ? '<button type="button" class="tf-hint" data-action="tf-add-late" data-glass-skip><i class="pdot" style="--c:var(--brick)"></i>' + plural(hidden, "tâche") + ' en retard hors de cette période<b>Afficher</b></button>' : "";
+  if (!list.length) {
+    el.innerHTML = (hint ? '<div class="tl-head">' + hint + '</div>' : "") + emptyState(tasks().length ? "Aucune tâche ne correspond" : "Aucune tâche pour l'instant", tasks().length ? (tfIsDefault() ? "Rien de prévu dans les 7 prochains jours." : "Modifie la recherche ou les filtres ci-dessus.") : "Utilise la saisie rapide ci-dessus, ou le bouton « Nouvelle tâche ».",
+      tasks().length ? (tfIsDefault() ? '<button class="btn btn-sm" data-action="tf-clear" data-k="period">Voir toutes les dates</button>' : '<button class="btn btn-sm" data-action="reset-filters">Réinitialiser les filtres</button>') : "");
+    return;
+  }
+  el.innerHTML = '<div class="tl-head"><span class="tl-count">' + plural(list.length, "tâche") + '</span>' + hint + '<span class="tf-gap"></span>' + tfSortHtml() + '</div>' + tfGroups(list).map(gr =>
+    (gr.label ? '<div class="group-head ' + gr.cls + '">' + esc(gr.label) + ' <span>' + gr.items.length + '</span></div>' : '') + taskListHtml(gr.items)).join("");
+}
+function applyTaskOpts(){ document.body.classList.remove("t-dense"); }
+Object.assign(ACTIONS, {
+  "tf-open": el => {
+    const k = el.dataset.k, was = tfOpen;
+    tfClose(); if (was === k) return;
+    tfOpen = k;
+    const pop = document.createElement("div"); pop.id = "tf-pop"; pop.className = "tf-pop"; pop.setAttribute("role", "menu"); pop.setAttribute("data-glass-skip", ""); pop.innerHTML = tfPopHtml(k);
+    document.body.appendChild(pop);
+    tfMarkOpen(); tfPlacePop();
+  },
+  "tf-pick": el => {
+    const k = el.dataset.k, v = el.dataset.v;
+    if (k === "sort") { tfSort = v; tfClose(); updateTaskList(); return; }
+    const a = tfState()[k], i = a.indexOf(v);
+    if (i >= 0) a.splice(i, 1); else a.push(v);
+    tfRefresh();
+  },
+  "tf-clear": el => { tfState()[el.dataset.k] = []; tfRefresh(); },
+  "tf-add-late": () => { tfState().period.push("late"); tfRefresh(); },
+  "reset-filters": () => { TF = null; searchQuery = ""; tfClose(); const i = document.getElementById("task-search"); if (i) i.value = ""; tfRefresh(); },
+  "go-filter": el => {
+    const v = el.dataset.v, per = { late: ["late"], today: ["today"], week: ["week"], undated: ["undated"] }[v] || [];
+    TF = { period: per, proj: [], status: v === "done" ? ["done"] : ["todo", "doing"], imp: [] }; searchQuery = ""; setView("taches");
+  }
+});
+/* un clic en dehors ferme la liste, sans activer ce qu'il y a dessous */
+let tfSwallow = 0;
+document.addEventListener("pointerdown", (e) => { if (tfOpen && e.target.closest && !e.target.closest("#tf-pop, .tf-pill")) { tfClose(); if (!e.target.closest("#task-search, .tf-reset")) tfSwallow = Date.now(); } }, true);
+document.addEventListener("click", (e) => { if (tfSwallow && Date.now() - tfSwallow < 600) { tfSwallow = 0; e.stopPropagation(); e.preventDefault(); } else tfSwallow = 0; }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tfOpen) { e.stopPropagation(); tfClose(); } }, true);
+window.addEventListener("resize", () => { if (tfOpen) tfPlacePop(); });
+document.addEventListener("scroll", () => { if (tfOpen) tfPlacePop(); }, true);
+
+/* ============ 0.5.0 — PROJETS : toujours ouverts sur l'aperçu, aperçu en blocs ============ */
+Object.assign(ACTIONS, {
+  "open-project": el => { projectOpen = el.dataset.id; UI.projTab = "apercu"; saveUI(); setView("projets"); },
+  "close-project": () => { projectOpen = null; UI.projTab = "apercu"; saveUI(); render(); window.scrollTo(0, 0); }
+});
+WG_PAGES.projet = "Projet";
+WG_NATIVE.projet = {
+  avancement: ["Avancement", "L'anneau de progression, l'échéance et la description", ["M", "L"]],
+  chiffres: ["Chiffres du projet", "Tâches ouvertes, en retard, notes", ["M", "B"]],
+  priorite: ["À faire en priorité", "Les prochaines tâches du projet, à cocher directement", ["L", "H", "T", "X"]],
+  idees: ["Dernières idées", "Les notes récentes du tableau blanc", ["L", "T", "M"]],
+  reste: ["Ce qui reste, par échéance", "En retard, cette semaine, plus tard, sans date", ["M", "S"]]
+};
+function wgProj(){ return projectById(projectOpen); }
+function wgProjTasks(){ const p = wgProj(); return p ? tasks().filter(t => t.projetId === p.id) : []; }
+Object.assign(WG_EXTRA, {
+  "p-semaine": { t: "7 prochains jours du projet", d: "Les tâches du projet prévues cette semaine", sz: ["L", "T", "H"], only: ["projet"],
+    html: () => { const t = todayStr(); return gwTaskList("7 prochains jours", sortTasks(wgProjTasks().filter(x => isOpen(x) && x.echeance >= t && x.echeance <= addDays(t, 7)), "due"), "Rien de prévu cette semaine."); } },
+  "p-retard": { t: "En retard dans ce projet", d: "Les retards du projet, à cocher directement", sz: ["L", "T", "M"], only: ["projet"],
+    html: () => gwTaskList("En retard", sortTasks(wgProjTasks().filter(isLate), "due"), "Rien en retard.") },
+  "p-faites": { t: "Dernières tâches terminées", d: "Ce qui vient d'être fait dans le projet", sz: ["L", "T", "M"], only: ["projet"],
+    html: () => gwTaskList("Terminées", sortTasks(wgProjTasks().filter(x => x.statut === "done"), "done"), "Rien de terminé pour l'instant.") },
+  "p-pages": { t: "Pages du tableau blanc", d: "Un accès direct à chaque page", sz: ["M", "T", "L"], only: ["projet"],
+    html: () => { const p = wgProj(), pages = (p && p.wbPages) || [];
+      return '<div><div class="section-title" style="margin-top:0">Tableau blanc <span class="count">' + Math.max(1, pages.length) + '</span></div><div class="chips">' +
+        (pages.length ? pages.map(g => '<button type="button" class="chip" data-action="wg-open-page" data-id="' + esc(g.id) + '">' + esc(g.nom || "Page") + '</button>').join("") : '<button type="button" class="chip" data-action="set-proj-tab" data-v="tableau">Ouvrir le tableau blanc</button>') + '</div></div>'; } }
+});
+ACTIONS["wg-open-page"] = el => { const p = wgProj(); if (p) wbPageSel[p.id] = el.dataset.id; UI.projTab = "tableau"; saveUI(); render(); };
+/* sur la page d'un projet, la bibliothèque ne propose que les blocs faits pour un projet */
+function wgExtrasFor(view){ return Object.keys(WG_EXTRA).filter(k => { const x = WG_EXTRA[k]; return view === "projet" ? (x.only || []).includes("projet") : !x.only && !(x.not || []).includes(view); }); }
+function projOverviewHtml(p, st, open, pn){
+  const n = p.echeance ? diffDays(p.echeance, todayStr()) : null, by = dueBuckets(open), tot = open.length || 1;
+  const head = (t, link) => '<div class="pw-h"><b>' + t + '</b>' + (link || "") + '</div>';
+  const tile = (label, val, cls) => '<div class="pw-m"><div class="metric-label">' + label + '</div><div class="metric-value ' + (cls || "") + '">' + val + '</div></div>';
+  const avancement = '<div class="pw-ring">' + ringSvg(st.pct, p.couleur) + '<div style="min-width:0"><div class="pw-t">' + (st.total ? st.done + " tâche" + (st.done > 1 ? "s" : "") + " terminée" + (st.done > 1 ? "s" : "") + " sur " + st.total : "Aucune tâche pour l'instant") + '</div>' +
+    '<div class="desc">' + (p.echeance ? (n < 0 ? '<span style="color:var(--brick);font-weight:600">Échéance dépassée de ' + plural(-n, "jour") + '</span>' : n === 0 ? "Échéance aujourd'hui" : "Échéance dans " + plural(n, "jour") + " (" + esc(fmtDate(p.echeance, true)) + ")") : "Sans échéance") + '</div>' + (p.description ? '<div class="desc" style="margin-top:6px">' + esc(p.description) + '</div>' : '') + '</div></div>';
+  const chiffres = '<div class="pw-ms">' + tile("Ouvertes", st.open) + tile("En retard", st.late, st.late ? "neg" : "") + tile("Notes", pn.length) + '</div>';
+  const reste = '<div>' + head("Ce qui reste, par échéance") + '<div class="bars">' + by.map(x => '<i style="width:' + (x[1] / tot * 100) + '%;background:' + DUE_B[x[0]].c + '"></i>').join("") + '</div>' +
+    '<div class="task-meta" style="margin-top:9px">' + by.map(x => '<span class="m"><i class="pdot" style="--c:' + DUE_B[x[0]].c + '"></i>' + DUE_B[x[0]].l + " " + x[1] + '</span>').join("") + '</div></div>';
+  const priorite = '<div>' + head("À faire en priorité", '<button class="link-btn" data-action="set-proj-tab" data-v="taches" style="padding:0">Tout voir</button>') + (open.length ? taskListHtml(open.slice(0, 8), { noProject: true }) : '<div class="desc" style="padding:8px 0">Aucune tâche ouverte.</div>') + '</div>';
+  const idees = '<div>' + head("Dernières idées", '<button class="link-btn" data-action="set-proj-tab" data-v="tableau" style="padding:0">Tableau blanc</button>') +
+    (pn.length ? pn.slice().sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0)).slice(0, 6).map(k => '<div class="tag" style="--c:' + esc(wbNoteColor(k.couleur)) + ';display:block;white-space:normal;border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:12.5px">' + esc((k.texte || "Note vide").slice(0, 140)) + '</div>').join("") : '<div class="desc">Le tableau blanc est vide. Note-y idées, liens et pistes.</div>') + '</div>';
+  return '<div class="wgrid" data-wgrid="projet">' + wgHtml("avancement", 0, avancement) + wgHtml("chiffres", 0, chiffres) + wgHtml("priorite", 0, priorite) + wgHtml("idees", 0, idees) + wgHtml("reste", 0, reste) + '</div>';
+}
+
+/* ============ 0.5.0 — CALENDRIERS EXTERNES : filtre par catégorie, quand l'agenda les transmet ============ */
+const CAL_NOCAT = "\u0000";
+function calCats(cal){ const set = {}; let none = 0; ((cal.events || (EXT[cal.id] && EXT[cal.id].events)) || []).forEach(e => { if (e.cats && e.cats.length) e.cats.forEach(c => { set[c] = (set[c] || 0) + 1; }); else none++; }); return { names: Object.keys(set).sort((a, b) => a.localeCompare(b, "fr")), count: set, none: none }; }
+function calEvents(cal){
+  const all = cal.events || (EXT[cal.id] && EXT[cal.id].events) || [], on = cal.catsOn;
+  if (!Array.isArray(on) || !on.length) return all;
+  return all.filter(e => e.cats && e.cats.length ? e.cats.some(c => on.includes(c)) : on.includes(CAL_NOCAT));
+}
+function calCatsHtml(cal){
+  const k = calCats(cal); if (!k.names.length) return "";
+  const on = Array.isArray(cal.catsOn) ? cal.catsOn : [], chip = (v, label, n) => '<button type="button" class="chip' + (on.includes(v) ? " on" : "") + '" style="--c:' + esc(cal.couleur) + '" data-action="cal-cat" data-id="' + cal.id + '" data-v="' + esc(v === CAL_NOCAT ? "__none" : v) + '">' + esc(label) + ' <span style="opacity:.6">' + n + '</span></button>';
+  return '<div class="cal-cats"><span>' + (on.length ? "Catégories affichées" : "Toutes les catégories sont affichées — touche celles à garder") + '</span><div class="chips">' + k.names.map(c => chip(c, c, k.count[c])).join("") + (k.none ? chip(CAL_NOCAT, "Sans catégorie", k.none) : "") + '</div></div>';
+}
+ACTIONS["cal-cat"] = el => {
+  const cal = calendars().find(c => c.id === el.dataset.id); if (!cal) return;
+  const v = el.dataset.v === "__none" ? CAL_NOCAT : el.dataset.v, on = Array.isArray(cal.catsOn) ? cal.catsOn.slice() : [], i = on.indexOf(v);
+  if (i >= 0) on.splice(i, 1); else on.push(v);
+  cal.catsOn = on; upsert("calendars", cal); commit("calendars"); extMemo = null;
+  openCalendarsModal(); if (currentView === "calendrier" || currentView === "today" || currentView === "social") softRender();
+};
 
 /* ============ INITIALISATION ============ */
 loadDB();
