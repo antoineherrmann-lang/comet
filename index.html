@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.1.1
+  COMET — v0.1.2
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -799,14 +799,18 @@
   /* ============ 0.1.1 — BOUTONS FLOTTANTS ORGANIQUES ============
      --f vaut 1 quand le bouton flotte, 0 quand il est posé à son point d'ancrage ; il suit le défilement en continu. */
   @property --f{syntax:'<number>';inherits:true;initial-value:0}
+  /* 0.1.2 : plus de fond derrière les boutons — eux seuls flottent, près du bord bas de la fenêtre, puis se posent à leur place */
+  .modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
   .modal-actions{
-    --f:0;position:sticky;bottom:10px;z-index:4;margin:1.1rem -8px -8px;padding:8px;border-radius:19px;
-    background:rgba(var(--card-rgb),calc(var(--f) * 0.74));
-    -webkit-backdrop-filter:blur(calc(var(--f) * 18px)) saturate(calc(1 + var(--f) * 0.5));backdrop-filter:blur(calc(var(--f) * 18px)) saturate(calc(1 + var(--f) * 0.5));
-    border:0.5px solid rgba(140,120,112,calc(var(--f) * 0.3));
-    box-shadow:0 calc(var(--f) * 10px) calc(var(--f) * 30px) rgba(30,16,12,calc(var(--f) * 0.2)), inset 0 1px 0 rgba(255,255,255,calc(var(--f) * 0.28));
-    scale:calc(1 - var(--f) * 0.015);transform-origin:50% 100%;
+    --f:0;position:sticky;bottom:calc(14px - var(--mp));z-index:4;margin:1.1rem 0 0;padding:0;border:0;border-radius:0;
+    background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none;
   }
+  .modal-actions > :not(.left),.modal-actions .left > *{pointer-events:auto}
+  /* les actions secondaires (Supprimer, Dupliquer…) ne flottent pas : elles apparaissent quand la barre se pose */
+  .modal-actions .left{opacity:calc(1 - var(--f))}
+  .modal-actions.floating .left > *{pointer-events:none}
+  html:not([data-dg]) .modal-actions .btn{box-shadow:0 calc(var(--f) * 6px) calc(var(--f) * 18px) rgba(30,16,12,calc(var(--f) * 0.24)),0 calc(var(--f) * 1px) calc(var(--f) * 3px) rgba(30,16,12,calc(var(--f) * 0.14))}
+  html[data-dg] .modal-actions .lg-button{-webkit-backdrop-filter:blur(calc(6px + var(--f) * 12px)) saturate(1.9) brightness(1.04);backdrop-filter:blur(calc(6px + var(--f) * 12px)) saturate(1.9) brightness(1.04)}
   @media (max-width:760px){
     #fab{
       --f:0;display:flex;position:sticky;right:auto;bottom:calc(94px + env(safe-area-inset-bottom, 0px));width:-moz-fit-content;width:fit-content;height:40px;
@@ -821,7 +825,7 @@
     #fab:active{transform:scale(.95)}
   }
   @media (prefers-reduced-motion:no-preference){
-    .modal-actions{transition:--f .34s cubic-bezier(.22,1,.36,1);animation:floatBob 5.5s ease-in-out infinite}
+    .modal-actions{transition:--f .34s cubic-bezier(.22,1,.36,1)}
     #fab{transition:--f .34s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.34,1.56,.64,1);animation:floatBob 5.5s ease-in-out infinite}
     @keyframes floatBob{0%,100%{translate:0 0}50%{translate:0 calc(var(--f) * -2.5px)}}
   }
@@ -892,7 +896,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.1.1";
+const APP_VERSION = "0.1.2";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -904,6 +908,7 @@ const CHANGELOG = [
   { version: "0.0.7", date: "2026-12-16", notes: "Nouvelle page Statistiques : tâches terminées, ponctualité, délai moyen, avancement par projet, factures par statut, publications. Boutons de validation toujours visibles en bas des fenêtres. Un clic à côté d'une fenêtre la ferme. Factures : récapitulatif retiré du haut du tableau, date du statut au survol de la pastille. Publications : statut et priorité retirés." },
   { version: "0.1.0", date: "2026-12-17", notes: "Réseaux : bouton + sur chaque jour du calendrier, Instagram par défaut, publications à venir regroupées par mois ou par réseau, accès à l'agenda Outlook. Calendrier : bouton « Nouvel événement ». Projets : canevas libre avec magnétisme, catégories personnalisées, statut « Terminé ». Factures : colonne de liens vers des documents (SharePoint…). Statistiques réduites à trois indicateurs. Mise en page élargie sur grands écrans et micro-animations dans toute l'app.", points: [["Réseaux.","Un + sur chaque jour du calendrier, Instagram par défaut, publications regroupées par mois ou par réseau, accès à l'agenda Outlook."],["Projets.","Canevas libre : pose tes dossiers où tu veux, ils s'alignent tout seuls. Catégories personnalisées et statut « Terminé »."],["Factures.","Colonne « Documents » pour rattacher des liens SharePoint."],["Statistiques.","Trois chiffres seulement : publications, répartition par type, projets finalisés."],["Confort.","Mise en page élargie sur grands écrans et micro-animations partout."]] },
   { version: "0.1.1", date: "2026-12-17", notes: "Après une mise à jour, une fenêtre résume les nouveautés. Boutons flottants repensés : plus discrets, ils flottent en douceur puis se posent à leur place quand on arrive en bas de la page ou de la fenêtre. Sur téléphone, le gros bouton rond est remplacé par un petit bouton libellé.", points: [["Quoi de neuf.","Après chaque mise à jour, cette fenêtre résume les nouveautés."],["Boutons flottants.","Plus discrets : ils flottent en douceur, puis se posent à leur place quand tu arrives en bas."],["Sur téléphone.","Le gros bouton rond laisse place à un petit bouton libellé (Tâche, Événement, Publication, Ligne)."]] },
+  { version: "0.1.2", date: "2026-12-17", notes: "Boutons de validation : le fond blanc qui les entourait disparaît. Seuls les boutons flottent, près du bord bas de la fenêtre, et se posent à leur place en fin de formulaire. Les fenêtres utilisent toute la hauteur de l'écran, donc flottent moins souvent.", points: [["Boutons de validation.","Plus de bandeau blanc : seuls les boutons flottent, puis se posent à leur place en bas du formulaire."],["Fenêtres.","Elles utilisent toute la hauteur de l'écran : moins de défilement."]] },
 ];
 
 /* ============ STOCKAGE ============ */
@@ -4053,7 +4058,7 @@ function clamp01(n){ return Math.max(0, Math.min(1, n)); }
 function updateFloat(){
   floatRaf = 0;
   const m = document.querySelector(".modal"), a = m && m.querySelector(".modal-actions");
-  if (a) a.style.setProperty("--f", clamp01((m.scrollHeight - m.scrollTop - m.clientHeight) / 48).toFixed(3));
+  if (a){ const f = clamp01((m.scrollHeight - m.scrollTop - m.clientHeight) / 48); a.style.setProperty("--f", f.toFixed(3)); a.classList.toggle("floating", f > 0.4); }
   if (fabEl && fabEl.isConnected && fabEl.offsetWidth){
     const v = document.getElementById("view"), off = parseFloat(getComputedStyle(fabEl).bottom) || 0;
     const natural = v.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(v).paddingBottom) || 0);
