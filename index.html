@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COMET — v0.5.1
+  COMET — v0.5.2
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1258,6 +1258,10 @@
   .wg.measure .wg-in{display:block!important;flex:none!important;height:auto!important;overflow:visible!important}
   .wg.measure .wg-in > *,.wg.measure .soc-cal > *,.wg.measure [data-swipe]{flex:none!important;height:auto!important}
   .wg.measure .cal-grid{flex:none!important;grid-auto-rows:auto!important}
+
+  /* ============ 0.5.2 — pas de carte dans la carte : le contenu d'un bloc n'a ni fond ni ombre, effet verre compris ============ */
+  .wg .card,html[data-dg] .wg .card,html[data-dg][data-theme="dark"] .wg .card{background:none!important;box-shadow:none!important;border:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0;margin:0;border-radius:0}
+  .wg .card::before,.wg .card::after{display:none!important}
 </style>
 <script>
 (function(){
@@ -1308,7 +1312,7 @@
 "use strict";
 /* ============ VERSION & MISE À JOUR (même principe que Cockpit / MADA) ============ */
 const APP_NAME = "Comet";
-const APP_VERSION = "0.5.1";
+const APP_VERSION = "0.5.2";
 
 const CHANGELOG = [
   { version: "0.0.1", date: "2026-12-16", notes: "Première version : tâches avec importance, tags, sous-tâches, récurrence et saisie rapide en langage naturel ; vues Liste et Kanban ; calendrier Mois / Semaine / Agenda avec glisser-déposer ; projets avec avancement ; rappels intelligents ; mot de passe, Face ID / Touch ID et verrouillage automatique ; synchronisation chiffrée de bout en bout avec fusion par élément ; recherche de mise à jour automatique et manuelle ; verre liquide." },
@@ -1327,6 +1331,7 @@ const CHANGELOG = [
   { version: "0.4.0", date: "2026-12-17", notes: "Blocs refaits façon widgets : une grille fixe de quatre colonnes, des tailles prédéfinies par bloc (plus de largeurs libres ni de hauteurs variables), un « − » pour retirer un bloc, un sélecteur de taille en bas du bloc, un cadre en pointillés qui montre où le bloc se posera, et « Ajouter un bloc ». Les Réglages reviennent à une page simple sur deux colonnes. Tâches : recherche plus courte, colonnes de la vue Échéances par jours, semaines ou mois, et fenêtre « Présentation » (largeur des colonnes, ordre, colonnes vides, affichage compact, projet et tags sur les cartes). Projets : changer la taille des dossiers les replace automatiquement, sans chevauchement. Réseaux : choix de la période des publications à venir (semaine, mois, année, personnalisée).", points: [["Blocs façon widgets.","Une grille nette, des tailles fixes par bloc, un « − » pour retirer, « Ajouter un bloc » pour compléter."],["Tâches.","Colonnes par jours, semaines ou mois, et une fenêtre « Présentation » pour régler l'affichage."],["Projets.","Changer la taille des dossiers les replace tout seuls, sans chevauchement."],["Réseaux.","Choisis la période des publications à venir : semaine, mois, année ou dates au choix."]] },
   { version: "0.5.0", date: "2026-12-17", notes: "Tâches : une seule vue, la liste, qui s'ouvre sur les 7 prochains jours et se lit jour par jour. Nouvelle barre de filtres : Période, Projet, Statut et Importance, chacun à choix multiples avec le nombre de tâches en face de chaque choix ; les filtres Tags, Tri intelligent et Groupe disparaissent, ainsi que les vues Échéances, Projets et Statut. L'importance revient dans la fiche d'une tâche (Basse, Normale, Haute, Critique). Projets : un projet s'ouvre toujours sur l'Aperçu, et l'Aperçu est fait de blocs à déplacer, redimensionner, retirer ou ajouter, comme sur les autres pages. Calendriers externes : si l'agenda transmet ses catégories, on peut choisir lesquelles afficher.", points: [["Tâches : la liste, et rien d'autre.","Elle s'ouvre sur les 7 prochains jours, rangée jour par jour."],["Filtres refaits.","Période, Projet, Statut, Importance : coche plusieurs choix dans la même liste."],["Importance.","De retour dans la fiche d'une tâche, pour filtrer et trier."],["Projets.","Toujours ouverts sur l'Aperçu, dont les blocs se personnalisent comme ailleurs."]] },
   { version: "0.5.1", date: "2026-12-17", notes: "Correctif : sur Réseaux et Calendrier, une seule journée chargée (plusieurs publications ou événements Outlook) agrandissait toutes les semaines du mois à sa hauteur, et le calendrier débordait de son bloc. Chaque semaine prend maintenant la hauteur dont elle a besoin, et la hauteur du bloc est calculée d'après son contenu réel.", points: [["Calendriers réparés.","Sur Réseaux et Calendrier, une journée chargée n'agrandit plus tout le mois."]] },
+  { version: "0.5.2", date: "2026-12-18", notes: "Correctif d'affichage : avec l'effet verre, le contenu des blocs gardait un fond blanc et une ombre à l'intérieur du bloc (Aujourd'hui, Calendrier, Réseaux, Statistiques, Aperçu des projets). Le contenu est maintenant posé directement sur le bloc.", points: [["Blocs plus propres.","Plus de rectangle blanc à l'intérieur des blocs avec l'effet verre."]] },
 ];
 
 /* ============ STOCKAGE ============ */
